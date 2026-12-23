@@ -2,6 +2,8 @@
 el retardo y cómo es tu voz, y de ahí saca todos los ajustes. Sin IA: niveles y espectros."""
 import numpy as np
 
+from . import MOVIL
+
 from .dsp import DEC, FS, NYIN, yin
 
 NW = 2048
@@ -119,7 +121,7 @@ def ajustar(r):
     eco = -20 + r["parlante"] if oye else -120
     modo = "parlantes" if oye and eco > r["ruido"] + 3 else "auriculares"
     if r["voz"] is None:
-        av.append("El micrófono no manda nada: revisá que no esté silenciado y que Windows le dé permiso a las apps." if r["mudo"]
+        av.append("El micrófono no manda nada: revisá que no esté silenciado y que la app tenga permiso para usarlo." if r["mudo"]
                   else "Casi no te escuché cantar. Acercate y repetí la prueba.")
         return dict(ok=False, p={}, modo=modo, nota=0, avisos=av, med=r)
     g = np.clip(-22 - r["voz"], -20, 30)
@@ -146,12 +148,12 @@ def ajustar(r):
         + np.interp(r["recorte"], [0, .02, .5], [15, 9, 0]) + np.interp(r["firme"], [50, 80, 93], [0, 12, 20])
     q = min(q, np.interp(r["recorte"], [.02, .3], [100, 40]), np.interp(s, [8, 25], [30, 100]))
     if r["recorte"] > .02:
-        av.append("Tu voz satura el micrófono: bajá su volumen en Windows (o la perilla) o alejate un poco, y repetí la prueba. Lo que satura en el micrófono no se arregla después.")
+        av.append("Tu voz satura el micrófono: " + ("" if MOVIL else "bajá su volumen en Windows (o la perilla) o ") + "alejate un poco, y repetí la prueba. Lo que satura en el micrófono no se arregla después.")
     if s < 20:
         av.append("Hay mucho ruido comparado con tu voz: acercate al micrófono o apagá ventiladores.")
     if r["zumbido"] > 25:
         av.append("Hay un zumbido eléctrico. Lo filtro, pero probá otro puerto USB u otro cable.")
-    if r["agudos"] < 7000:
+    if r["agudos"] < 7000 and not MOVIL:
         av.append("Este micrófono no transmite los agudos (típico de celular o Bluetooth): suena apagado, pero la nota se mide igual.")
     if modo == "parlantes" and dif > -6:
         av.append("El parlante entra casi tan fuerte como tu voz: bajá el volumen o acercate al micrófono.")

@@ -8,6 +8,8 @@ import sys
 import threading
 import time
 
+from . import MOVIL, movil
+
 COLORS = ["#ffb020", "#26c6f9", "#ff5d73", "#5be38b", "#c79bff", "#ff8a3d", "#f4f1de", "#38e0c8"]
 MIC = {"dev": None, "chan": 0}
 
@@ -119,11 +121,15 @@ def _dp(data, enc):
 
 
 def seal(t):
+    if MOVIL:                              # Android: clave guardada en el almacén seguro del sistema
+        return movil.guardar(t) if t else ""
     return base64.b64encode(_dp(t.encode(), True)).decode() if t and sys.platform == "win32" else ""
 
 
 def unseal(t):
     try:
+        if MOVIL:
+            return movil.leer(t) if t else ""
         return _dp(base64.b64decode(t), False).decode() if t else ""
     except Exception:
         return ""

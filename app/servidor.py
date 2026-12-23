@@ -20,7 +20,7 @@ from aiohttp import WSMsgType, web
 from . import actualizar, analysis as an
 from . import cancion, engine, letras, textos, ultrastar
 from . import youtube as yt
-from . import EMPAQUETADO, HERE, VERSION
+from . import EMPAQUETADO, HERE, MOVIL, VERSION, movil
 from .datos import COLORS, Store, seal, unseal
 from .juego import Game
 
@@ -58,6 +58,12 @@ class App:
 
     # ---- motor ----------------------------------------------------------
     def start_engine(self):
+        if MOVIL:
+            from . import motor_movil
+            self.pipe, child = movil.cables()
+            threading.Thread(target=motor_movil.main, args=(child,), daemon=True).start()
+            threading.Thread(target=self.reader, daemon=True).start()
+            return
         ctx = mp.get_context("spawn")
         self.pipe, child = ctx.Pipe()
         self.proc = ctx.Process(target=engine.main, args=(child,), daemon=True)
@@ -106,15 +112,26 @@ class App:
             self.apply_audio()
         elif ev == "devices":
             self.devices = m
+            if MOVIL:                            # el celular sabe si hay auriculares: el modo y el retardo van solos
+                s = self.st.s
+                s["mode"] = "parlantes" if m["ruta"] == "parlante" else "auriculares"
+                s["rt"] = [s.setdefault("rtr", {}).get(m["ruta"], 0), 0]
+                s["mics"][0]["on"], s["mics"][1]["on"] = True, False
+                self.eng("rt", ms=s["rt"])
+                self.apply_voice()
+                self.cast(dict(ev="settings", s=self.pub()))
             self.cast(dict(m, ev="devices"))
         elif ev == "cal":
             if m["ok"]:
                 s, i = self.st.s, m["m"]
                 if m["base"]:
                     s["rt"][i] = m["base"]
+                    if MOVIL:
+                        s.setdefault("rtr", {})[self.devices["ruta"]] = m["base"]
                 if m.get("full"):                # la prueba completa deja todo configurado
                     s["voice"][i] = {**s["voice"][i], **m["p"]}
-                    s["mode"] = m["modo"]
+                    if not MOVIL:
+                        s["mode"] = m["modo"]
                     s["calib"][i] = dict(nota=m["nota"], t=int(time.time()), snr=round(m["med"]["snr"]), lo=m["med"]["grave"], hi=m["med"]["aguda"])
                     self.apply_voice()
                 self.st.save()
@@ -154,6 +171,8 @@ class App:
 
     def voice(self, i):
         s = self.st.s
+        if MOVIL and (self.devices or {}).get("ruta") == "bt":      # Bluetooth atrasa: escucharse con eco molesta
+            return {**engine.DEFAULTS, **s["voice"][i], **HEAD, "monitor": 0}
         return {**engine.DEFAULTS, **s["voice"][i], **(HEAD if s["mode"] != "parlantes" else dict(aec=1, antifb=1) if s["spkvoz"] else SPEAKER)}
 
     def apply_voice(self):
@@ -488,13 +507,13 @@ class App:
             res.append(r)
         path = None
         if c["record"]:
-            fn = re.sub(r'[<>:"/\\|?*]', "", f"{s['artist']} - {s['title']} {time.strftime('%Y-%m-%d %H.%M')}.wav")
+            fn = re.sub(r'[<>:"/\\|?*]', "", f"{s['artist']} - {s['title']} {time.strftime('%Y-%m-%d %H.%M')}.{'m4a' if MOVIL else 'wav'}")
             path = os.path.join(REC, fn)
             w = self.wait("saved")
             self.eng("save", path=path)
             try:
-                r = await asyncio.wait_for(w, 20)
-                if r["ok"]:                          # comprimida ocupa diez veces menos
+                r = await asyncio.wait_for(w, 90 if MOVIL else 20)
+                if r["ok"] and not MOVIL:            # comprimida ocupa diez veces menos
                     path = await self.loop.run_in_executor(self.pool, yt.comprimir, path)
                 self.recpath = path if r["ok"] else None
             except asyncio.TimeoutError:
@@ -555,6 +574,7 @@ class App:
         s["usdb_pw"] = bool(s["usdb_pw"])
         s["usdb_state"] = self.ix.usdb_state
         s["defaults"] = engine.DEFAULTS
+        s["movil"] = MOVIL
         s["colors"] = COLORS
         s["nlocal"] = len(self.ix.local)
         s["nindex"] = len(self.ix.items)
@@ -586,14 +606,14 @@ class App:
                 asyncio.ensure_future(self.get_info(m["id"])).add_done_callback(lambda f: f.cancelled() or f.exception())
         elif c == "play":
             if s["record"] and self.pos < 1:
-                self.eng("rec", on=True)
+                self.eng("rec", on=True, en=REC)
             self.eng("play")
         elif c == "pause":
             self.eng("pause")
         elif c == "restart":
             self.eng("seek", t=0)
             self.build()
-            self.eng("rec", on=bool(s["record"]))
+            self.eng("rec", on=bool(s["record"]), en=REC)
             self.eng("play")
         elif c == "seek":
             self.eng("seek", t=float(m["t"]))
@@ -647,9 +667,13 @@ class App:
         elif c == "calx":
             self.eng("calx")
         elif c == "recdel" and m["f"] in os.listdir(REC):
-            await asyncio.to_thread(papelera, os.path.join(REC, m["f"]))
-        elif c == "recdir":
+            await asyncio.to_thread(os.remove if MOVIL else papelera, os.path.join(REC, m["f"]))
+        elif c == "recsh" and m["f"] in os.listdir(REC):
+            movil.compartir(os.path.join(REC, m["f"]))
+        elif c == "recdir" and not MOVIL:
             os.startfile(REC)
+        elif c == "nueva" and self.nueva and MOVIL:
+            movil.abrir("https://github.com/FelixAyram/Karaoke-Fstars/releases/latest/download/Karaoke-Fstars.apk")
         elif c == "nueva" and self.nueva:
             webbrowser.open("https://github.com/FelixAyram/Karaoke-Fstars/releases/latest")
         elif c == "usdb":
@@ -768,7 +792,9 @@ class App:
         return web.json_response(self.st.stats(r.query["p"]))
 
     async def r_index(self, r):
-        t = open(os.path.join(HERE, "web", "index.html"), encoding="utf8").read().replace("%TOKEN%", self.token)
+        if MOVIL and r.query.get("k") != self.token:      # en el celular otras apps también ven este puerto
+            raise web.HTTPForbidden()
+        t = open(os.path.join(HERE, "web", "index.html"), encoding="utf8").read().replace("%TOKEN%", self.token).replace("%CLASE%", "movil " if MOVIL else "")
         return web.Response(text=t, content_type="text/html", headers={"Cache-Control": "no-store"})
 
     @web.middleware
@@ -826,7 +852,7 @@ class App:
 
     async def version(self):
         """¿Salió una versión nueva de la app? Solo avisa; la baja quien quiera."""
-        if not EMPAQUETADO:
+        if not EMPAQUETADO and not MOVIL:
             return
         try:
             async with self.http.get("https://api.github.com/repos/FelixAyram/Karaoke-Fstars/releases/latest", headers=letras.UA) as r:
@@ -839,6 +865,8 @@ class App:
 
     def close(self):
         self.eng("quit")
+        if MOVIL:
+            return
         self.proc.join(2)
         if self.proc.is_alive():
             self.proc.terminate()

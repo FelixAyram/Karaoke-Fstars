@@ -5,6 +5,8 @@ en arreglos numpy (ver VoiceState) para que las funciones compiladas no toquen P
 """
 import math
 import numpy as np
+
+from . import MOVIL
 from numba import njit
 
 FS = 48000
@@ -762,3 +764,7 @@ class Reverb:
 
     def run(self, x, size, damp, L, R):
         reverb_block(x, size, damp, self.cb, self.cs, self.ab, self.idx, L, R)
+
+
+if MOVIL:
+    from .nativo import yin  # noqa: F811

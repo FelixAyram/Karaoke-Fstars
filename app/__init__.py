@@ -4,12 +4,18 @@ import glob
 import os
 import sys
 
-VERSION = "1.1.0"
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+VERSION = "1.2.0"
+MOVIL = hasattr(sys, "getandroidapilevel") or bool(os.environ.get("KARAOKE_MOVIL"))     # Android
+HERE = os.environ["KARAOKE_DIR"] if MOVIL else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMPAQUETADO = os.path.normcase(os.path.dirname(os.path.abspath(sys.executable))) == os.path.normcase(os.path.join(HERE, "python"))
 FECHA = 1700000000              # fecha fija de los .py: con otra, el motor ya compilado no se reconoce
 
-if sys.platform == "win32":
+if MOVIL:                       # numba no existe en Android: lo pesado está en C++ (nativo.py)
+    import types
+    _n = types.ModuleType("numba")
+    _n.njit = lambda *a, **k: (lambda f: f)
+    sys.modules["numba"] = _n
+elif sys.platform == "win32":
     # numba necesita msvcp140.dll y Windows no la trae de fábrica: va una copia junto a Python
     _dll = os.path.join(os.path.dirname(sys.executable), "msvcp140.dll")
     if os.path.exists(_dll):

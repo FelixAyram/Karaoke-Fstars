@@ -9,6 +9,8 @@ from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import sys
 
+from . import MOVIL
+
 NOWIN = 0x08000000 if sys.platform == "win32" else 0
 
 
@@ -25,6 +27,10 @@ def ffmpeg():
 
 
 def _opts(**k):
+    if MOVIL:
+        o = dict(quiet=True, no_warnings=True, noprogress=True, noplaylist=True, socket_timeout=15, retries=5, fragment_retries=5,
+                 concurrent_fragment_downloads=4, fixup="never", js_runtimes={"quickjs": {"path": os.environ.get("KARAOKE_QJS")}})
+        return {**o, **k}
     deno = os.path.join(os.path.dirname(sys.executable), "deno.exe" if sys.platform == "win32" else "deno")
     o = dict(quiet=True, no_warnings=True, noprogress=True, noplaylist=True, socket_timeout=15, retries=5,
              fragment_retries=5, ffmpeg_location=ffmpeg(), concurrent_fragment_downloads=4)
@@ -86,6 +92,9 @@ def fetch(inf, folder, kind, height=720, hook=None):
 
 def decode(src, dst48, dst16):
     """Decodifica a crudo: 48 kHz para reproducir y 16 kHz para medir la melodía."""
+    if MOVIL and "KARAOKE_MOTOR" not in os.environ:
+        from .nativo import decodificar
+        return decodificar(src, dst48, dst16)
     c = [ffmpeg(), "-v", "error", "-y", "-i", src, "-map", "0:a:0", "-ac", "2", "-ar", "48000", "-f", "f32le", dst48]
     if dst16:
         c += ["-map", "0:a:0", "-ac", "2", "-ar", "16000", "-f", "f32le", dst16]
@@ -126,12 +135,17 @@ def transpose(pares, semis, desde=0.0, listo=None):
         a, q = t
         n = len(X[q])
         i, b = max(0, a - cola), min(n, a + paso + cola)
+        if MOVIL:
+            from .nativo import tono
+            return pegar(a, q, i, b, n, tono(X[q][i:b], semis))
         r = subprocess.run([ffmpeg(), "-v", "error", "-f", "f32le", "-ar", str(fs), "-ac", "2", "-i", "-", "-af",
                             f"rubberband=pitch={2 ** (semis / 12):.6f}:pitchq=speed:channels=together",
                             "-f", "f32le", "-"], input=X[q][i:b].tobytes(), capture_output=True, creationflags=NOWIN)
         if r.returncode:
             raise RuntimeError("no se pudo cambiar el tono: " + r.stderr.decode("utf8", "replace")[-300:])
-        z = np.frombuffer(r.stdout, np.float32).reshape(-1, 2)
+        pegar(a, q, i, b, n, np.frombuffer(r.stdout, np.float32).reshape(-1, 2))
+
+    def pegar(a, q, i, b, n, z):
         k = np.zeros((b - i, 2), np.float32)
         k[:min(len(z), b - i)] = z[:b - i]
         ini, fin = max(0, a - m), min(n, a + paso)

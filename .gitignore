@@ -3,7 +3,7 @@
 .uv/
 datos/
 grabaciones/
-pruebas/
+/pruebas/
 __pycache__/
 *.lnk
 dist/

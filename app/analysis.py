@@ -6,6 +6,8 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
+
+from . import MOVIL
 from numba import njit
 
 SR = 16000
@@ -375,3 +377,7 @@ def fine_offset(starts, mel, rng=.45):
     c = np.convolve(np.pad(c, 1, mode="edge"), [.25, .5, .25], "valid")
     k = int(c.argmax())
     return (k - m) * DT, float((c[k] - np.median(c)) / (c.std() + 1e-9))
+
+
+if MOVIL:
+    from .nativo import saliencia as _salience, viterbi as _viterbi  # noqa: F811
