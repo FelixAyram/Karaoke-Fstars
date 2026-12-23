@@ -1,0 +1,16 @@
+ruta: parlante | Parlante del celular | parlantes | mic Micrófono del celular
+busqueda: [[{"path":"/data/user/0/io.github.felixayram.karaoke/files/karaoke/datos/ultrastar/arroz/Arroz con leche.txt","artist":"Tradicional","title":"Arroz con leche","id":"local_d00d52207b65","src":"local","cover":"/cover/local_d00d52207b65","video":null}],20]
+local lista en 4.5
+carga, cortes, retardo, puntos: [0.04,0,[210.8,null],[2066,null]]
+lienzo: [1830, 824, 915.047607421875, 412.19049072265625, '76% pintado', 2.625, 915, 412, 'video 1 on', 'errores []']
+pausa quieta: True 30.741 [30.739, False, 30.739]
+tono cambiado en 0.8
+resultado: Arroz con leche |  | Tradicional · UltraStar (tu carpeta) |  | 🎤 Jugador 1 | 7.464 | ★★★★★ | Estrella Primer puntaje | Afinación | 73 % | Desvío típico | 16 centésimas de semitono | Cantaste | 100 % de las notas | Mejor racha | 2 versos | Versos perfectos | 3 de 8 | Notas doradas | 3 de 4 | Tu rango | Do a Re♯ | Experiencia | +423 | Mejores en este tema | 1	🎤 Jugador 1	7464 | Can
+escucha: 48.234667 1.302176
+segunda vez lista en 2.6
+ranking sobra a lo ancho: -14
+grabaciones sobra a lo ancho: -14
+perfiles sobra a lo ancho: -14
+ajustes sobra a lo ancho: -14
+calibración: [false,null,0,["El micrófono no manda nada: revisá que no esté silenciado y que la app tenga permiso para usarlo."]]
+youtube: 0.0 home | YouTube pide iniciar sesión para este video. Probá con otra versión del tema. | null
