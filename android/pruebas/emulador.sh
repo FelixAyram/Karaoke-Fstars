@@ -3,7 +3,7 @@
 PK=io.github.felixayram.karaoke; D=/data/data/$PK/files/karaoke; mkdir -p salida
 adb root; sleep 3; adb wait-for-device
 adb install -r -g karaoke.apk || exit 1
-adb shell settings put secure immersive_mode_confirmations confirmed; adb shell setprop debug.karaoke 1; adb logcat -c
+adb shell settings put global hide_error_dialogs 1; adb shell settings put secure immersive_mode_confirmations confirmed; adb shell setprop debug.karaoke 1; adb logcat -c
 abrir() { adb shell am start -W -n $PK/.Principal; for i in $(seq 90); do adb logcat -d -s Karaoke | grep -E "LISTO|NO ARRANCO" && break; sleep 1; done; }
 time abrir
 adb logcat -d -s Karaoke | grep -q LISTO; OK=$?
@@ -19,5 +19,6 @@ if [ "$1" = completa ] && [ $OK = 0 ]; then
   adb exec-out screencap -p > salida/vuelta.png; adb shell dumpsys meminfo $PK | grep -E "TOTAL|Native Heap" | head -3
 fi
 adb shell cat $D/datos/registro.txt > salida/registro.txt; echo "--- registro"; tail -60 salida/registro.txt
-adb logcat -d > salida/logcat.txt; grep -E "AndroidRuntime|DEBUG   :|Karaoke " salida/logcat.txt | tail -50
+adb logcat -d > salida/logcat.txt; grep -E "ANR in $PK|Process: $PK|>>> $PK" salida/logcat.txt && { echo "LA APP SE COLGO O SE CERRO"; OK=1; }
+grep -E "AndroidRuntime|DEBUG   :|Karaoke " salida/logcat.txt | tail -50
 echo "$1: $([ $OK = 0 ] && echo TODO BIEN || echo FALLA)"; exit $OK
