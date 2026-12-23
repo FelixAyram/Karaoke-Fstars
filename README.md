@@ -1,12 +1,12 @@
 <p align="center"><img src="web/icono.png" width="128" alt=""></p>
 
-# Karoke Fstars
+# Karaoke Fstars
 
 Karaoke para Windows con cualquier canción de YouTube: letra sincronizada, video de fondo, puntaje según tu afinación y dos micrófonos.
 
 ## Descargar y abrir
 
-1. **[Descargar el ZIP](https://github.com/FelixAyram/Karoke-Fstars/archive/refs/heads/main.zip)**
+1. **[Descargar el ZIP](https://github.com/FelixAyram/Karaoke-Fstars/archive/refs/heads/main.zip)**
 2. Clic derecho en el ZIP, **Extraer todo**.
 3. Doble clic en **Karaoke.bat**.
 
