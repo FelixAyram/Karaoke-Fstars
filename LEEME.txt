@@ -1,0 +1,19 @@
+KARAOKE FSTARS
+Doble clic en Karaoke.bat. La primera vez se instala solo (unos minutos) y deja
+un acceso directo con ícono en el escritorio. No hace falta tener Python.
+
+1. La primera vez, "Calibrar ahora". Dura 17 segundos: silencio, pitidos y tu voz.
+   Repetila si cambiás de micrófono, de parlantes o de lugar.
+2. Escribí un tema y hacé clic. En unos segundos suena, con video y letra.
+3. Para dos personas, encendé el segundo micrófono abajo.
+   Celular con WO Mic: abrí WO Mic antes que el karaoke y calibralo aparte.
+
+Mientras cantás: Esc pausa, C controles (tono, voz original, autotune, letra), F pantalla completa.
+
+Autotune: solo cambia lo que se escucha. El puntaje mide tu voz real.
+★ Con partitura: notas hechas a mano, el puntaje más preciso.
+Sin partitura, las notas se miden de la grabación y pueden tener errores.
+
+Si YouTube deja de andar: Karaoke.bat --actualizar
+Tus datos: carpeta "datos". Grabaciones: carpeta "grabaciones".
+Partituras propias (.txt de UltraStar o USDB Syncer): Ajustes > Letras y partituras.

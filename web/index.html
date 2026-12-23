@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Karaoke Fstars</title><link rel="icon" href="/web/icono.ico">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/web/estilo.css"></head>
+<body data-k="%TOKEN%" class="v-home">
+<div id="bg"><video id="vid" muted playsinline></video><div id="shade"></div></div>
+<main id="home">
+  <header><h1>Karaoke</h1><nav id="tabs"><button data-t="buscar" class="on">Cantar</button><button data-t="ranking">Ranking</button><button data-t="perfiles">Perfiles</button><button data-t="ajustes">Ajustes</button></nav></header>
+  <section id="buscar" class="tab on">
+    <form id="sf" autocomplete="off"><input id="q" type="search" placeholder="¿Qué cantamos? Tema, artista o link de YouTube" aria-label="Buscar canción"><button class="go">Buscar</button><div id="sug" hidden></div></form>
+    <div id="queue" hidden></div><div id="results"></div>
+  </section>
+  <section id="ranking" class="tab"></section><section id="perfiles" class="tab"></section><section id="ajustes" class="tab"></section>
+</main>
+<footer id="dock"></footer>
+<div id="sing"><canvas id="cv"></canvas>
+  <div id="top"><button id="bBack" title="Salir (Esc)">Salir</button><div id="tt"><b></b><span></span></div><button id="bMix" title="Controles (C)">Controles</button><button id="bFull" title="Pantalla completa (F)">Pantalla completa</button></div>
+  <aside id="mix" hidden></aside><div id="bar"><i></i></div><button id="skip" hidden>Saltar la intro</button>
+  <div id="pause" hidden><h2>Pausa</h2><button data-a="play" class="go">Seguir</button><button data-a="restart">Empezar de nuevo</button><button data-a="finish">Terminar y ver puntaje</button><button data-a="quit">Salir</button></div>
+</div>
+<div id="prep" hidden><div class="box"><img alt=""><h2></h2><p></p><ul></ul><button id="prepX">Cancelar</button></div></div>
+<div id="res" hidden></div><div id="toast" role="status"></div>
+<script src="/web/app.js"></script></body></html>

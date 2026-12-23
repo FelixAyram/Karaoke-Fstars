@@ -1,0 +1,8 @@
+.venv/
+.python/
+.uv/
+datos/
+grabaciones/
+pruebas/
+__pycache__/
+*.lnk
