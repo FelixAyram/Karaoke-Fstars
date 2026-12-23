@@ -10,6 +10,7 @@ import shutil
 import threading
 import time
 import traceback
+import webbrowser
 from concurrent.futures import ThreadPoolExecutor
 
 import aiohttp
@@ -19,12 +20,14 @@ from aiohttp import WSMsgType, web
 from . import actualizar, analysis as an
 from . import cancion, engine, letras, textos, ultrastar
 from . import youtube as yt
-from . import HERE
+from . import EMPAQUETADO, HERE, VERSION
 from .datos import COLORS, Store, seal, unseal
 from .juego import Game
 
 DATA = os.path.join(HERE, "datos")
 CACHE = os.path.join(DATA, "cache")
+MALOS = re.compile(r"karaoke|instrumental|cover|reaction|reacci[oó]n|8d|slowed|nightcore|tutorial", re.I)
+REC = os.path.join(HERE, "grabaciones")
 SPEAKER = dict(aec=1, monitor=0, antifb=1)
 HEAD = dict(aec=1, aec_supp=.35)   # también en auriculares: suelen filtrar música al micrófono
 
@@ -33,7 +36,7 @@ class App:
     def __init__(self):
         os.makedirs(CACHE, exist_ok=True)
         os.makedirs(os.path.join(DATA, "ultrastar"), exist_ok=True)
-        os.makedirs(os.path.join(HERE, "grabaciones"), exist_ok=True)
+        os.makedirs(REC, exist_ok=True)
         self.st = Store(DATA)
         self.ix = ultrastar.Index(DATA, lambda: self.st.s)
         self.token = secrets.token_urlsafe(18)
@@ -42,6 +45,8 @@ class App:
         self.song = None
         self.game = None
         self.infos = {}
+        self.vistos = {}                 # id -> (artista, tema) de las búsquedas
+        self.nueva = None                # versión nueva de la app, si hay
         self.pend = {}
         self.pool = ThreadPoolExecutor(6)
         self.devices = None
@@ -199,10 +204,21 @@ class App:
             dur = 0
             src = loc["audio"]
         else:
-            inf = await self.get_info(sid)
+            try:
+                inf = await self.get_info(sid)
+            except Exception as e:
+                sid, inf = await self.otro_video(sid, req, e)
+                d = os.path.join(CACHE, sid)
+                os.makedirs(d, exist_ok=True)
             artist, title = textos.split_artist(inf.get("title") or "", inf.get("channel") or "")
             if inf.get("track") and inf.get("artist"):
                 artist, title = inf["artist"].split(",")[0], inf["track"]
+            elif not req.get("title"):
+                try:
+                    r = await asyncio.wait_for(letras.catalogo(self.http, inf.get("title") or "", inf.get("channel") or "", inf["duration"] or 0), 2)
+                    artist, title = r or (artist, title)
+                except Exception as e:
+                    print("sin catálogo:", repr(e), flush=True)
             artist, title = req.get("artist") or artist, req.get("title") or title
             thumb = f"https://i.ytimg.com/vi/{sid}/mqdefault.jpg"
             dur = inf["duration"] or 0
@@ -307,6 +323,28 @@ class App:
         print(f"listo en {time.time() - t0:.1f}s: {artist} - {title} | {song['src']} | letras {log}", flush=True)
         self.prune(sid)
         del vtask
+
+    async def otro_video(self, sid, req, err):
+        """El video elegido no se puede usar (edad, país, privado): busca otro del mismo tema."""
+        if not re.search(r"confirm your age|not available|unavailable|private video|removed|blocked", str(err), re.I):
+            raise err
+        a, t = req.get("artist"), req.get("title")
+        if not t:
+            a, t = self.vistos.get(sid) or (None, None)
+        if not t:
+            raise err
+        self.step("audio", "Ese video no se puede usar. Busco otro del mismo tema…")
+        n = 0
+        for v in await self.loop.run_in_executor(self.pool, yt.search, f"{a} {t}", 12):
+            if v["id"] == sid or textos.cubre(f"{a} {t}", f"{v['title']} {v['channel']}") < .8 or MALOS.search(v["title"]):
+                continue
+            try:
+                return v["id"], await self.get_info(v["id"])
+            except Exception:
+                n += 1
+                if n == 3:
+                    break
+        raise err
 
     async def find_charts(self, artist, title, sid, loc, chart):
         if loc:
@@ -451,11 +489,13 @@ class App:
         path = None
         if c["record"]:
             fn = re.sub(r'[<>:"/\\|?*]', "", f"{s['artist']} - {s['title']} {time.strftime('%Y-%m-%d %H.%M')}.wav")
-            path = os.path.join(HERE, "grabaciones", fn)
+            path = os.path.join(REC, fn)
             w = self.wait("saved")
             self.eng("save", path=path)
             try:
                 r = await asyncio.wait_for(w, 20)
+                if r["ok"]:                          # comprimida ocupa diez veces menos
+                    path = await self.loop.run_in_executor(self.pool, yt.comprimir, path)
                 self.recpath = path if r["ok"] else None
             except asyncio.TimeoutError:
                 self.recpath = None
@@ -606,6 +646,12 @@ class App:
             self.eng("cal", m=int(m["m"]), full=bool(m.get("full")))
         elif c == "calx":
             self.eng("calx")
+        elif c == "recdel" and m["f"] in os.listdir(REC):
+            await asyncio.to_thread(papelera, os.path.join(REC, m["f"]))
+        elif c == "recdir":
+            os.startfile(REC)
+        elif c == "nueva" and self.nueva:
+            webbrowser.open("https://github.com/FelixAyram/Karaoke-Fstars/releases/latest")
         elif c == "usdb":
             s["usdb_user"] = m["user"]
             if m.get("pw"):
@@ -629,7 +675,7 @@ class App:
         await ws.prepare(r)
         q = asyncio.Queue()
         self.ws.add(q)
-        q.put_nowait(json.dumps(dict(ev="hello", s=self.pub(), devices=self.devices, recent=self.st.recent())))
+        q.put_nowait(json.dumps(dict(ev="hello", s=self.pub(), devices=self.devices, recent=self.st.recent(), nueva=self.nueva)))
 
         async def out():
             while True:
@@ -661,12 +707,11 @@ class App:
             res = [dict(id=m[1], title=i["title"], channel=i.get("channel") or "", dur=i["duration"], views=i.get("view_count") or 0, thumb=f"https://i.ytimg.com/vi/{m[1]}/mqdefault.jpg")]
         else:
             res = await self.loop.run_in_executor(self.pool, yt.search, q)
-        bad = re.compile(r"karaoke|instrumental|cover|reaction|reacci[oó]n|8d|slowed|nightcore|tutorial", re.I)
         for i, v in enumerate(res):
-            v["artist"], v["song"] = textos.split_artist(v["title"], v["channel"])
+            v["artist"], v["song"] = self.vistos[v["id"]] = textos.split_artist(v["title"], v["channel"])
             f = self.ix.find(v["artist"], v["song"], v["id"], 1, .8)
             v["chart"] = bool(f)
-            v["o"] = i + (0 if not bad.search(v["title"]) or bad.search(q) else 8) - (2 if v["chart"] else 0)
+            v["o"] = i + (0 if not MALOS.search(v["title"]) or MALOS.search(q) else 8) - (2 if v["chart"] else 0)
         res.sort(key=lambda v: v["o"])
         charts = [dict(path=i["path"], artist=i["artist"], title=i["title"], id=i.get("id"), src=i["src"], cover=f"/cover/{i['id']}" if i.get("cover") and i.get("id") else None,
                        video=i.get("video")) for i in self.ix.search(q, 8)]
@@ -707,6 +752,15 @@ class App:
             raise web.HTTPNotFound()
         return web.FileResponse(self.recpath)
 
+    async def r_recs(self, r):
+        fs = [e for e in os.scandir(REC) if e.is_file() and e.name.lower().endswith((".m4a", ".wav"))]
+        return web.json_response([dict(f=e.name, t=e.stat().st_mtime, b=e.stat().st_size) for e in sorted(fs, key=lambda e: -e.stat().st_mtime)])
+
+    async def r_recf(self, r):
+        if r.query.get("f") not in os.listdir(REC):
+            raise web.HTTPNotFound()
+        return web.FileResponse(os.path.join(REC, r.query["f"]))
+
     async def r_rank(self, r):
         return web.json_response(self.st.ranking())
 
@@ -738,6 +792,7 @@ class App:
         a = web.Application(middlewares=[self.guard])
         a.add_routes([web.get("/", self.r_index), web.get("/ws", self.r_ws), web.get("/api/search", self.r_search),
                       web.get("/api/resolve", self.r_resolve), web.get("/api/suggest", self.r_suggest), web.get("/api/rank", self.r_rank),
+                      web.get("/api/recs", self.r_recs), web.get("/api/rec", self.r_recf),
                       web.get("/api/stats", self.r_stats), web.get("/video/{id}", self.r_video), web.get("/cover/{id}", self.r_cover),
                       web.get("/grabacion", self.r_rec), web.static("/web", os.path.join(HERE, "web"))])
         rn = web.AppRunner(a, access_log=None)
@@ -755,6 +810,7 @@ class App:
             except Exception:
                 traceback.print_exc()
         self.bg = asyncio.ensure_future(bg())
+        self.ver = asyncio.ensure_future(self.version())
 
         def warm():                      # deja listo lo pesado para que la primera canción arranque rápido
             import yt_dlp  # noqa: F401
@@ -768,6 +824,19 @@ class App:
         self.loop.run_in_executor(self.pool, warm)
         return self.port
 
+    async def version(self):
+        """¿Salió una versión nueva de la app? Solo avisa; la baja quien quiera."""
+        if not EMPAQUETADO:
+            return
+        try:
+            async with self.http.get("https://api.github.com/repos/FelixAyram/Karaoke-Fstars/releases/latest", headers=letras.UA) as r:
+                t = (await r.json())["tag_name"]
+            if actualizar.num(t) > actualizar.num(VERSION):
+                self.nueva = t.lstrip("v")
+                self.cast(dict(ev="nueva", v=self.nueva))
+        except Exception as e:
+            print("sin revisar versión:", repr(e), flush=True)
+
     def close(self):
         self.eng("quit")
         self.proc.join(2)
@@ -775,9 +844,23 @@ class App:
             self.proc.terminate()
 
 
+def papelera(f):
+    """Borra mandando a la papelera de Windows, así se puede recuperar."""
+    import ctypes
+    from ctypes import wintypes as w
+
+    class Op(ctypes.Structure):
+        _fields_ = [("hwnd", w.HWND), ("func", w.UINT), ("de", w.LPCWSTR), ("a", w.LPCWSTR), ("flags", ctypes.c_ushort),
+                    ("anulada", w.BOOL), ("mapa", ctypes.c_void_p), ("titulo", w.LPCWSTR)]
+    o = Op(func=3, de=f + "\0", flags=0x40 | 0x10 | 0x400 | 0x4)
+    if ctypes.windll.shell32.SHFileOperationW(ctypes.byref(o)):
+        raise RuntimeError("No pude borrar la grabación. Fijate que no esté abierta en otro programa.")
+
+
 def friendly(e):
     t = re.sub(r"\x1b\[[\d;]*m", "", str(e))
-    for k, v in (("Sign in to confirm", "YouTube pide iniciar sesión para este video. Probá con otra versión del tema."),
+    for k, v in (("confirm your age", "Ese video pide confirmar la edad. Probá con otra versión del tema."),
+                 ("Sign in to confirm", "YouTube pide iniciar sesión para este video. Probá con otra versión del tema."),
                  ("not available in your country", "Ese video no está disponible en tu país. Probá con otro."),
                  ("Private video", "Ese video es privado."), ("Video unavailable", "Ese video ya no está disponible."),
                  ("getaddrinfo", "No hay conexión a internet."), ("HTTP Error 403", "YouTube rechazó la descarga. Probá de nuevo. Si sigue, cerrá y volvé a abrir la app: se actualiza sola.")):

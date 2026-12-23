@@ -94,6 +94,17 @@ def decode(src, dst48, dst16):
         raise RuntimeError("ffmpeg no pudo leer el audio: " + r.stderr.decode("utf8", "replace")[-300:])
 
 
+def comprimir(wav):
+    """Grabación .wav -> .m4a. Si algo sale mal, queda el .wav."""
+    m4a = wav[:-4] + ".m4a"
+    r = subprocess.run([ffmpeg(), "-v", "error", "-y", "-i", wav, "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", m4a],
+                       capture_output=True, creationflags=NOWIN)
+    if r.returncode or not os.path.exists(m4a) or os.path.getsize(m4a) < 1000:
+        return wav
+    os.remove(wav)
+    return m4a
+
+
 def transpose(pares, semis, desde=0.0, listo=None):
     """Cambia el tono sin cambiar la velocidad. pares: [(origen, destino)]. Va en trozos paralelos
     empezando por el segundo `desde`; llama a listo() cuando lo que viene ya se puede escuchar."""

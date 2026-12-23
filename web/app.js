@@ -18,12 +18,13 @@ function connect() {
   ws.onclose = () => { toast("Se cortó la conexión con el motor. Reintentando…", 1); setTimeout(connect, 1500) };
 }
 const H = {
-  hello(m) { S = m.s; dev = m.devices && { ...m.devices, ...m.devices.devices }; recent = m.recent; dock(); if (view === "home") home(); if (S.first) welcome() },
+  hello(m) { S = m.s; dev = m.devices && { ...m.devices, ...m.devices.devices }; recent = m.recent; dock(); if (m.nueva) H.nueva({ v: m.nueva }); if (view === "home") home(); if (S.first) welcome() },
+  nueva(m) { const b = $("#nueva"); b.hidden = false; b.textContent = `Bajar la versión ${m.v}`; b.onclick = () => send({ c: "nueva" }) },
   settings(m) { S = m.s; dock() },
   devices(m) { dev = { ...m, ...m.devices }; (m.msgs || []).forEach(x => toast(x, 1)); dock(); if ($("#ajustes").classList.contains("on")) settings() },
   toast(m) { toast(m.msg, m.bad) },
   prep(m) { if ($("#prep").hidden) return; let li = $(`#prep li[data-k=${m.k}]`); if (!li) $("#prep ul").append(li = h("li", { "data-k": m.k })); li.textContent = m.txt; li.className = m.bad ? "ok bad" : m.done ? "ok" : "" },
-  song(m) { $("#prep h2").textContent = m.song.title; $("#prep p").textContent = m.song.artist },
+  song(m) { if (cur && cur.id !== m.song.id) { cur = last = { ...cur, id: m.song.id, thumb: m.song.thumb }; $("#prep img").src = m.song.thumb || "" } $("#prep h2").textContent = m.song.title; $("#prep p").textContent = m.song.artist },
   fail(m) { $("#prep").hidden = true; toast(m.msg, 1); if (view === "sing") quit() },
   video(m) { if (cur && m.id === cur.id) loadVideo(m.url) },
   ready(m) { if (!cur || cur.id !== m.song.id) return; const fresh = !song || song.id !== m.song.id || !$("#prep").hidden; song = { ...m, ...m.song }; layout(); if (fresh) begin(); else mix() },
@@ -31,7 +32,7 @@ const H = {
 };
 
 /* ---------- inicio ---------- */
-$("#tabs").onclick = e => { const t = e.target.dataset.t; if (!t) return; $$("#tabs button").forEach(b => b.classList.toggle("on", b === e.target)); $$(".tab").forEach(s => s.classList.toggle("on", s.id === t)); ({ buscar: home, ranking, perfiles, ajustes: settings })[t]() };
+$("#tabs").onclick = e => { const t = e.target.dataset.t; if (!t) return; $$("#tabs button").forEach(b => b.classList.toggle("on", b === e.target)); $$(".tab").forEach(s => s.classList.toggle("on", s.id === t)); if (t !== "grabaciones") callar(); ({ buscar: home, ranking, grabaciones, perfiles, ajustes: settings })[t]() };
 const card = v => h("div", { c: "wrap" }, h("button", { c: "card", onclick: () => start(v), onmouseenter: () => { clearTimeout(card.t); card.t = setTimeout(() => send({ c: "prefetch", id: v.id }), 180) } },
   h("div", { c: "im", style: v.thumb ? `background-image:url("${encodeURI(v.thumb)}")` : "" }, v.dur ? h("i", {}, mmss(v.dur)) : null, v.chart ? h("b", { title: "Tiene partitura UltraStar hecha a mano" }, "★ Con partitura") : null),
   h("strong", {}, v.song || v.title), h("span", {}, v.artist || v.channel || "", v.best ? ` · récord ${v.best}` : "")),
@@ -134,6 +135,15 @@ function sources() {
     h("div", { c: "panel" }, h("h3", {}, "Fuentes de letra"), h("p", {}, "Better Lyrics, YouLy+ y LRC.RED (Apple), QQ Music, YouTube Music, LRCLIB, Unison, NetEase, KuGou y los subtítulos de YouTube, todas a la vez. Gana la que tiene tiempo por palabra y dura lo mismo que el video. Se puede cambiar mientras cantás, en Controles.")));
 }
 async function ranking() { const r = await api("rank"), v = $("#ranking"), nm = id => S.profiles.find(p => p.id === id); v.replaceChildren(r.length ? h("table", {}, h("tr", {}, ["", "Cantante", "Tema", "Puntos", "Afinación"].map(x => h("th", {}, x))), r.map((x, i) => { const p = nm(x.profile); return h("tr", {}, h("td", {}, i + 1), h("td", { style: `color:${p ? p.color : "inherit"}` }, p ? `${p.icon} ${p.name}` : "Perfil borrado"), h("td", {}, `${x.title} · ${x.artist}`), h("td", {}, h("b", {}, x.score)), h("td", {}, x.acc + " %")) })) : h("p", { c: "load" }, "Todavía no hay puntajes. Cantá algo y aparecés acá.")) }
+const callar = () => $$("#grabaciones audio").forEach(a => a.pause());
+async function grabaciones() {
+  const r = await api("recs"), v = $("#grabaciones"), url = f => `/api/rec?` + new URLSearchParams({ f, k: K });
+  if (!r.length) return v.replaceChildren(h("p", { c: "load" }, "Todavía no hay grabaciones. Al terminar una canción, tu actuación queda guardada acá."));
+  v.replaceChildren(h("div", { c: "line" }, h("span", { style: "color:var(--dim)" }, `${r.length} ${r.length === 1 ? "grabación" : "grabaciones"} · ${Math.round(r.reduce((a, x) => a + x.b, 0) / 1e6)} MB`), h("button", { onclick: () => send({ c: "recdir" }) }, "Abrir la carpeta")),
+    ...r.map(x => { const m = x.f.replace(/\.\w+$/, "").match(/^(.*?)\s*\d{4}-\d\d-\d\d \d\d\.\d\d$/), au = h("audio", { controls: true, preload: "metadata", src: url(x.f), onplay: () => $$("#grabaciones audio").forEach(a => a !== au && a.pause()) });
+      const fila = h("div", { c: "rec" }, h("div", {}, h("b", {}, m ? m[1] : x.f), h("small", {}, new Date(x.t * 1000).toLocaleString("es-AR", { dateStyle: "long", timeStyle: "short" }))), au,
+        h("button", { c: "quiet", onclick: e => { if (!e.target.dataset.s) { e.target.dataset.s = 1; e.target.textContent = "¿Seguro?"; return } au.pause(); au.removeAttribute("src"); au.load(); setTimeout(() => { send({ c: "recdel", f: x.f }); setTimeout(grabaciones, 500) }, 150) } }, "Borrar")); return fila }));
+}
 const ICONS = [..."🎤🎧🎸🔥⭐🦊🐸🦄👑🌵🍕🎷"];
 async function perfiles() {
   const v = $("#perfiles"), up = (p, o) => { Object.assign(p, o); set({ profiles: S.profiles }); dock() }, st = await Promise.all(S.profiles.map(p => api("stats", { p: p.id })));
@@ -151,7 +161,7 @@ function welcome() {
 
 /* ---------- cantar ---------- */
 const mute = () => $$("#res audio").forEach(a => a.pause());   // corta la grabación que se esté escuchando
-function start(v) { mute(); cur = v; song = null; last = v; $("#res").hidden = true; $("#prep").hidden = false; $("#prep img").src = v.thumb || ""; $("#prep h2").textContent = v.song || v.title; $("#prep p").textContent = v.artist || v.channel || ""; $("#prep ul").replaceChildren(); const V = $("#vid"); V.pause(); V.removeAttribute("src"); V.load(); V.className = ""; $("#bg").style.backgroundImage = v.thumb ? `url("${encodeURI(v.thumb)}")` : ""; send({ c: "start", id: v.id, chart: v.chart && typeof v.chart === "string" ? v.chart : null, artist: v.chart && typeof v.chart === "string" ? v.artist : null, title: v.chart && typeof v.chart === "string" ? v.song : null }) }
+function start(v) { mute(); callar(); cur = v; song = null; last = v; $("#res").hidden = true; $("#prep").hidden = false; $("#prep img").src = v.thumb || ""; $("#prep h2").textContent = v.song || v.title; $("#prep p").textContent = v.artist || v.channel || ""; $("#prep ul").replaceChildren(); const V = $("#vid"); V.pause(); V.removeAttribute("src"); V.load(); V.className = ""; $("#bg").style.backgroundImage = v.thumb ? `url("${encodeURI(v.thumb)}")` : ""; send({ c: "start", id: v.id, chart: v.chart && typeof v.chart === "string" ? v.chart : null, artist: v.chart && typeof v.chart === "string" ? v.artist : null, title: v.chart && typeof v.chart === "string" ? v.song : null }) }
 $("#prepX").onclick = () => { $("#prep").hidden = true; send({ c: "cancel" }); cur = null; if (view === "sing") quit() };
 const shade = () => $("#shade").style.opacity = S.dim;
 function loadVideo(u) { const v = $("#vid"); if (v.dataset.u === u && v.src) return; v.dataset.u = u; v.src = u; v.oncanplay = () => { v.oncanplay = null; v.className = "on"; syncV(true) } }
@@ -208,7 +218,8 @@ function lane(L, y, H, t, T) {
   let run = null; const end = () => { if (!run) return; const x0 = X(run.a), w = X(run.b) - x0; if (run.b - run.a > (run.h ? .02 : .09)) { const hh = run.h ? nh * .74 : nh * .34; g.fillStyle = run.h ? c : c + "80"; rr(x0, Y(run.p) - hh / 2, Math.max(4, w), hh, Math.min(hh / 2, R)); g.fill() } run = null };
   for (let k = k0; k < tr.length; k++) { const r = tr[k]; if (r[3] && !(r[2] > 0)) { g.fillStyle = c; g.fillRect(X(r[1]), y + H - 38, 4, 9) } if (!(r[4] > 0)) continue; if (run && (r[1] - run.b > .16 || run.p !== r[4] || run.h !== r[5])) end(); if (!run) run = { a: r[1], b: r[1], p: r[4], h: r[5] }; run.b = r[1] } end();
   g.fillStyle = c; for (const s of sparks) if (s.i === L.i) { const a = (T - s.b) / 650; if (a < 1) { g.globalAlpha = 1 - a; g.beginPath(); g.arc(X(s.t) + s.vx * a, Y(s.m) + s.vy * a + 40 * a * a, 3.2 * (1 - a) + 1, 0, 7); g.fill() } } g.globalAlpha = 1;
-  g.restore(); g.fillStyle = "#ffffffcc"; g.fillRect(px - 1, y, 2, H); const q = lv[L.i]; const lr = tr[tr.length - 1]; let mm = lr && t - lr[1] < .35 && lr[4] > 0 ? lr[4] : q[2]; if (q[2] > 0 && mm > 0 && q[1] > V(L.i).gate_db) { while (mm < L.lo) mm += 12; while (mm > L.hi) mm -= 12; g.fillStyle = c; g.beginPath(); g.arc(px, clamp(Y(mm), y + 8, y + H - 8), 9, 0, 7); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 2.5; g.stroke() }
+  g.restore(); { const f = g.createLinearGradient(W - 300, 0, W - 120, 0); f.addColorStop(0, "#070b0e00"); f.addColorStop(1, "#070b0ed8"); g.fillStyle = f; g.fillRect(W - 300, y, 300, H) }
+  g.fillStyle = "#ffffffcc"; g.fillRect(px - 1, y, 2, H); const q = lv[L.i]; const lr = tr[tr.length - 1]; let mm = lr && t - lr[1] < .35 && lr[4] > 0 ? lr[4] : q[2]; if (q[2] > 0 && mm > 0 && q[1] > V(L.i).gate_db) { while (mm < L.lo) mm += 12; while (mm > L.hi) mm -= 12; g.fillStyle = c; g.beginPath(); g.arc(px, clamp(Y(mm), y + 8, y + H - 8), 9, 0, 7); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 2.5; g.stroke() }
   shown[L.i] += ((score[L.i] || 0) - shown[L.i]) * .12; g.textAlign = "right"; g.shadowColor = "#000"; g.shadowBlur = 10; g.font = F(50); g.fillStyle = c; g.fillText(Math.round(shown[L.i]).toLocaleString("es-AR"), W - 26, y + 48); g.font = F(19, 600); g.fillStyle = "#fff"; g.fillText(prof(L.i).name, W - 26, y + 72);
   const pp = pop.filter(p => p.pl === L.i && T - p.b < 1500).pop(); if (pp) { const a = (T - pp.b) / 1500, e = Math.min(1, a * 9); g.globalAlpha = a > .7 ? (1 - a) / .3 : 1; g.textAlign = "center"; g.font = F(34 + 16 * pp.r * e); g.fillStyle = pp.r > .8 ? "#5be38b" : pp.r > .4 ? c : "#cfd8dd"; g.fillText(pp.w + (pp.combo > 2 ? `  ×${pp.combo}` : ""), W * .5, y + 50 - a * 14); g.globalAlpha = 1 } g.shadowBlur = 0; sparks = sparks.filter(s => T - s.b < 650);
 }

@@ -13,6 +13,8 @@ h1,h2,h3{font-family:var(--disp);font-weight:700;line-height:1.05;letter-spacing
 .v-sing #home,.v-sing #dock{display:none}#sing{display:none;position:fixed;inset:0}.v-sing #sing{display:block}
 header{display:flex;align-items:baseline;gap:36px;margin-bottom:26px;flex-wrap:wrap}header h1{font-size:46px;color:var(--p1)}
 nav{display:flex;gap:4px}nav button{background:none;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--dim);font-size:18px;padding:.4em .7em}nav .on{color:var(--tx);border-color:var(--p1)}
+#nueva{margin-left:auto;font-size:15px}body:has(#res:not([hidden])) #sing{visibility:hidden}
+.rec{display:grid;grid-template-columns:minmax(200px,1fr) minmax(260px,420px) auto;gap:6px 18px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);max-width:1100px}.rec small{display:block;color:var(--dim)}.rec audio{width:100%}
 .tab{display:none}.tab.on{display:block}
 #sf{display:flex;gap:10px;position:relative;max-width:920px}#q{flex:1;min-width:0;font-size:24px;padding:.6em .8em;border-radius:10px;border:2px solid var(--line);background:var(--pan)}#q:focus{border-color:var(--p1);outline:0}#sf .go{font-size:19px;padding:0 1.5em;border-radius:10px}
 #sug{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:5;background:var(--pan2);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 16px 40px #000a}#sug button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:0;padding:.6em 1.2em}#sug button:hover,#sug .sel{background:#2f3f4a}

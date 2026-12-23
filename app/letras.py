@@ -11,7 +11,7 @@ import re
 import xml.etree.ElementTree as ET
 import zlib
 
-from .textos import main_artist, norm, similar, strip_feat
+from .textos import clean_title, cubre, main_artist, norm, similar, strip_feat
 
 UA = {"User-Agent": "Mozilla/5.0 karaoke-app/1.0"}
 CREDIT = re.compile(r"^\s*(作词|作曲|编曲|制作人|词|曲|lyrics by|composed by|written by|produced by|作詞|编|混音|母带|录音|监制|"
@@ -534,6 +534,27 @@ def rank(c, dur):
     if len(c["lines"]) < 6:
         s -= 40
     return s
+
+
+async def catalogo(s, title, channel, dur=0):
+    """Artista y tema reales según Deezer, para videos con el título desordenado. None si no hay seguridad."""
+    ch = re.sub(r"\s*(- Topic|VEVO)\s*$", "", channel or "", flags=re.I)
+    limpio = re.sub(r"[^\w']+", " ", clean_title(title)).strip()
+    todo, mejor = f"{title} {ch}", None
+    for t in dict.fromkeys((limpio, f"{ch} {limpio}")):
+        async with s.get("https://api.deezer.com/search", params=dict(q=t, limit=10), headers=UA) as r:
+            d = await r.json(content_type=None)
+        for i, it in enumerate(d.get("data") or []):
+            a, n = it["artist"]["name"], re.sub(r"\s*[\(\[].*$", "", it["title"]) or it["title"]
+            ca, cn = cubre(a, todo), cubre(n, title)
+            if ca < .99 or cn < .75:
+                continue
+            resto = " ".join(w for w in norm(limpio).split() if w not in norm(a).split())
+            p = cn + similar(n, resto) - (.3 if dur and abs(it["duration"] - dur) > 40 else 0) - .02 * i
+            if not mejor or p > mejor[0]:
+                mejor = p, a, n
+        if mejor:
+            return mejor[1:]
 
 
 async def search_all(s, q, timeout=7.0):

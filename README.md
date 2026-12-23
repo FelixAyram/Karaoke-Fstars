@@ -25,6 +25,8 @@ Necesita Windows 10 u 11 de 64 bits, internet, un micrófono y unos 2 GB libres.
 | ![Puntajes de los dos cantantes](fotos/resultados.jpg) | ![Panel con volumen, autotune, reverb y efectos](fotos/controles.jpg) |
 | **Ajustes del micrófono** | **Perfiles** |
 | ![Calibración, efectos y tono](fotos/ajustes.jpg) | ![Perfiles con nivel, color e ícono](fotos/perfiles.jpg) |
+| **Tus grabaciones** | **Inicio** |
+| ![Lista de grabaciones para escuchar o borrar](fotos/grabaciones.jpg) | ![Buscador y canciones recientes](fotos/inicio.jpg) |
 
 ## Cómo se usa
 
@@ -40,6 +42,7 @@ Mientras cantás: `Esc` pausa, `C` controles, `F` pantalla completa.
 - **Notas** de partituras UltraStar públicas si las hay. Si no, las mide de la voz del cantante en la grabación, y ahí puede haber errores.
 - **Micrófono**: anti-eco para usar parlantes, reducción de ruido, ecualizador, compresor, autotune, reverb y más.
 - **Puntaje**, niveles, perfiles, ranking y grabación de tu actuación con la voz mezclada.
+- **Títulos desordenados:** reconoce artista y tema con el catálogo de Deezer, así encuentra la letra aunque el video esté mal nombrado.
 - **Saltos** de partes sin música con los datos de SponsorBlock.
 - Sin inteligencia artificial y sin usar la placa de video para el audio: todo es procesamiento de señal.
 

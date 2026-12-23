@@ -4,6 +4,7 @@ import glob
 import os
 import sys
 
+VERSION = "1.1.0"
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EMPAQUETADO = os.path.normcase(os.path.dirname(os.path.abspath(sys.executable))) == os.path.normcase(os.path.join(HERE, "python"))
 FECHA = 1700000000              # fecha fija de los .py: con otra, el motor ya compilado no se reconoce

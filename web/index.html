@@ -3,12 +3,12 @@
 <body data-k="%TOKEN%" class="v-home">
 <div id="bg"><video id="vid" muted playsinline></video><div id="shade"></div></div>
 <main id="home">
-  <header><h1>Karaoke</h1><nav id="tabs"><button data-t="buscar" class="on">Cantar</button><button data-t="ranking">Ranking</button><button data-t="perfiles">Perfiles</button><button data-t="ajustes">Ajustes</button></nav></header>
+  <header><h1>Karaoke</h1><nav id="tabs"><button data-t="buscar" class="on">Cantar</button><button data-t="ranking">Ranking</button><button data-t="grabaciones">Grabaciones</button><button data-t="perfiles">Perfiles</button><button data-t="ajustes">Ajustes</button></nav><button id="nueva" class="go" hidden></button></header>
   <section id="buscar" class="tab on">
     <form id="sf" autocomplete="off"><input id="q" type="search" placeholder="¿Qué cantamos? Tema, artista o link de YouTube" aria-label="Buscar canción"><button class="go">Buscar</button><div id="sug" hidden></div></form>
     <div id="queue" hidden></div><div id="results"></div>
   </section>
-  <section id="ranking" class="tab"></section><section id="perfiles" class="tab"></section><section id="ajustes" class="tab"></section>
+  <section id="ranking" class="tab"></section><section id="grabaciones" class="tab"></section><section id="perfiles" class="tab"></section><section id="ajustes" class="tab"></section>
 </main>
 <footer id="dock"></footer>
 <div id="sing"><canvas id="cv"></canvas>

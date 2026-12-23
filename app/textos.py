@@ -10,7 +10,7 @@ _TAIL = re.compile(r"\s*[-|]?\s*\b(official|oficial)\s*(music|lyric|hd|4k)?\s*(v
 
 
 def norm(s):
-    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode() or (s or "")
+    s = "".join(c for c in unicodedata.normalize("NFKD", s or "") if not unicodedata.combining(c))     # deja otros alfabetos
     s = s.lower().replace("&", " and ")
     return re.sub(r"[^\w]+", " ", s).strip()
 
@@ -62,6 +62,18 @@ def similar(a, b):
             left.remove(i)
             k += 1
     return max(w, 2 * k / (len(p) + len(q)))
+
+
+_VACIAS = set("el la los las lo un una de del y a the an and of en in".split())
+
+
+def cubre(a, b):
+    """Qué parte de las palabras de «a» aparece en «b» (0..1)."""
+    b = norm(b)
+    ws = [w for w in norm(a).split() if w not in _VACIAS] or norm(a).split()
+    B = set(b.split())
+    junto = b.replace(" ", "")                      # japonés, chino…: no separan con espacios
+    return sum(w in B or not w.isascii() and w in junto for w in ws) / len(ws) if ws else 0.0
 
 
 def strip_feat(t):

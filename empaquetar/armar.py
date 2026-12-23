@@ -13,6 +13,8 @@ APP = os.path.join(DIST, "Karaoke Fstars")
 PYDIR = os.path.join(APP, "python")
 PY = os.path.join(PYDIR, "python.exe")
 VERSION = (sys.argv[1] if len(sys.argv) > 1 else "0.0.0").lstrip("v")
+if VERSION != "0.0.0" and f'VERSION = "{VERSION}"' not in open(os.path.join(RAIZ, "app", "__init__.py"), encoding="utf8").read():
+    sys.exit(f"app/__init__.py no dice VERSION = {VERSION}")
 FECHA = 1700000000                      # la misma que app/__init__.py
 
 
