@@ -20,6 +20,8 @@ Necesita Windows 10 u 11 de 64 bits, internet, un micrófono y unos 2 GB libres.
 
 ### [⬇ Descargar para Android](https://github.com/FelixAyram/Karaoke-Fstars/releases/latest/download/Karaoke-Fstars.apk)
 
+![La app en un celular acostado, con las notas y la letra](fotos/celular.jpg)
+
 Un solo APK para todos los celulares y tablets con Android 7 o más nuevo. Abrilo desde el celular: Android te pide permiso para instalar apps desde el navegador, porque no viene de Play Store.
 
 - Canta una persona, con el micrófono del celular.

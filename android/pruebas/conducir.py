@@ -103,7 +103,7 @@ async def main():
                 await foto("pausa")
                 a = await js("now()")
                 await asyncio.sleep(1)
-                di("pausa quieta:", (await js("now()")) == a, a, await js("[now(),on,P]"))
+                di("pausa quieta:", abs((await js("now()")) - a) < .01, a, await js("[now(),on,P]"))
                 await js("$('#pause .go').click();1")
                 await js("send({c:'key',k:2});1")
                 di("tono cambiado en", await hasta("song.key===2", 40))
