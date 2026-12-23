@@ -1,0 +1,58 @@
+/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/app/app/datos.py:33: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data/user/0/io.github.felixayram.karaoke/files/karaoke/datos/ajustes.json' mode='r' encoding='utf8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/app/app/servidor.py:800: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data/user/0/io.github.felixayram.karaoke/files/karaoke/web/index.html' mode='r' encoding='utf8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+precarga lista en 0.3 s; JavaScript: anda
+/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/app/app/ultrastar.py:136: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data/user/0/io.github.felixayram.karaoke/files/karaoke/datos/indice.json' mode='w' encoding='utf8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+[0.0] Buscando el audio…
+[0.0] Consultando 10 fuentes de letra…
+[0.0] Buscando partitura UltraStar…
+[0.0] Decodificando…
+[0.0] Video listo
+[3.4] Audio listo
+[3.4] Midiendo la melodía del cantante…
+[4.0] Melodía medida
+/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/app/app/ultrastar.py:206: ResourceWarning: unclosed file <_io.BufferedReader name='/data/user/0/io.github.felixayram.karaoke/files/karaoke/datos/ultrastar/arroz/Arroz con leche.txt'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+[4.0] Partitura UltraStar encontrada y alineada
+[4.0] Sin letra sincronizada
+listo en 4.3s: Tradicional - Arroz con leche | UltraStar (tu carpeta) | letras {}
+[0.0] Buscando el audio…
+[0.0] Consultando 10 fuentes de letra…
+[0.0] Buscando partitura UltraStar…
+[0.0] Decodificando…
+[0.0] Audio listo
+[0.0] Midiendo la melodía del cantante…
+[0.0] Video listo
+[0.0] Melodía medida
+[0.0] Partitura UltraStar encontrada y alineada
+[0.0] Sin letra sincronizada
+listo en 0.6s: Tradicional - Arroz con leche | UltraStar (tu carpeta) | letras {}
+[0.0] Buscando el audio…
+ERROR: [youtube] T_FkEw27XJ0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+ERROR: [youtube] T_FkEw27XJ0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+Traceback (most recent call last):
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/requirements/yt_dlp/YoutubeDL.py", line 1738, in wrapper
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/requirements/yt_dlp/YoutubeDL.py", line 1873, in __extract_info
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/requirements/yt_dlp/extractor/common.py", line 767, in extract
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/requirements/yt_dlp/extractor/youtube/_video.py", line 4244, in _real_extract
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/requirements/yt_dlp/extractor/common.py", line 1274, in raise_no_formats
+yt_dlp.utils.ExtractorError: [youtube] T_FkEw27XJ0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/app/app/servidor.py", line 595, in go
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/app/app/servidor.py", line 232, in prepare
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/app/app/servidor.py", line 352, in otro_video
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/app/app/servidor.py", line 230, in prepare
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/app/app/servidor.py", line 202, in get_info
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/app/app/servidor.py", line 196, in go
+  File "stdlib/concurrent/futures/thread.py", line 58, in run
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/app/app/youtube.py", line 79, in info
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/requirements/yt_dlp/YoutubeDL.py", line 1727, in extract_info
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/requirements/yt_dlp/YoutubeDL.py", line 1756, in wrapper
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/requirements/yt_dlp/YoutubeDL.py", line 1172, in report_error
+  File "/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/requirements/yt_dlp/YoutubeDL.py", line 1110, in trouble
+yt_dlp.utils.DownloadError: ERROR: [youtube] T_FkEw27XJ0: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
