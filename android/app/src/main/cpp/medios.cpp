@@ -54,10 +54,10 @@ std::string decodificar(const char *src, const char *d48, const char *d16) {
     bool ent = false, sal = false;
     int quieto = 0;
     size_t total = 0;
-    while (!sal && quieto < 500) {
+    while (!sal && quieto < 2000) {
         quieto++;
         if (!ent) {
-            ssize_t i = AMediaCodec_dequeueInputBuffer(co, 5000);
+            ssize_t i = AMediaCodec_dequeueInputBuffer(co, 0);
             if (i >= 0) {
                 quieto = 0;
                 size_t cap;
@@ -68,7 +68,7 @@ std::string decodificar(const char *src, const char *d48, const char *d16) {
             }
         }
         AMediaCodecBufferInfo inf;
-        ssize_t j = AMediaCodec_dequeueOutputBuffer(co, &inf, 5000);
+        ssize_t j = AMediaCodec_dequeueOutputBuffer(co, &inf, quieto ? 5000 : 0);
         if (j == AMEDIACODEC_INFO_OUTPUT_FORMAT_CHANGED) {
             AMediaFormat *f = AMediaCodec_getOutputFormat(co);
             AMediaFormat_getInt32(f, AMEDIAFORMAT_KEY_SAMPLE_RATE, &sr);
@@ -128,10 +128,10 @@ std::string codificar(const char *dst, const std::function<int(float *, int)> &p
     int quieto = 0;
     std::vector<float> x;
     std::string err;
-    while (!sal && quieto < 500) {
+    while (!sal && quieto < 2000) {
         quieto++;
         if (!ent) {
-            ssize_t i = AMediaCodec_dequeueInputBuffer(co, 2000);
+            ssize_t i = AMediaCodec_dequeueInputBuffer(co, 0);
             if (i >= 0) {
                 quieto = 0;
                 size_t cap;
@@ -146,7 +146,7 @@ std::string codificar(const char *dst, const std::function<int(float *, int)> &p
             }
         }
         AMediaCodecBufferInfo inf;
-        ssize_t j = AMediaCodec_dequeueOutputBuffer(co, &inf, 2000);
+        ssize_t j = AMediaCodec_dequeueOutputBuffer(co, &inf, quieto ? 5000 : 0);
         if (j == AMEDIACODEC_INFO_OUTPUT_FORMAT_CHANGED) {
             AMediaFormat *g = AMediaCodec_getOutputFormat(co);
             pista = AMediaMuxer_addTrack(mu, g);

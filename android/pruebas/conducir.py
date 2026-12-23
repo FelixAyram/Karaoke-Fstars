@@ -48,6 +48,8 @@ async def main():
             async def foto(f):
                 r = await c("Page.captureScreenshot", format="jpeg", quality=80)
                 open(os.path.join(OUT, f + ".jpg"), "wb").write(base64.b64decode(r["data"]))
+                if not URL:                                     # lo que de verdad se ve en la pantalla
+                    os.system(f"adb exec-out screencap -p > {OUT}/real_{f}.png")
 
             async def hasta(e, t=40):
                 t0 = time.time()
@@ -67,6 +69,7 @@ async def main():
 
             def di(*a):
                 print(*a, flush=True)
+            await js("window.ERR=[];addEventListener('error',e=>ERR.push(e.message+' '+e.lineno));1")
             await tam(393, 830)
             if URL:
                 await c("Page.navigate", url=URL); await asyncio.sleep(1.5)
@@ -88,6 +91,8 @@ async def main():
                 di("carga, cortes, retardo, puntos:", await js("new Promise(r=>{const o=H.t;H.t=m=>{H.t=o;o(m);r(JSON.stringify([m.load,m.xr,m.lat,m.sc]))}})"))
                 await tam(830, 393)
                 await foto("cantando_h")
+                di("lienzo:", await js("""(()=>{const d=g.getImageData(0,0,cv.width,cv.height).data;let n=0;for(let i=3;i<d.length;i+=4)n+=d[i]>0;
+                    const r=cv.getBoundingClientRect(),v=$('#vid');return [cv.width,cv.height,r.width,r.height,Math.round(n/d.length*400)+'% pintado',devicePixelRatio,innerWidth,innerHeight,'video '+v.readyState+' '+v.className,'errores '+JSON.stringify(window.ERR)]})()"""))
                 await tam(393, 830)
                 await js("$('#bMix').click();1")
                 await asyncio.sleep(.5)
@@ -98,7 +103,7 @@ async def main():
                 await foto("pausa")
                 a = await js("now()")
                 await asyncio.sleep(1)
-                di("pausa quieta:", (await js("now()")) == a)
+                di("pausa quieta:", (await js("now()")) == a, a, await js("[now(),on,P]"))
                 await js("$('#pause .go').click();1")
                 await js("send({c:'key',k:2});1")
                 di("tono cambiado en", await hasta("song.key===2", 40))
