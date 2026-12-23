@@ -27,8 +27,37 @@ def ensure_env():
     sys.exit(subprocess.call([instalar.PY, os.path.abspath(__file__), *sys.argv[1:]]))
 
 
+def aviso(texto, tipo=0x10):
+    import ctypes
+    return ctypes.windll.user32.MessageBoxW(None, texto, "Karaoke Fstars", tipo | 0x40000)
+
+
+def webview2():
+    """La ventana usa WebView2: viene con Windows 11 y casi todos los Windows 10. Si falta, ofrece bajarlo."""
+    import winreg
+    k = r"Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
+    for raiz, ruta in ((winreg.HKEY_LOCAL_MACHINE, "SOFTWARE\\WOW6432Node\\" + k), (winreg.HKEY_CURRENT_USER, "Software\\" + k)):
+        try:
+            with winreg.OpenKey(raiz, ruta) as h:
+                if winreg.QueryValueEx(h, "pv")[0] not in ("", "0.0.0.0"):
+                    return True
+        except OSError:
+            pass
+    if aviso("Falta un componente gratuito de Microsoft (WebView2) para mostrar la ventana.\n\n¿Lo bajamos? Instalalo y volvé a abrir el karaoke.", 0x34) == 6:
+        import webbrowser
+        webbrowser.open("https://go.microsoft.com/fwlink/p/?LinkId=2124703")
+    return False
+
+
 def main():
     sys.path.insert(0, HERE)
+    if sys.stdout is None:                          # sin consola (.exe): lo que pase queda anotado
+        os.makedirs(os.path.join(HERE, "datos"), exist_ok=True)
+        sys.stdout = sys.stderr = open(os.path.join(HERE, "datos", "registro.txt"), "w", encoding="utf8", buffering=1)
+    if os.name == "nt" and "--navegador" not in sys.argv and not webview2():
+        return
+    from app import actualizar
+    actualizar.usar()
     for s in (sys.stdout, sys.stderr):
         if s:
             s.reconfigure(encoding="utf8", errors="replace")
@@ -82,5 +111,13 @@ def main():
 
 if __name__ == "__main__":
     multiprocessing.freeze_support()
-    ensure_env()
-    main()
+    try:
+        if not os.path.exists(os.path.join(HERE, "python", "python.exe")):      # el paquete .exe ya viene completo
+            ensure_env()
+        main()
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        if os.name == "nt" and os.path.basename(sys.executable).lower() == "pythonw.exe":
+            aviso("No se pudo abrir el karaoke.\n\n" + traceback.format_exc()[-700:])
+        sys.exit(1)

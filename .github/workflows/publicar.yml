@@ -1,0 +1,42 @@
+# Al subir una etiqueta v1.2.3: arma el .exe en una máquina limpia, lo prueba y publica la versión.
+name: Publicar
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Armar
+        shell: pwsh
+        run: |
+          if (-not (Test-Path 'C:\Program Files*\Inno Setup 6\ISCC.exe')) { choco install innosetup -y --no-progress; if ($LASTEXITCODE) { exit 1 } }
+          pip install -q uv==0.14.0
+          $v = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { '0.0.0' }
+          python empaquetar/armar.py $v
+          if ($LASTEXITCODE) { exit 1 }
+      - name: Probar el instalador
+        shell: pwsh
+        run: ./empaquetar/probar.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prueba
+          path: dist/prueba
+          if-no-files-found: ignore
+      - name: Publicar la versión
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Get-FileHash dist/Karaoke-Fstars-*.* -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content dist/SHA256.txt
+          gh release create $env:GITHUB_REF_NAME dist/Karaoke-Fstars-Instalador.exe dist/Karaoke-Fstars-Portable.zip dist/SHA256.txt --title "Karaoke Fstars $env:GITHUB_REF_NAME" --notes-file empaquetar/novedades.md
+          if ($LASTEXITCODE) { exit 1 }

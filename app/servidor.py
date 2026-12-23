@@ -16,13 +16,13 @@ import aiohttp
 import numpy as np
 from aiohttp import WSMsgType, web
 
-from . import analysis as an
+from . import actualizar, analysis as an
 from . import cancion, engine, letras, textos, ultrastar
 from . import youtube as yt
+from . import HERE
 from .datos import COLORS, Store, seal, unseal
 from .juego import Game
 
-HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(HERE, "datos")
 CACHE = os.path.join(DATA, "cache")
 SPEAKER = dict(aec=1, monitor=0, antifb=1)
@@ -761,6 +761,10 @@ class App:
             from yt_dlp.extractor import youtube  # noqa: F401
             m = an.melody(np.random.default_rng(0).standard_normal((32000, 2)).astype(np.float32) * .1)
             cancion.song_key(m)
+            try:
+                actualizar.buscar()
+            except Exception as e:
+                print("sin actualizar yt-dlp:", repr(e), flush=True)
         self.loop.run_in_executor(self.pool, warm)
         return self.port
 
@@ -776,7 +780,7 @@ def friendly(e):
     for k, v in (("Sign in to confirm", "YouTube pide iniciar sesión para este video. Probá con otra versión del tema."),
                  ("not available in your country", "Ese video no está disponible en tu país. Probá con otro."),
                  ("Private video", "Ese video es privado."), ("Video unavailable", "Ese video ya no está disponible."),
-                 ("getaddrinfo", "No hay conexión a internet."), ("HTTP Error 403", "YouTube rechazó la descarga. Probá de nuevo o actualizá yt-dlp desde Karaoke.bat --actualizar.")):
+                 ("getaddrinfo", "No hay conexión a internet."), ("HTTP Error 403", "YouTube rechazó la descarga. Probá de nuevo. Si sigue, cerrá y volvé a abrir la app: se actualiza sola.")):
         if k in t:
             return v
     return t[:220] or type(e).__name__

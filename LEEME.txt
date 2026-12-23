@@ -14,6 +14,6 @@ Autotune: solo cambia lo que se escucha. El puntaje mide tu voz real.
 ★ Con partitura: notas hechas a mano, el puntaje más preciso.
 Sin partitura, las notas se miden de la grabación y pueden tener errores.
 
-Si YouTube deja de andar: Karaoke.bat --actualizar
+Si YouTube deja de andar, cerrá y volvé a abrir la app: se actualiza sola.
 Tus datos: carpeta "datos". Grabaciones: carpeta "grabaciones".
 Partituras propias (.txt de UltraStar o USDB Syncer): Ajustes > Letras y partituras.

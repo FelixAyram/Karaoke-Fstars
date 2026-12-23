@@ -6,3 +6,5 @@ grabaciones/
 pruebas/
 __pycache__/
 *.lnk
+dist/
+*.exe

@@ -1,0 +1,11 @@
+KARAOKE FSTARS
+
+Abrí "Karaoke Fstars.exe". No hace falta instalar nada más.
+
+La primera vez tocá "Calibrar ahora" para ajustar el micrófono.
+Mientras cantás: Esc pausa, C controles, F pantalla completa.
+
+Tus perfiles y puntajes quedan en la carpeta "datos" y tus grabaciones en
+"grabaciones". Si algo falla, el detalle está en datos\registro.txt.
+
+https://github.com/FelixAyram/Karaoke-Fstars

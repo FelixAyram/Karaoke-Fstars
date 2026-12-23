@@ -12,10 +12,17 @@ MARCA = os.path.join(VENV, "listo")
 REQ = os.path.join(HERE, "requirements.txt")
 
 
+VERSION = 2          # subirla obliga a repasar la instalación
+
+
+def requisitos():
+    return open(REQ, encoding="utf8").read() + f"# {VERSION}\n"
+
+
 def al_dia():
     """¿El entorno está completo y corresponde a esta versión?"""
     try:
-        return open(MARCA, encoding="utf8").read() == open(REQ, encoding="utf8").read()
+        return open(MARCA, encoding="utf8").read() == requisitos()
     except OSError:
         return False
 
@@ -41,7 +48,7 @@ def instalar():
     if WIN:
         acceso()
     with open(MARCA, "w", encoding="utf8") as f:
-        f.write(open(REQ, encoding="utf8").read())
+        f.write(requisitos())
     shutil.rmtree(os.path.join(HERE, ".uv", "cache"), ignore_errors=True)
     print("  Listo.", flush=True)
 
@@ -53,6 +60,11 @@ def motor():
     f = os.path.join(os.path.dirname(sys.executable), "ffmpeg.exe" if WIN else "ffmpeg")
     if not os.path.exists(f):
         shutil.copy2(imageio_ffmpeg.get_ffmpeg_exe(), f)
+    if WIN:                                         # numba la pide y no viene con Windows: llvmlite trae una
+        import glob
+        import sysconfig
+        d = glob.glob(os.path.join(sysconfig.get_paths()["purelib"], "llvmlite.libs", "msvcp140*.dll"))
+        shutil.copy2(d[0], os.path.join(os.path.dirname(sys.executable), "msvcp140.dll"))
     import types
     import numpy as np
     from app import analysis, calibrar, engine, servidor

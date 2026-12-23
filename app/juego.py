@@ -89,7 +89,7 @@ class Player:
                 n[5] += g
                 self.pts += 9000 * g * n[3] / self.total
                 self.lg[n[4]] += g * n[3]
-                if n[3] > 1 and n[5] >= dur * .98:
+                if n[3] > 1 and n[5] >= dur * .98 > n[5] - g:           # recién completada
                     self.gold += 1
         return (show, hit)
 
