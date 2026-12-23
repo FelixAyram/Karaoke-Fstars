@@ -1,0 +1,29 @@
+ruta: parlante | Parlante del celular | parlantes | mic Micrófono del celular
+busqueda: [[{"path":"/data/user/0/io.github.felixayram.karaoke/files/karaoke/datos/ultrastar/arroz/Arroz con leche.txt","artist":"Tradicional","title":"Arroz con leche","id":"local_d00d52207b65","src":"local","cover":"/cover/local_d00d52207b65","video":null}],20]
+Traceback (most recent call last):
+  File "/home/runner/work/Karaoke-Fstars/Karaoke-Fstars/android/pruebas/conducir.py", line 150, in <module>
+    asyncio.run(main())
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/runner/work/Karaoke-Fstars/Karaoke-Fstars/android/pruebas/conducir.py", line 88, in main
+    di("local lista en", await hasta("view==='sing'", 90))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Karaoke-Fstars/Karaoke-Fstars/android/pruebas/conducir.py", line 57, in hasta
+    if await js(e):
+       ^^^^^^^^^^^
+  File "/home/runner/work/Karaoke-Fstars/Karaoke-Fstars/android/pruebas/conducir.py", line 42, in js
+    r = await c("Runtime.evaluate", expression=e, awaitPromise=True, returnByValue=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Karaoke-Fstars/Karaoke-Fstars/android/pruebas/conducir.py", line 37, in c
+    r = json.loads((await w.receive()).data)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/json/__init__.py", line 339, in loads
+    raise TypeError(f'the JSON object must be str, bytes or bytearray, '
+TypeError: the JSON object must be str, bytes or bytearray, not NoneType

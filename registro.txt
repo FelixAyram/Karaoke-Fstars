@@ -1,0 +1,8 @@
+/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/app/app/datos.py:33: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data/user/0/io.github.felixayram.karaoke/files/karaoke/datos/ajustes.json' mode='r' encoding='utf8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/app/app/servidor.py:800: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data/user/0/io.github.felixayram.karaoke/files/karaoke/web/index.html' mode='r' encoding='utf8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+sin revisar versión: KeyError('tag_name')
+precarga lista en 0.8 s; JavaScript: anda
+/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/app/app/actualizar.py:54: ResourceWarning: unclosed file <_io.TextIOWrapper name='/data/user/0/io.github.felixayram.karaoke/files/karaoke/datos/ytdlp/revisado.json' mode='r' encoding='utf-8'>
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
