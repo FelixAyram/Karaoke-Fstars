@@ -9,3 +9,12 @@ La versión .exe de Karaoke Fstars incluye estos programas de terceros, sin modi
 - Biblioteca de Visual C++ (msvcp140.dll), componente redistribuible de Microsoft.
 
 El texto de cada licencia de Python está en python\Lib\site-packages, en la carpeta .dist-info de cada paquete.
+
+La versión para Android incluye:
+
+- Chaquopy, licencia MIT. https://chaquo.com/chaquopy  Python 3.11, licencia PSF.
+- Oboe, licencia Apache 2.0. https://github.com/google/oboe
+- Signalsmith Stretch y Signalsmith Linear, licencia MIT, Geraint Luff / Signalsmith Audio. https://github.com/Signalsmith-Audio
+- QuickJS-ng, licencia MIT. https://github.com/quickjs-ng/quickjs
+- AndroidX Core, licencia Apache 2.0.
+- yt-dlp y yt-dlp-ejs (Unlicense), NumPy (BSD), aiohttp (Apache 2.0), PyCryptodome (BSD y dominio público), certifi (MPL 2.0).

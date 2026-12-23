@@ -4,6 +4,8 @@
 datos/
 grabaciones/
 /pruebas/
+*.p12
+clave.txt
 __pycache__/
 *.lnk
 dist/

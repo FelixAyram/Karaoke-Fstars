@@ -1,14 +1,18 @@
 ## Novedades
 
-- **Más canciones con letra:** reconoce artista y tema aunque el título del video esté desordenado o en otro alfabeto.
-- **Videos bloqueados:** si el que elegiste pide edad o no está disponible, usa otro del mismo tema.
-- **Pestaña Grabaciones:** escuchá, borrá o abrí la carpeta de tus actuaciones. Las nuevas ocupan cerca de ocho veces menos.
-- **Aviso de versión nueva** dentro de la app.
-- El puntaje ya no se encima con las notas y los resultados se leen mejor.
+- **Ahora también en Android:** la misma app en un solo APK para cualquier celular o tablet con Android 7 o más nuevo. Canta una persona, con el micrófono del celular.
+- Con auriculares de cable te escuchás con autotune y efectos. Con el parlante, la app saca la música de tu micrófono.
+- Las grabaciones se comparten directo por WhatsApp o donde quieras.
 
-Si ya tenías la app, instalá esta encima: tus perfiles, puntajes y grabaciones se conservan.
+Si ya tenías la app en Windows, instalá esta encima: tus perfiles, puntajes y grabaciones se conservan.
 
 ## Descargas
+
+### Android
+
+**Karaoke-Fstars.apk**: abrilo desde el celular. Android te va a pedir permiso para instalar apps desde el navegador, porque no viene de Play Store.
+
+### Windows
 
 **Karaoke-Fstars-Instalador.exe**: lo recomendado. Doble clic, se instala sin pedir permisos de administrador y deja el acceso directo.
 

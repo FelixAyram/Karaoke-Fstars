@@ -6,8 +6,7 @@ on:
   workflow_dispatch:
   workflow_call:
     secrets:
-      LLAVE_BASE64: {required: false}
-      LLAVE_CLAVE: {required: false}
+      LLAVE_ANDROID: {required: false}
 permissions:
   contents: read
 jobs:
@@ -34,11 +33,11 @@ jobs:
         with: {gradle-version: "8.10.2"}
       - name: Armar
         env:
-          LLAVE_BASE64: ${{ secrets.LLAVE_BASE64 }}
-          LLAVE_CLAVE: ${{ secrets.LLAVE_CLAVE }}
+          LLAVE_ANDROID: ${{ secrets.LLAVE_ANDROID }}     # clave:base64, la crea android/llave.ps1
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "cmake;3.22.1" "platforms;android-35" "build-tools;35.0.0" > /dev/null
-          if [ -n "$LLAVE_BASE64" ]; then echo "$LLAVE_BASE64" | base64 -d > "$RUNNER_TEMP/llave.p12"; export LLAVE="$RUNNER_TEMP/llave.p12"; else echo "::warning::Sin llave: el APK queda firmado solo para pruebas"; fi
+          if [ -n "$LLAVE_ANDROID" ]; then export LLAVE="$RUNNER_TEMP/llave.p12" LLAVE_CLAVE="${LLAVE_ANDROID%%:*}"; echo "::add-mask::$LLAVE_CLAVE"; echo "${LLAVE_ANDROID#*:}" | base64 -d > "$LLAVE"
+          elif [ "$GITHUB_REF_TYPE" = tag ]; then echo "::error::Falta el secreto LLAVE_ANDROID: sin una firma fija no se puede publicar"; exit 1; else echo "::warning::Sin llave: el APK queda firmado solo para pruebas"; fi
           gradle -p android :app:assembleRelease --no-daemon --stacktrace
           cp android/app/build/outputs/apk/release/app-release.apk karaoke.apk
           B=$ANDROID_HOME/build-tools/35.0.0; $B/apksigner verify --print-certs karaoke.apk | head -3; $B/aapt2 dump badging karaoke.apk | grep -E "^package|native-code|Version"

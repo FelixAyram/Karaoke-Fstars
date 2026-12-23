@@ -1,4 +1,4 @@
-# Al subir una etiqueta v1.2.3: arma el .exe en una máquina limpia, lo prueba y publica la versión.
+# Al subir una etiqueta v1.2.3: arma y prueba el .exe y el APK en máquinas limpias, y publica todo junto.
 name: Publicar
 on:
   push:
@@ -31,12 +31,24 @@ jobs:
           name: prueba
           path: dist/prueba
           if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with: {name: windows, path: dist/Karaoke-Fstars-*.*, compression-level: 0}
+  android:
+    uses: ./.github/workflows/android.yml
+    secrets: inherit
+  publicar:
+    if: github.ref_type == 'tag'
+    needs: [windows, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: windows, path: dist}
+      - uses: actions/download-artifact@v4
+        with: {name: apk, path: dist}
       - name: Publicar la versión
-        if: github.ref_type == 'tag'
-        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          Get-FileHash dist/Karaoke-Fstars-*.* -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Set-Content dist/SHA256.txt
-          gh release create $env:GITHUB_REF_NAME dist/Karaoke-Fstars-Instalador.exe dist/Karaoke-Fstars-Portable.zip dist/SHA256.txt --title "Karaoke Fstars $env:GITHUB_REF_NAME" --notes-file empaquetar/novedades.md
-          if ($LASTEXITCODE) { exit 1 }
+          cd dist && mv karaoke.apk Karaoke-Fstars.apk && ls -lh && sha256sum Karaoke-Fstars* > SHA256.txt
+          gh release create "$GITHUB_REF_NAME" Karaoke-Fstars.apk Karaoke-Fstars-Instalador.exe Karaoke-Fstars-Portable.zip SHA256.txt --title "Karaoke Fstars $GITHUB_REF_NAME" --notes-file ../empaquetar/novedades.md

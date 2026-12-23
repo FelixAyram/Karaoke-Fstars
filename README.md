@@ -2,7 +2,7 @@
 
 # Karaoke Fstars
 
-Karaoke para Windows con cualquier canción de YouTube: letra sincronizada, video de fondo, puntaje según tu afinación y dos micrófonos.
+Karaoke para Windows y Android con cualquier canción de YouTube: letra sincronizada, video de fondo y puntaje según tu afinación. En la PC, con dos micrófonos.
 
 ![Dos personas cantando a la vez, con las notas y la letra](fotos/cantando.jpg)
 
@@ -17,6 +17,15 @@ Doble clic y listo: trae todo incluido, no pide permisos de administrador y deja
 Si Windows muestra "Windows protegió su PC", es porque el archivo no está firmado: **Más información** y después **Ejecutar de todas formas**.
 
 Necesita Windows 10 u 11 de 64 bits, internet, un micrófono y unos 2 GB libres.
+
+### [⬇ Descargar para Android](https://github.com/FelixAyram/Karaoke-Fstars/releases/latest/download/Karaoke-Fstars.apk)
+
+Un solo APK para todos los celulares y tablets con Android 7 o más nuevo. Abrilo desde el celular: Android te pide permiso para instalar apps desde el navegador, porque no viene de Play Store.
+
+- Canta una persona, con el micrófono del celular.
+- **Auriculares de cable:** te escuchás en vivo con autotune y efectos.
+- **Parlante del celular:** la app saca la música de tu micrófono. No te reproduce la voz, porque haría eco.
+- **Bluetooth:** se puede cantar, pero tu voz no suena en vivo, porque llegaría tarde. Calibrá con los auriculares puestos.
 
 ## Fotos
 
@@ -49,16 +58,17 @@ Mientras cantás: `Esc` pausa, `C` controles, `F` pantalla completa.
 ## Si algo falla
 
 - **YouTube dejó de andar:** cerrá y volvé a abrir la app. Cada día busca sola la última versión de yt-dlp y la usa en la apertura siguiente.
-- **No abre:** el detalle queda en `datos\registro.txt`, en la carpeta de la app.
+- **En el celular se ve mal o en negro:** actualizá «Android System WebView» desde Play Store.
+- **No abre en Windows:** el detalle queda en `datos\registro.txt`, en la carpeta de la app.
 - **Se escucha eco:** usá auriculares o repetí la calibración.
 
-Tus perfiles y puntajes quedan en `datos` y tus grabaciones en `grabaciones`, solo en tu computadora. Con el instalador, la carpeta es `%LOCALAPPDATA%\Programs\Karaoke Fstars`. Al desinstalar, esas dos carpetas quedan por si las querés guardar.
+Tus perfiles y puntajes quedan en `datos` y tus grabaciones en `grabaciones`, solo en tu computadora o celular. Con el instalador, la carpeta es `%LOCALAPPDATA%\Programs\Karaoke Fstars`. Al desinstalar, esas dos carpetas quedan por si las querés guardar.
 
 ## Desde el código
 
-`Karaoke.bat` prepara Python y lo demás dentro de la carpeta y abre la app. Para armar el `.exe`: `uv run --no-project empaquetar/armar.py 1.0.0`. Al subir una etiqueta `v1.2.3`, GitHub arma, prueba y publica la versión.
+`Karaoke.bat` prepara Python y lo demás dentro de la carpeta y abre la app. Para armar el `.exe`: `uv run --no-project empaquetar/armar.py 1.0.0`. La versión de Android está en `android`: usa el mismo `app` y `web`, con el audio en C++. Al subir una etiqueta `v1.2.3`, GitHub arma, prueba y publica las dos.
 
-Los programas de terceros que incluye el `.exe` están en [LICENCIAS.txt](LICENCIAS.txt).
+Los programas de terceros que incluyen el `.exe` y el APK están en [LICENCIAS.txt](LICENCIAS.txt).
 
 ## Aviso
 
