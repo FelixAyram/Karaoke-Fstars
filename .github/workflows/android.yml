@@ -9,6 +9,9 @@ on:
       LLAVE_ANDROID: {required: false}
 permissions:
   contents: read
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   motor:
     runs-on: ubuntu-latest
@@ -55,7 +58,10 @@ jobs:
       matrix:
         include:
           - {api: 34, arch: x86_64, que: completa, img: default}
-          - {api: 35, arch: x86_64, que: completa, img: default}
+          - {api: 35, arch: x86_64, que: completa, img: default, n: a}
+          - {api: 35, arch: x86_64, que: completa, img: default, n: b}
+          - {api: 35, arch: x86_64, que: completa, img: default, n: c}
+          - {api: 35, arch: x86_64, que: completa, img: default, n: d}
           - {api: 26, arch: x86, que: arranque, img: google_apis}
     steps:
       - uses: actions/checkout@v4
@@ -78,9 +84,9 @@ jobs:
           script: bash android/pruebas/emulador.sh ${{ matrix.que }}
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "prueba-android-${{ matrix.api }}", path: salida}
+        with: {name: "prueba-android-${{ matrix.api }}${{ matrix.n }}", path: salida}
       - name: Dejar las fotos a mano
         if: always() && github.ref_name == 'android' && matrix.que == 'completa'
         run: |
-          cd salida && git init -q -b fotos-${{ matrix.api }} && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Fotos de la prueba"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fotos-${{ matrix.api }}
+          cd salida && git init -q -b fotos-${{ matrix.api }}${{ matrix.n }} && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Fotos de la prueba"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fotos-${{ matrix.api }}${{ matrix.n }}

@@ -91,6 +91,9 @@ async def main():
                 di("carga, cortes, retardo, puntos:", await js("new Promise(r=>{const o=H.t;H.t=m=>{H.t=o;o(m);r(JSON.stringify([m.load,m.xr,m.lat,m.sc]))}})"))
                 await tam(830, 393)
                 await foto("cantando_h")
+                for k in range(3):
+                    os.system(f"adb exec-out screencap -p > {OUT}/real_serie{k}.png") if not URL else None
+                    await asyncio.sleep(.5)
                 di("lienzo:", await js("""(()=>{const d=g.getImageData(0,0,cv.width,cv.height).data;let n=0;for(let i=3;i<d.length;i+=4)n+=d[i]>0;
                     const r=cv.getBoundingClientRect(),v=$('#vid');return [cv.width,cv.height,r.width,r.height,Math.round(n/d.length*400)+'% pintado',devicePixelRatio,innerWidth,innerHeight,'video '+v.readyState+' '+v.className,'errores '+JSON.stringify(window.ERR)]})()"""))
                 await tam(393, 830)
