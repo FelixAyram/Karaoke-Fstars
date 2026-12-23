@@ -35,7 +35,6 @@ jobs:
         with: {name: windows, path: dist/Karaoke-Fstars-*.*, compression-level: 0}
   android:
     uses: ./.github/workflows/android.yml
-    secrets: inherit
   publicar:
     if: github.ref_type == 'tag'
     needs: [windows, android]

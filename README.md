@@ -68,7 +68,7 @@ Tus perfiles y puntajes quedan en `datos` y tus grabaciones en `grabaciones`, so
 
 ## Desde el código
 
-`Karaoke.bat` prepara Python y lo demás dentro de la carpeta y abre la app. Para armar el `.exe`: `uv run --no-project empaquetar/armar.py 1.0.0`. La versión de Android está en `android`: usa el mismo `app` y `web`, con el audio en C++. Al subir una etiqueta `v1.2.3`, GitHub arma, prueba y publica las dos.
+`Karaoke.bat` prepara Python y lo demás dentro de la carpeta y abre la app. Para armar el `.exe`: `uv run --no-project empaquetar/armar.py 1.0.0`. La versión de Android está en `android`: usa el mismo `app` y `web`, con el audio en C++. `android/firmar.ps1` firma en la PC el APK que GitHub compila desde la rama `android`. Al subir una etiqueta `v1.2.3`, GitHub arma, prueba y publica las dos.
 
 Los programas de terceros que incluyen el `.exe` y el APK están en [LICENCIAS.txt](LICENCIAS.txt).
 

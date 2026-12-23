@@ -27,11 +27,8 @@ android {
     sourceSets { main { assets.srcDir "$buildDir/karaoke/assets" } }
     // El intérprete de JavaScript se ejecuta como programa: tiene que quedar extraído en el celular
     packagingOptions { jniLibs { useLegacyPackaging true } }
-    def llave = System.getenv("LLAVE")
-    signingConfigs {
-        fija { if (llave) { storeFile file(llave); storePassword System.getenv("LLAVE_CLAVE"); keyAlias "karaoke"; keyPassword System.getenv("LLAVE_CLAVE") } }
-    }
-    buildTypes { release { minifyEnabled false; signingConfig llave ? signingConfigs.fija : signingConfigs.debug } }
+    // Queda con la firma de pruebas; la definitiva la pone android/firmar.ps1 en la PC
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     lint { checkReleaseBuilds false }
 }

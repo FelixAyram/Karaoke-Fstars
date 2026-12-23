@@ -5,8 +5,6 @@ on:
     branches: [android]
   workflow_dispatch:
   workflow_call:
-    secrets:
-      LLAVE_ANDROID: {required: false}
 permissions:
   contents: read
 concurrency:
@@ -25,27 +23,44 @@ jobs:
       - run: python android/pruebas/comparar.py pc/libmotor.so
   apk:
     runs-on: ubuntu-latest
+    permissions: {contents: write}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: "17"}
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - uses: gradle/actions/setup-gradle@v4
+        if: github.ref_type != 'tag'
         with: {gradle-version: "8.10.2"}
       - name: Armar
-        env:
-          LLAVE_ANDROID: ${{ secrets.LLAVE_ANDROID }}     # clave:base64, la crea android/llave.ps1
+        if: github.ref_type != 'tag'
         run: |
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "ndk;27.2.12479018" "cmake;3.22.1" "platforms;android-35" "build-tools;35.0.0" > /dev/null
-          if [ -n "$LLAVE_ANDROID" ]; then export LLAVE="$RUNNER_TEMP/llave.p12" LLAVE_CLAVE="${LLAVE_ANDROID%%:*}"; echo "::add-mask::$LLAVE_CLAVE"; echo "${LLAVE_ANDROID#*:}" | base64 -d > "$LLAVE"
-          elif [ "$GITHUB_REF_TYPE" = tag ]; then echo "::error::Falta el secreto LLAVE_ANDROID: sin una firma fija no se puede publicar"; exit 1; else echo "::warning::Sin llave: el APK queda firmado solo para pruebas"; fi
           gradle -p android :app:assembleRelease --no-daemon --stacktrace
           cp android/app/build/outputs/apk/release/app-release.apk karaoke.apk
+      - name: Usar el APK firmado
+        if: github.ref_type == 'tag'                   # la llave está solo en la PC: android/firmar.ps1 firma y sube la rama apk-firmado
+        run: |
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;35.0.0" > /dev/null
+          git fetch -q origin apk-firmado && git show FETCH_HEAD:karaoke.apk > karaoke.apk
+          C=$(git show FETCH_HEAD:commit.txt | tr -d '\r\n '); echo "Compilado de $C"
+          git diff --stat --exit-code "$C" HEAD -- app web LICENCIAS.txt android/app android/build.gradle android/settings.gradle android/gradle.properties || { echo "::error::El APK firmado es de otro código"; exit 1; }
+          $ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs karaoke.apk | grep -i "SHA-256 digest" | grep -qi "$(tr -d '\r\n ' < android/firma.txt)" || { echo "::error::La firma no es la de siempre"; exit 1; }
+          $ANDROID_HOME/build-tools/35.0.0/aapt2 dump badging karaoke.apk | grep -q "versionName='${GITHUB_REF_NAME#v}'" || { echo "::error::La versión no coincide con la etiqueta"; exit 1; }
+      - name: Revisar
+        run: |
           B=$ANDROID_HOME/build-tools/35.0.0; $B/apksigner verify --print-certs karaoke.apk | head -3; $B/aapt2 dump badging karaoke.apk | grep -E "^package|native-code|Version"
           unzip -l karaoke.apk | grep -E "lib(motor|qjs)" ; ls -lh karaoke.apk
           [ $(unzip -l karaoke.apk | grep -cE "lib(motor|qjs)\.so") = 8 ]
+      - name: Dejarlo listo para firmar
+        if: github.ref_name == 'android'
+        run: |
+          mkdir f && cp karaoke.apk "$ANDROID_HOME/build-tools/35.0.0/lib/apksigner.jar" f/ && git rev-parse HEAD > f/commit.txt && cd f && git init -q -b apk-sin-firmar && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "APK para firmar"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" apk-sin-firmar
       - uses: actions/upload-artifact@v4
         with: {name: apk, path: karaoke.apk, compression-level: 0}
   probar:
@@ -85,5 +100,5 @@ jobs:
       - name: Dejar las fotos a mano
         if: always() && github.ref_name == 'android' && matrix.que == 'completa'
         run: |
-          cd salida && git init -q -b fotos-${{ matrix.api }} && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Fotos de la prueba"
+          cd salida && git init -q -b fotos-${{ matrix.api }} && git add -A && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Fotos de la prueba"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fotos-${{ matrix.api }}
