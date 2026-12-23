@@ -55,6 +55,7 @@ class App:
         self.recpath = None
         self.port = 0
         self.key = 0
+        self.t0 = time.time()
 
     # ---- motor ----------------------------------------------------------
     def start_engine(self):
@@ -201,11 +202,13 @@ class App:
         return await asyncio.shield(self.pend[vid])
 
     def step(self, key, txt, done=False, bad=False):
+        if MOVIL and "%" not in txt:
+            print(f"[{time.time() - self.t0:.1f}] {txt}", flush=True)
         self.cast(dict(ev="prep", k=key, txt=txt, done=done, bad=bad))
 
     async def prepare(self, req):
         """Todo en paralelo: audio, video, letras, partitura; el video puede llegar tarde."""
-        t0 = time.time()
+        t0 = self.t0 = time.time()
         run = lambda f, *a: self.loop.run_in_executor(self.pool, f, *a)
         sid = req["id"]
         loc = next((i for i in self.ix.local if i.get("id") == sid), None)
@@ -843,6 +846,8 @@ class App:
             from yt_dlp.extractor import youtube  # noqa: F401
             m = an.melody(np.random.default_rng(0).standard_normal((32000, 2)).astype(np.float32) * .1)
             cancion.song_key(m)
+            if MOVIL:
+                print(f"precarga lista en {time.time() - self.t0:.1f} s; JavaScript: {yt.js()}", flush=True)
             try:
                 actualizar.buscar()
             except Exception as e:

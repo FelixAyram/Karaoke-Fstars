@@ -40,6 +40,15 @@ def _opts(**k):
     return o
 
 
+def js():
+    """Comprueba el intérprete que resuelve los acertijos de YouTube en el celular."""
+    try:
+        r = subprocess.run([os.environ["KARAOKE_QJS"], "-e", "console.log(6*7)"], capture_output=True, timeout=10)
+        return "anda" if r.stdout.strip() == b"42" else f"falla ({r.returncode}) {r.stderr[-200:]}"
+    except Exception as e:
+        return repr(e)
+
+
 def search(q, n=20):
     from yt_dlp import YoutubeDL
     with YoutubeDL(_opts(extract_flat=True, skip_download=True)) as y:

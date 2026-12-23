@@ -58,6 +58,9 @@ async def main():
                 print("NO LLEGO", e, "|", await js("$('#prep ul').innerText + ' / ' + $('#toast').innerText"), flush=True)
 
             async def tam(a, b):
+                if not URL:
+                    os.system(f"adb shell settings put system accelerometer_rotation 0; adb shell settings put system user_rotation {int(a > b)}")
+                    await asyncio.sleep(2)
                 if URL:
                     await c("Emulation.setDeviceMetricsOverride", width=a, height=b, deviceScaleFactor=2, mobile=True)
                 await asyncio.sleep(.4)
@@ -104,6 +107,10 @@ async def main():
                     await foto("resultados")
                     di("resultado:", (await js("$('#res').innerText"))[:330].replace("\n", " | "))
                     di("escucha:", await js("(async()=>{const a=$('#res audio');if(!a)return 'NO HAY GRABACION';a.muted=true;await a.play();await new Promise(r=>setTimeout(r,1500));const x=a.duration+' '+a.currentTime;a.pause();return x})()"))
+                await js("quit();1")
+                await asyncio.sleep(.5)
+                await js("startChart(%s[0][0]);1" % it)             # con todo ya precargado
+                di("segunda vez lista en", await hasta("view==='sing'", 90))
                 await js("quit();1")
                 await asyncio.sleep(.5)
             for t in ("ranking", "grabaciones", "perfiles", "ajustes"):

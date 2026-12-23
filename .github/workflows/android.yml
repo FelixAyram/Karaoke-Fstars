@@ -49,6 +49,7 @@ jobs:
   probar:
     needs: apk
     runs-on: ubuntu-latest
+    permissions: {contents: write}
     timeout-minutes: 30
     strategy:
       fail-fast: false
@@ -78,3 +79,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "prueba-android-${{ matrix.api }}", path: salida}
+      - name: Dejar las fotos a mano
+        if: always() && github.ref_name == 'android' && matrix.que == 'completa'
+        run: |
+          cd salida && git init -q -b fotos-prueba && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Fotos de la prueba"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fotos-prueba
