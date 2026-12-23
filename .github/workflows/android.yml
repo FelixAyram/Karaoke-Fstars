@@ -54,8 +54,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {api: 34, arch: x86_64, que: completa}
-          - {api: 26, arch: x86, que: arranque}
+          - {api: 34, arch: x86_64, que: completa, img: default}
+          - {api: 35, arch: x86_64, que: completa, img: default}
+          - {api: 26, arch: x86, que: arranque, img: google_apis}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -67,7 +68,7 @@ jobs:
         with:
           api-level: ${{ matrix.api }}
           arch: ${{ matrix.arch }}
-          target: google_apis
+          target: ${{ matrix.img }}
           profile: pixel_6
           cores: 4
           ram-size: 4096M
@@ -81,5 +82,5 @@ jobs:
       - name: Dejar las fotos a mano
         if: always() && github.ref_name == 'android' && matrix.que == 'completa'
         run: |
-          cd salida && git init -q -b fotos-prueba && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Fotos de la prueba"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fotos-prueba
+          cd salida && git init -q -b fotos-${{ matrix.api }} && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Fotos de la prueba"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fotos-${{ matrix.api }}
