@@ -156,12 +156,12 @@ async def main():
                 await js("$('#home').scrollTop=1e9;1")
                 di("más al bajar:", await hasta(f"$$('#results .card').length>{k}", 20), k, await js("$$('#results .card').length"))
             await js("while(atras());1")
-            await js("[...document.querySelectorAll('.cant button')].pop()?.click();document.querySelector('[data-t=perfiles]').click();1")
+            await js("document.querySelector('[data-t=perfiles]').click();1")
             await hasta("!!$('#pnom')", 10)
             for ic in "🦊🌵":
                 await js("[...$$('.icos button')].find(b=>b.textContent=='%s').click();1" % ic)
                 await asyncio.sleep(.6)
-            di("perfil:", await js("S.profiles[0].icon==='🌵'"))
+            di("perfil:", await js("S.profiles.find(p=>p.id===psel).icon==='🌵'"))
             if not URL:                                          # la página de Google abre en su ventana y se puede cancelar
                 await js("send({c:'yt'});1")
                 u = ""
