@@ -1,0 +1,13 @@
+antes ('2026-12-24 21:42:45', 'null')
+abierta en 1 s
+actualización bajada en 10 s
+9223
+aviso: Hay una versión nueva
+respuesta de Android en 6 s
+primera vez: directo
+actualizada con el botón en 0 s
+ahora ('2026-12-24 21:45:29', 'io.github.felixayram.karaoke')
+abierta en 1 s
+actualización bajada en 1 s
+actualizada sola, sin preguntar en 5 s
+ACTUALIZACION: TODO BIEN
