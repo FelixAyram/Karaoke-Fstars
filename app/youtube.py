@@ -1,15 +1,17 @@
 """Búsqueda y descarga desde YouTube con yt-dlp."""
 import glob
+import itertools
 import json
 import os
 import shutil
 import subprocess
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import sys
 
-from . import MOVIL
+from . import MOVIL, cuenta
 
 NOWIN = 0x08000000 if sys.platform == "win32" else 0
 
@@ -50,32 +52,96 @@ def js():
 
 
 def search(q, n=20):
-    from yt_dlp import YoutubeDL
-    with YoutubeDL(_opts(extract_flat=True, skip_download=True)) as y:
+    with cuenta.ydl(_opts(extract_flat=True, skip_download=True)) as y:
         r = y.extract_info(f"ytsearch{n}:{q}", download=False)
-    out = []
-    for e in r.get("entries") or []:
-        if not e or not e.get("duration") or e["duration"] > 1200 or e["duration"] < 45:
-            continue
-        out.append(dict(id=e["id"], title=e.get("title") or "", channel=e.get("channel") or e.get("uploader") or "",
-                        dur=e["duration"], views=e.get("view_count") or 0,
-                        thumb=f"https://i.ytimg.com/vi/{e['id']}/mqdefault.jpg"))
-    return out
+    return [_ficha(e) for e in r.get("entries") or [] if _cantable(e)]
+
+
+def _cantable(e):
+    return bool(e and e.get("id") and e.get("duration") and 45 <= e["duration"] <= 1200)
+
+
+def _ficha(e):
+    return dict(id=e["id"], title=e.get("title") or "", channel=e.get("channel") or e.get("uploader") or "",
+                dur=e["duration"], views=e.get("view_count") or 0, thumb=f"https://i.ytimg.com/vi/{e['id']}/mqdefault.jpg")
+
+
+class Busqueda:
+    """Resultados de a páginas: cada una sigue donde quedó la anterior, sin volver a pedir lo ya visto."""
+    PAG = 20
+
+    def __init__(self, q):
+        self.q, self.t = q, time.time()
+        self.pags, self.vistos, self.fin = [], set(), False
+        self.lock, self.it = threading.Lock(), None
+
+    def pagina(self, p):
+        """(videos, ¿hay más?)"""
+        with self.lock:
+            while len(self.pags) <= p and not self.fin:
+                self.pags.append(self._sigue())
+            return (self.pags[p] if p < len(self.pags) else []), not self.fin or p + 1 < len(self.pags)
+
+    def _sigue(self):
+        from yt_dlp import YoutubeDL
+        try:
+            if self.it is None:                     # generador: YouTube se consulta recién al avanzar
+                y = YoutubeDL(_opts(extract_flat=True, skip_download=True))
+                r = y.extract_info(f"ytsearchall:{self.q}", download=False, process=False)
+                self.it = iter(r.get("entries") or [])
+            out = []
+            nuevos = (e for e in self.it if e and e.get("id") not in self.vistos)
+            for e in itertools.islice(nuevos, self.PAG * 4):        # tope por si casi nada sirve
+                self.vistos.add(e.get("id"))
+                if _cantable(e):
+                    out.append(_ficha(e))
+                    if len(out) == self.PAG:
+                        return out
+            if len(out) < self.PAG // 2:
+                self.fin = True
+            return out
+        except Exception:
+            self.it = None                          # un generador que falló no sigue: la próxima arranca otro
+            raise
 
 
 def info(vid, slow=False):
-    from yt_dlp import YoutubeDL
     u = f"https://www.youtube.com/watch?v={vid}"
+    directo = cuenta.exige() and cuenta.activa()
+    if not directo:
+        try:
+            return _info(u, slow)
+        except Exception as e:
+            if not cuenta.PIDE.search(str(e)):
+                raise
+            if cuenta.ROBOT.search(str(e)):
+                cuenta.bloqueo()
+            if not cuenta.activa():
+                raise cuenta.Pide(e)
+    try:
+        with cuenta.ydl(_opts(skip_download=True), True) as y:
+            return y.extract_info(u, download=False)
+    except Exception as e:
+        if directo:                        # quizás YouTube ya no exige la cuenta
+            try:
+                return _info(u, slow)
+            except Exception:
+                pass
+        raise cuenta.Pide(e, True) if cuenta.PIDE.search(str(e)) else e
+
+
+def _info(u, slow):
     try:                                   # cliente rápido (~2 s): no exige resolver JavaScript
         if slow:
             raise ValueError
-        with YoutubeDL(_opts(skip_download=True, extractor_args={"youtube": {"player_client": ["visionos"]}})) as y:
+        with cuenta.ydl(_opts(skip_download=True, extractor_args={"youtube": {"player_client": ["visionos"]}})) as y:
             i = y.extract_info(u, download=False)
         if any(f.get("acodec") not in (None, "none") and f.get("protocol") == "https" for f in i["formats"]):
             return i
-    except Exception:
-        pass
-    with YoutubeDL(_opts(skip_download=True)) as y:
+    except Exception as e:
+        if cuenta.PIDE.search(str(e)):     # insistir no ayuda: exige una cuenta
+            raise
+    with cuenta.ydl(_opts(skip_download=True)) as y:
         return y.extract_info(u, download=False)
 
 

@@ -17,6 +17,8 @@ import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyStore;
 import java.util.Arrays;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.BlockingQueue;
 import javax.crypto.Cipher;
 import javax.crypto.KeyGenerator;
 import javax.crypto.SecretKey;
@@ -63,6 +65,15 @@ public final class Puente {
     public static void abrir(String url) {
         try { ctx.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); }
         catch (ActivityNotFoundException e) { /* sin navegador */ }
+    }
+
+    /** Página de Google para entrar a YouTube. Espera a que la persona termine o la cierre; devuelve las cookies o "". */
+    public static String entrar(String url) throws InterruptedException {
+        Principal a = act;
+        if (a == null) return "";
+        BlockingQueue<String> r = new ArrayBlockingQueue<>(1);
+        a.entrar(url, r);
+        return r.take();
     }
 
     public static void compartir(String ruta) {

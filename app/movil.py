@@ -15,6 +15,7 @@ foco = lambda si: ANDROID and _j().foco(si)
 abrir = lambda url: ANDROID and _j().abrir(url)
 compartir = lambda f: ANDROID and _j().compartir(f)
 guardar = lambda t: str(_j().guardar(t)) if ANDROID else ""
+entrar = lambda url: str(_j().entrar(url) or "") if ANDROID else ""      # espera hasta que cierren la ventana
 leer = lambda t: str(_j().leer(t)) if ANDROID else ""
 app = None
 

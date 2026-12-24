@@ -52,13 +52,14 @@ Mientras cantás: `Esc` pausa, `C` controles, `F` pantalla completa.
 - **Letra** de unas 10 fuentes a la vez, palabra por palabra cuando existe: Better Lyrics, YouLy+, LRC.RED, QQ Music, YouTube Music, LRCLIB, Unison, NetEase, KuGou y subtítulos de YouTube.
 - **Notas** de partituras UltraStar públicas si las hay. Si no, las mide de la voz del cantante en la grabación, y ahí puede haber errores.
 - **Micrófono**: anti-eco para usar parlantes, reducción de ruido, ecualizador, compresor, autotune, reverb y más.
-- **Puntaje**, niveles, perfiles, ranking y grabación de tu actuación con la voz mezclada.
+- **Puntaje**, niveles, perfiles con estadísticas, ranking y grabación de tu actuación con la voz mezclada.
 - **Títulos desordenados:** reconoce artista y tema con el catálogo de Deezer, así encuentra la letra aunque el video esté mal nombrado.
 - **Saltos** de partes sin música con los datos de SponsorBlock.
 - Sin inteligencia artificial y sin usar la placa de video para el audio: todo es procesamiento de señal.
 
 ## Si algo falla
 
+- **"YouTube pide iniciar sesión":** YouTube a veces desconfía de una conexión y exige una cuenta. Tocá **Iniciar sesión** en ese aviso, o entrá en **Ajustes > Cuenta de YouTube**. La contraseña se escribe en la página de Google y la app no la ve; la sesión queda cifrada en tu equipo. Conviene usar una cuenta secundaria.
 - **YouTube dejó de andar:** cerrá y volvé a abrir la app. Cada día busca sola la última versión de yt-dlp y la usa en la apertura siguiente.
 - **En el celular se ve mal o en negro:** actualizá «Android System WebView» desde Play Store.
 - **No abre en Windows:** el detalle queda en `datos\registro.txt`, en la carpeta de la app.

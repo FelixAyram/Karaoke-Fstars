@@ -3,12 +3,15 @@ package io.github.felixayram.karaoke;
 import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.graphics.Insets;
 import android.media.AudioDeviceCallback;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
@@ -16,16 +19,20 @@ import android.os.Looper;
 import android.system.Os;
 import android.util.Log;
 import android.view.Gravity;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.webkit.CookieManager;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.chaquo.python.PyObject;
 import com.chaquo.python.Python;
@@ -39,6 +46,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.util.concurrent.BlockingQueue;
 
 /** Una ventana con la interfaz web; el resto corre en Python (app/) y en C++ (cpp/). */
 public class Principal extends Activity {
@@ -50,6 +58,7 @@ public class Principal extends Activity {
     private WebView web;
     private TextView aviso;
     private boolean visible;
+    private Dialog entrando;
     private String antes = "";
     private final Runnable reabrir = () -> { String r = Puente.ruta(); if (!r.equals(antes)) { antes = r; motor("cambio"); } };
     private final AudioDeviceCallback cambios = new AudioDeviceCallback() {
@@ -174,6 +183,65 @@ public class Principal extends Activity {
         if (m != null) new Thread(() -> m.callAttr(que)).start();
     }
 
+    /** Ventana con la página de Google. La app solo lee las cookies de youtube.com cuando la sesión ya está iniciada. */
+    void entrar(String pagina, BlockingQueue<String> listo) {
+        h.post(() -> {
+            if (isFinishing() || isDestroyed()) { listo.offer(""); return; }
+            CookieManager ck = CookieManager.getInstance();
+            Dialog d = new Dialog(this, android.R.style.Theme_Material_NoActionBar);
+            LinearLayout l = new LinearLayout(this);
+            l.setOrientation(LinearLayout.VERTICAL);
+            l.setBackgroundColor(getColor(R.color.fondo));
+            Button x = new Button(this);
+            x.setText("Cancelar");
+            x.setAllCaps(false);
+            x.setOnClickListener(v -> d.dismiss());
+            WebView w = new WebView(this);
+            WebSettings s = w.getSettings();
+            s.setJavaScriptEnabled(true);
+            s.setDomStorageEnabled(true);
+            s.setAllowFileAccess(false);
+            w.setWebChromeClient(new WebChromeClient());
+            w.setWebViewClient(new WebViewClient() {
+                private void ver(String u) {
+                    String m = u == null ? null : Uri.parse(u).getHost();
+                    if (m == null || !m.endsWith(".youtube.com") || m.startsWith("accounts.")) return;
+                    String c = ck.getCookie("https://www.youtube.com/");
+                    if (c != null && c.contains("LOGIN_INFO=") && c.contains("SAPISID=") && listo.offer(c)) d.dismiss();
+                }
+                @Override public void onPageFinished(WebView v, String u) { ver(u); }
+                @Override public void doUpdateVisitedHistory(WebView v, String u, boolean r) { ver(u); }
+                @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !"https".equals(r.getUrl().getScheme()); }
+            });
+            l.addView(x, new LinearLayout.LayoutParams(-2, -2));
+            l.addView(w, new LinearLayout.LayoutParams(-1, 0, 1));
+            if (Build.VERSION.SDK_INT >= 30) l.setOnApplyWindowInsetsListener((v, i) -> {
+                Insets b = i.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                v.setPadding(b.left, b.top, b.right, b.bottom);
+                return WindowInsets.CONSUMED;
+            });
+            d.setContentView(l);
+            d.getWindow().setLayout(-1, -1);
+            d.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
+            if (Build.VERSION.SDK_INT >= 30) d.getWindow().setDecorFitsSystemWindows(false);
+            d.setOnKeyListener((q, k, e) -> {               // Atrás: primero dentro de la página
+                if (k != KeyEvent.KEYCODE_BACK || !w.canGoBack()) return false;
+                if (e.getAction() == KeyEvent.ACTION_UP) w.goBack();
+                return true;
+            });
+            d.setOnDismissListener(q -> {                   // la sesión queda solo en la app, cifrada
+                listo.offer("");
+                w.destroy();
+                ck.removeAllCookies(null);
+                ck.flush();
+                entrando = null;
+            });
+            entrando = d;
+            ck.removeAllCookies(b -> { if (d.isShowing()) w.loadUrl(pagina); });
+            d.show();
+        });
+    }
+
     void pausar() { h.post(() -> web.evaluateJavascript("window.pausar&&pausar()", null)); }
 
     @Override protected void onStart() {
@@ -193,6 +261,7 @@ public class Principal extends Activity {
     @Override protected void onDestroy() {
         Puente.audio().unregisterAudioDeviceCallback(cambios);
         if (Puente.act == this) Puente.act = null;
+        if (entrando != null) entrando.dismiss();
         web.destroy();
         super.onDestroy();
     }

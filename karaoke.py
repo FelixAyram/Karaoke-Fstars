@@ -101,6 +101,39 @@ def main():
             import ctypes
             ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("fstars.karaoke")
         win = webview.create_window("Karaoke Fstars", url, js_api=Api(), width=1360, height=820, min_size=(960, 640), background_color="#0b1014")
+
+        def entrar(pagina):
+            """Página de Google en su propia ventana. Devuelve las cookies de YouTube, o "" si la cerraron."""
+            import time
+            from email.utils import parsedate_to_datetime
+            from urllib.parse import urlparse
+            from app import cuenta
+            w = webview.create_window("Iniciar sesión en YouTube", pagina, width=520, height=760, on_top=False)
+            cerrada = threading.Event()
+            w.events.closed += cerrada.set
+            while not cerrada.wait(1):
+                try:
+                    if urlparse(w.get_current_url() or "").hostname != "www.youtube.com":
+                        continue
+                    cs = []
+                    for c in w.get_cookies() or []:
+                        for n, x in c.items():
+                            try:
+                                t = parsedate_to_datetime(x["expires"]).timestamp()
+                            except (TypeError, ValueError):
+                                t = 0
+                            cs.append((n, x.value, x["domain"], x["path"], bool(x["secure"]), t if t > time.time() else 0))
+                    txt = cuenta.netscape(cs)
+                    if cuenta.sirve(txt):
+                        w.clear_cookies()                # quedan solo en la app: YouTube no las renueva por otro lado
+                        w.destroy()
+                        return txt
+                except Exception:
+                    if not cerrada.is_set():
+                        import traceback
+                        traceback.print_exc()
+            return ""
+        app.entrar = entrar
         webview.start(icon=os.path.join(HERE, "web", "icono.ico"))
     except KeyboardInterrupt:
         pass

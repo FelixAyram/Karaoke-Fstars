@@ -21,12 +21,13 @@ function connect() {
 const H = {
   hello(m) { S = m.s; dev = m.devices && { ...m.devices, ...m.devices.devices }; recent = m.recent; dock(); if (m.nueva) H.nueva({ v: m.nueva }); if (view === "home") home(); if (S.first) welcome() },
   nueva(m) { const b = $("#nueva"); b.hidden = false; b.textContent = `Bajar la versión ${m.v}`; b.onclick = () => send({ c: "nueva" }) },
-  settings(m) { S = m.s; dock() },
+  settings(m) { const y = S && S.yt; S = m.s; dock(); const e = document.activeElement; if ($("#perfiles").classList.contains("on") && !(e.tagName === "INPUT" && e.closest("#perfiles"))) { clearTimeout(perfiles.t); perfiles.t = setTimeout(perfiles, Math.max(0, (perfiles.quieto || 0) - Date.now())) } if (y !== S.yt && stab === "yt" && $("#ajustes").classList.contains("on")) settings() },
+  cuenta(m) { toast(m.msg, !m.ok); const v = entrar.v; entrar.v = null; if (m.ok && v && view === "home" && $("#prep").hidden) start(v) },
   devices(m) { dev = { ...m, ...m.devices }; (m.msgs || []).forEach(x => toast(x, 1)); dock(); if ($("#ajustes").classList.contains("on")) settings() },
   toast(m) { toast(m.msg, m.bad) },
   prep(m) { if ($("#prep").hidden) return; let li = $(`#prep li[data-k=${m.k}]`); if (!li) $("#prep ul").append(li = h("li", { "data-k": m.k })); li.textContent = m.txt; li.className = m.bad ? "ok bad" : m.done ? "ok" : "" },
   song(m) { if (cur && cur.id !== m.song.id) { cur = last = { ...cur, id: m.song.id, thumb: m.song.thumb }; $("#prep img").src = m.song.thumb || "" } $("#prep h2").textContent = m.song.title; $("#prep p").textContent = m.song.artist },
-  fail(m) { $("#prep").hidden = true; toast(m.msg, 1); if (view === "sing") quit() },
+  fail(m) { const v = last; $("#prep").hidden = true; if (view === "sing") quit(); m.cuenta ? pideCuenta(m.cuenta, v) : toast(m.msg, 1) },
   video(m) { if (cur && m.id === cur.id) loadVideo(m.url) },
   ready(m) { if (!cur || cur.id !== m.song.id) return; const fresh = !song || song.id !== m.song.id || !$("#prep").hidden; song = { ...m, ...m.song }; layout(); if (fresh) begin(); else mix() },
   t: tick, result, cal(m) { calRes(m) }
@@ -34,7 +35,7 @@ const H = {
 
 /* ---------- inicio ---------- */
 $("#tabs").onclick = e => { const t = e.target.dataset.t; if (!t) return; $$("#tabs button").forEach(b => b.classList.toggle("on", b === e.target)); $$(".tab").forEach(s => s.classList.toggle("on", s.id === t)); if (t !== "grabaciones") callar(); ({ buscar: home, ranking, grabaciones, perfiles, ajustes: settings })[t]() };
-const card = v => h("div", { c: "wrap" }, h("button", { c: "card", onclick: () => start(v), onmouseenter: () => { clearTimeout(card.t); card.t = setTimeout(() => send({ c: "prefetch", id: v.id }), 180) } },
+const card = v => h("div", { c: "wrap" }, h("button", { c: "card", onclick: () => start(v), onmouseenter: () => { clearTimeout(card.t); card.t = setTimeout(() => send({ c: "prefetch", id: v.id }), 300) } },
   h("div", { c: "im", style: v.thumb ? `background-image:url("${encodeURI(v.thumb)}")` : "" }, v.dur ? h("i", {}, mmss(v.dur)) : null, v.chart ? h("b", { title: "Tiene partitura UltraStar hecha a mano" }, "★ Con partitura") : null),
   h("strong", {}, v.song || v.title), h("span", {}, v.artist || v.channel || "", v.best ? ` · récord ${v.best}` : "")),
   h("div", { c: "acts" }, h("button", { title: "Agregar a la fila", onclick: () => { queue.push(v); drawQueue(); toast("Agregada a la fila") } }, "+ Fila"),
@@ -54,9 +55,22 @@ async function search() {
   try {
     const d = await api("search", { q }); if (n !== sq) return; r.replaceChildren();
     if (d.charts.length) r.append(h("h3", {}, "Con partitura UltraStar", h("small", {}, "notas hechas a mano: el puntaje más preciso")), h("div", { c: "rows" }, d.charts.map(c => h("button", { onclick: () => startChart(c) }, h("b", {}, c.title), h("span", {}, c.artist), h("em", {}, c.src === "local" ? "Tu carpeta" : "★ Cantar")))));
-    r.append(h("h3", {}, "YouTube"), d.videos.length ? h("div", { c: "grid" }, d.videos.map(card)) : h("p", { c: "load" }, "Sin resultados. Probá con «artista + tema»."));
+    if (!d.videos.length) r.append(h("h3", {}, "YouTube"), h("p", { c: "load" }, "Sin resultados. Probá con «artista + tema».")); else masVideos(n, q, r, d);
     if (d.videos[0]) send({ c: "prefetch", id: d.videos[0].id });
   } catch (e) { if (n === sq) r.replaceChildren(h("p", { c: "load" }, "No pude buscar. Revisá la conexión y probá otra vez.")) }
+}
+/* al llegar abajo trae la página siguiente; con la pantalla sin llenar sigue solo */
+const verFin = new IntersectionObserver(l => l.some(x => x.isIntersecting) && masVideos.sigue && masVideos.sigue(), { root: $("#home"), rootMargin: "0px 0px 700px" });
+function masVideos(n, q, r, d) {
+  const g = h("div", { c: "grid" }, d.videos.map(card)), fin = h("div", { c: "load fin" }), ya = new Set(d.videos.map(v => v.id)); let p = 0, yendo = false;
+  verFin.disconnect(); r.append(h("h3", {}, "YouTube"), g, fin); if (!d.mas) return;
+  const sigue = masVideos.sigue = async () => {
+    if (yendo || n !== sq || !fin.isConnected) return; yendo = true; fin.textContent = "Cargando más…";
+    try { const x = await api("search", { q, p: p + 1 }); if (n !== sq) return; p++; g.append(...x.videos.filter(v => !ya.has(v.id) && ya.add(v.id)).map(card)); fin.textContent = x.mas ? "" : "No hay más resultados."; verFin.unobserve(fin); if (x.mas) verFin.observe(fin) }
+    catch (e) { verFin.unobserve(fin); fin.replaceChildren("No pude traer más. ", h("button", { onclick: sigue }, "Reintentar")) }
+    yendo = false;
+  };
+  verFin.observe(fin);
 }
 async function startChart(c) { if (c.id) return start({ id: c.id, title: c.title, song: c.title, artist: c.artist, thumb: c.cover }); let v = c.video ? { id: c.video, thumb: `https://i.ytimg.com/vi/${c.video}/mqdefault.jpg` } : null; try { if (!v) { toast("Buscando el video para esa partitura…"); v = await api("resolve", { a: c.artist, t: c.title }) } start({ ...v, song: c.title, title: c.title, artist: c.artist, chart: c.path }, c) } catch (e) { toast(e.message, 1) } }
 $("#sf").onsubmit = e => { e.preventDefault(); search() };
@@ -68,7 +82,7 @@ $("#q").onkeydown = e => { if (e.key !== "ArrowDown" && e.key !== "ArrowUp") ret
 function dock() {
   if (!S) return;
   $("#dock").replaceChildren(...(MOV ? [0] : [0, 1]).map(i => { const p = prof(i), on = S.mics[i].on; return h("div", { c: "mic" + (on ? "" : " off"), style: `--c:${col(i)}`, "data-i": i },
-    h("button", { c: "ic", title: "Cambiar de cantante", onclick: () => { const l = S.profiles.map(x => x.id), pl = [...S.players]; let k = l.indexOf(pl[i]); do k = (k + 1) % l.length; while (l.length > 1 && l[k] === pl[1 - i]); pl[i] = l[k]; set({ players: pl }); dock() } }, p.icon),
+    h("button", { c: "ic", title: "Elegir quién canta", "aria-label": `Elegir quién canta: ${p.name}`, onclick: () => quien(i) }, p.icon),
     h("div", { c: "inf" }, h("b", {}, p.name), h("div", { c: "vu" }, h("i")), h("small", {}, on ? (dev && dev.used && dev.used[i] && (MOV ? `Suena por: ${dev.suena || "–"}` : dev.used[i])) || "Sin micrófono" : "Micrófono apagado")),
     MOV ? h("button", { onclick: () => calib(0) }, "Calibrar") : h("input", { type: "checkbox", c: "sw", checked: on, title: on ? "Apagar micrófono" : "Encender micrófono", onchange: e => { const m = S.mics.map(x => ({ ...x })); m[i].on = e.target.checked; const pl = [...S.players]; if (m[i].on && !pl[i]) pl[i] = (S.profiles.find(x => x.id !== pl[1 - i]) || {}).id; if (m[i].on && !m[i].dev && dev && dev.in.length > 1) { const o = dev.used && dev.used[1 - i]; m[i].dev = (dev.in.find(d => d.name !== o && /WO Mic/i.test(d.name)) || dev.in.find(d => d.name !== o) || dev.in[0]).name } set({ mics: m, players: pl }); dock() } })) }),
     MOV ? "" : h("div", { id: "mode" }, [["auriculares", "Auriculares", "Te escuchás con efectos"], ["parlantes", "Parlantes", "Anti-eco activo, tu voz no sale por los parlantes"]].map(([k, t, d]) => h("button", { c: S.mode === k ? "on" : "", title: d, onclick: () => { set({ mode: k }); dock(); toast(d) } }, t))));
@@ -84,8 +98,8 @@ const PRE = { Natural: {}, Seco: { reverb: 0 }, Estudio: { double: .25, reverb: 
 const presets = i => h("div", { c: "chips", style: `--c:${col(i)}` }, Object.keys(PRE).map(n => h("button", { c: S.voice[i].preset === n ? "on" : "", onclick: e => { setV(i, { ...FX, ...PRE[n], preset: n }); [...e.target.parentNode.children].forEach(b => b.className = b === e.target ? "on" : ""); const p = e.target.closest("[data-re]"); if (p) setTimeout(p.dataset.re === "s" ? settings : mix, 80) } }, n)));
 let stab = "m0";
 function settings() {
-  const v = $("#ajustes"), tabs = [...MOV ? [["m0", "Micrófono"]] : [["m0", "Micrófono 1"], ["m1", "Micrófono 2"]], ["son", "Sonido y eco"], ["jue", "Juego"], ["fue", "Letras y partituras"]];
-  v.replaceChildren(h("div", { c: "sub" }, tabs.map(([k, t]) => h("button", { c: stab === k ? "on" : "", onclick: () => { stab = k; settings() } }, t))), stab[0] === "m" ? micPanel(+stab[1]) : { son: sound, jue: gameP, fue: sources }[stab]());
+  const v = $("#ajustes"), tabs = [...MOV ? [["m0", "Micrófono"]] : [["m0", "Micrófono 1"], ["m1", "Micrófono 2"]], ["son", "Sonido y eco"], ["jue", "Juego"], ["fue", "Letras y partituras"], ["yt", "Cuenta de YouTube"]];
+  v.replaceChildren(h("div", { c: "sub" }, tabs.map(([k, t]) => h("button", { c: stab === k ? "on" : "", onclick: () => { stab = k; settings() } }, t))), stab[0] === "m" ? micPanel(+stab[1]) : { son: sound, jue: gameP, fue: sources, yt: cuentaP }[stab]());
 }
 function micPanel(i) {
   const v = V(i), s = (t, k, a, b, st, f, hint) => slider(t, v[k], a, b, st, f, x => setV(i, { [k]: x }), hint), m = S.mics[i], sm = o => { const l = S.mics.map(x => ({ ...x })); Object.assign(l[i], o); set({ mics: l }); dock() };
@@ -145,15 +159,48 @@ async function grabaciones() {
       const fila = h("div", { c: "rec" }, h("div", {}, h("b", {}, m ? m[1] : x.f), h("small", {}, new Date(x.t * 1000).toLocaleString("es-AR", { dateStyle: "long", timeStyle: "short" }))), au,
         MOV ? h("button", { onclick: () => send({ c: "recsh", f: x.f }) }, "Compartir") : null, h("button", { c: "quiet", onclick: e => { if (!e.target.dataset.s) { e.target.dataset.s = 1; e.target.textContent = "¿Seguro?"; return } au.pause(); au.removeAttribute("src"); au.load(); setTimeout(() => { send({ c: "recdel", f: x.f }); setTimeout(grabaciones, 500) }, 150) } }, "Borrar")); return fila }));
 }
-const ICONS = [..."🎤🎧🎸🔥⭐🦊🐸🦄👑🌵🍕🎷"];
+const ICONS = [..."🎤🎧🎸🎷🥁🎹🎻🎺🔥⭐🌙🌈⚡💎👑🚀🦊🐸🦄🐱🐶🐼🐯🐧🦁🐙🦋🌵🌸🍕🍓🍩⚽🎮😎🤠👻🤖👽🥷"];
+const primera = t => Intl.Segmenter ? [...new Intl.Segmenter("es").segment(t.trim())].map(x => x.segment)[0] || "" : t.trim().slice(0, 8);      // un emoji puede ser varias letras
+const nuevo = () => { const u = S.profiles.map(p => p.color), n = u.length, p = { id: "p" + Date.now(), name: "Cantante " + (n + 1), color: S.colors.find(c => !u.includes(c)) || S.colors[n % S.colors.length], icon: ICONS[n % ICONS.length] }; send({ c: "perfil", ...p }); S.profiles.push({ ...p, xp: 0 }); return p.id };
+const num = x => Math.round(x || 0).toLocaleString("es-AR"), nota8 = m => `${nn(m)}${Math.floor(Math.round(m) / 12) - 1}`;
+let psel = null, pn = 0;
 async function perfiles() {
-  const v = $("#perfiles"), up = (p, o) => { Object.assign(p, o); set({ profiles: S.profiles }); dock() }, st = await Promise.all(S.profiles.map(p => api("stats", { p: p.id })));
-  v.replaceChildren(h("div", { c: "cols" }, S.profiles.map((p, i) => { const s = st[i], [l, f] = level(p.xp || 0); return h("div", { c: "panel", style: `--c:${p.color}` }, h("div", { c: "prof" }, h("div", { c: "ic" }, p.icon), h("div", { style: "flex:1" }, h("input", { type: "text", value: p.name, maxLength: 24, "aria-label": "Nombre", onchange: e => up(p, { name: e.target.value || "Sin nombre" }) }), h("div", { c: "xp", title: `${p.xp || 0} de experiencia` }, h("i", { style: `width:${f * 100}%` })), h("small", {}, `Nivel ${l}`))),
-    h("div", { c: "chips" }, ICONS.map(x => h("button", { c: x === p.icon ? "on" : "", onclick: () => { up(p, { icon: x }); perfiles() } }, x))), h("div", { c: "chips" }, S.colors.map(c => h("button", { title: "Color", style: `background:${c};width:34px;height:28px;${c === p.color ? "outline:3px solid #fff" : ""}`, onclick: () => { up(p, { color: c }); perfiles() } }))),
-    h("dl", {}, h("dt", {}, "Canciones"), h("dd", {}, `${s.songs} (${s.n} ${s.n === 1 ? "vez" : "veces"})`), h("dt", {}, "Mejor puntaje"), h("dd", {}, s.best), h("dt", {}, "Afinación media"), h("dd", {}, Math.round(s.acc) + " %"), p.hi ? [h("dt", {}, "Rango de voz"), h("dd", {}, `${nn(p.lo)}${Math.round(p.lo) / 12 - 1 | 0} a ${nn(p.hi)}${Math.round(p.hi) / 12 - 1 | 0}`)] : null),
-    s.top.length ? [h("h4", {}, "Lo mejor"), s.top.map(x => h("div", { c: "line" }, h("span", {}, x.title), h("b", {}, x.score)))] : null,
-    S.profiles.length > 1 ? h("button", { c: "quiet", onclick: e => { if (e.target.dataset.s) { const pl = S.players.map(x => x === p.id ? null : x); set({ profiles: S.profiles.filter(x => x !== p), players: pl }); dock(); perfiles() } else { e.target.dataset.s = 1; e.target.textContent = "¿Seguro? Tocá otra vez" } } }, "Borrar perfil") : null) })),
-    h("div", { c: "line" }, h("button", { c: "go", onclick: () => { set({ profiles: [...S.profiles, { id: "p" + Date.now(), name: "Cantante " + (S.profiles.length + 1), color: S.colors[S.profiles.length % S.colors.length], icon: ICONS[S.profiles.length % ICONS.length], xp: 0 }] }); perfiles() } }, "Agregar perfil")));
+  const n = ++pn, v = $("#perfiles"); if (!S.profiles.some(p => p.id === psel)) psel = (S.profiles.find(p => p.id === S.players[0]) || S.profiles[0]).id;
+  const p = S.profiles.find(x => x.id === psel), s = await api("stats", { p: psel }).catch(() => null); if (n !== pn) return; if (!s) return v.replaceChildren(h("p", { c: "load" }, "No pude leer las estadísticas."));
+  const up = o => send({ c: "perfil", id: psel, ...o }), [l, f] = level(p.xp || 0), ir = id => { psel = id; perfiles() }, tile = (t, x) => h("div", {}, h("b", {}, x), h("span", {}, t));
+  const lista = (t, l, d) => l.length ? [h("h4", {}, t), l.map(x => h("button", { c: "tema", title: "Cantarla", onclick: () => start({ id: x.song, title: x.title, song: x.title, artist: x.artist, thumb: x.thumb }) }, h("span", {}, h("b", {}, x.title), h("small", {}, x.artist + (d ? " · " + new Date(x.t * 1000).toLocaleDateString("es-AR", { day: "numeric", month: "short" }) : ""))), h("em", {}, num(x.score))))] : null;
+  v.replaceChildren(h("div", { c: "cant" }, S.profiles.map(x => h("button", { c: x.id === psel ? "on" : "", style: `--c:${x.color}`, onclick: () => ir(x.id) }, h("i", {}, x.icon), h("span", {}, h("b", {}, x.name), h("small", {}, `Nivel ${level(x.xp || 0)[0]}`)))), h("button", { onclick: () => { psel = nuevo(); perfiles.foco = true; perfiles() } }, h("i", {}, "+"), h("span", {}, h("b", {}, "Nuevo cantante")))),
+    h("div", { c: "cols", style: `--c:${p.color}` }, h("div", { c: "panel" }, h("div", { c: "prof" }, h("div", { c: "ic" }, p.icon), h("div", { style: "flex:1;min-width:0" }, h("label", { c: "campo" }, "Nombre", h("input", { type: "text", id: "pnom", value: p.name, maxLength: 24, onfocus: e => e.target.select(), oninput: e => { clearTimeout(up.t); const x = e.target.value; up.t = setTimeout(() => x.trim() && up({ name: x }), 400) }, onkeydown: e => e.key === "Enter" && e.target.blur(), onblur: e => { clearTimeout(up.t); perfiles.quieto = Date.now() + 300; const x = e.target.value; if (!x.trim()) e.target.value = p.name; else if (x !== p.name) up({ name: x }) } })), h("div", { c: "xp", title: `${num(p.xp)} de experiencia` }, h("i", { style: `width:${f * 100}%` })), h("small", {}, `Nivel ${l} · ${num(p.xp)} de experiencia`))),
+      h("h4", {}, "Ícono"), h("div", { c: "chips icos" }, ICONS.map(x => h("button", { c: x === p.icon ? "on" : "", "aria-label": "Ícono " + x, onclick: () => up({ icon: x }) }, x)), h("input", { type: "text", placeholder: "Otro", "aria-label": "Otro emoji", title: MOV ? "Escribí un emoji" : "Escribí un emoji (Windows + punto)", value: ICONS.includes(p.icon) ? "" : p.icon, onchange: e => { const x = primera(e.target.value); e.target.blur(); if (x) up({ icon: x }) } })),
+      h("h4", {}, "Color"), h("div", { c: "chips" }, S.colors.map((c, k) => h("button", { c: "col" + (c === p.color ? " on" : ""), "aria-label": `Color ${k + 1}`, style: `background:${c}`, onclick: () => up({ color: c }) }))),
+      h("div", { c: "line" }, (MOV ? [0] : [0, 1]).map(i => h("button", { c: S.players[i] === p.id ? "on" : "", onclick: () => canta(i, p.id) }, S.players[i] === p.id ? (MOV ? "✓ Canta ahora" : `✓ Micrófono ${i + 1}`) : MOV ? "Que cante" : `Usar en el micrófono ${i + 1}`)),
+        S.profiles.length > 1 ? h("button", { c: "quiet", style: "margin-left:auto", onclick: e => { if (!e.target.dataset.s) { e.target.dataset.s = 1; e.target.textContent = "¿Seguro? Tocá otra vez"; return } send({ c: "perfilx", id: p.id }) } }, "Borrar perfil") : null)),
+      h("div", { c: "panel" }, h("h3", {}, "Estadísticas"), s.n ? [h("div", { c: "tiles" }, tile("Mejor puntaje", num(s.best)), tile("Promedio", num(s.avg)), tile("Afinación media", Math.round(s.acc) + " %"), tile(s.n === 1 ? "Vez que cantó" : "Veces que cantó", num(s.n)), tile(s.songs === 1 ? "Canción distinta" : "Canciones distintas", num(s.songs)), tile("Temas donde va primero", num(s.records))),
+        h("dl", {}, [["Versos perfectos", num(s.perfect)], ["Notas doradas", num(s.gold)], ["Mejor racha", `${s.combo} ${s.combo === 1 ? "verso" : "versos"}`], s.artist ? ["Lo que más canta", s.artist] : null, p.hi ? ["Rango de voz", `${nota8(p.lo)} a ${nota8(p.hi)}`] : null].filter(Boolean).map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)]))] : h("p", {}, `Todavía no hay datos. ${p.name} tiene que cantar una canción hasta el final.`)),
+      s.n ? h("div", { c: "panel" }, h("h3", {}, "Canciones"), lista("Lo mejor", s.top), lista("Lo último", s.last.slice(0, 6), 1)) : null));
+  if (perfiles.foco) { perfiles.foco = false; const x = $("#pnom"); x && x.focus() }
+}
+/* pone a cantar un perfil en un micrófono; si estaba en el otro, se cambian */
+function canta(i, id) { const pl = [...S.players]; if (id && pl[1 - i] === id) pl[1 - i] = pl[i]; pl[i] = id; set({ players: pl }); dock(); if ($("#perfiles").classList.contains("on")) perfiles() }
+function modal(t, ...c) { const v = $("#cal"); if (v) v.remove(); const el = h("div", { id: "cal", role: "dialog", "aria-label": t, onclick: e => e.target === el && el.remove() }, h("div", { c: "box" }, h("h2", {}, t), ...c)); document.body.append(el); return el }
+function quien(i) {
+  const cerrar = () => $("#cal").remove(), fila = (ic, t, d, on, fn) => h("button", { c: on ? "on" : "", onclick: () => { cerrar(); fn() } }, h("i", {}, ic), h("span", {}, h("b", {}, t), h("small", {}, d)));
+  modal(MOV ? "¿Quién canta?" : `¿Quién canta en el micrófono ${i + 1}?`, h("div", { c: "cant alto" }, S.profiles.map(p => { const b = fila(p.icon, p.name, `Nivel ${level(p.xp || 0)[0]}` + (!MOV && S.players[1 - i] === p.id && S.mics[1 - i].on ? ` · ahora en el micrófono ${2 - i}` : ""), S.players[i] === p.id, () => canta(i, p.id)); b.style.setProperty("--c", p.color); return b }),
+    fila("👤", "Invitado", "No guarda puntaje", !prof(i).id, () => canta(i, null))),
+    h("div", { c: "line" }, h("button", { onclick: () => { cerrar(); psel = nuevo(); perfiles.foco = true; canta(i, psel); $("#tabs [data-t=perfiles]").click() } }, "Nuevo cantante"), h("button", { onclick: () => { cerrar(); psel = prof(i).id || psel; $("#tabs [data-t=perfiles]").click() } }, "Editar perfiles"), h("button", { c: "quiet", onclick: cerrar }, "Cerrar")));
+}
+
+/* ---------- cuenta de YouTube ---------- */
+function pideCuenta(modo, v) {
+  modal(modo > 1 ? "Volvé a iniciar sesión" : "YouTube pide iniciar sesión", h("p", {}, modo > 1 ? "YouTube no aceptó la sesión guardada: puede haber vencido, o ese video pide una cuenta con la edad confirmada." : "A veces YouTube desconfía de una conexión a internet y exige una cuenta para dejar escuchar las canciones. Entrás una sola vez y seguís cantando."),
+    h("p", {}, "Se abre la página de Google. La app no ve tu contraseña: guarda solo la sesión, cifrada " + (MOV ? "en este celular." : "en esta PC.")), h("p", {}, "Si podés, usá una cuenta secundaria: YouTube puede limitar las que se usan fuera de su app."),
+    h("div", { c: "line" }, h("button", { c: "go", onclick: () => { $("#cal").remove(); entrar(v) } }, "Iniciar sesión"), h("button", { onclick: () => $("#cal").remove() }, "Ahora no")));
+}
+function entrar(v) { entrar.v = v; toast("Abriendo la página de Google…"); send({ c: "yt" }) }
+function cuentaP() {
+  return h("div", { c: "cols" }, h("div", { c: "panel" }, h("h3", {}, "Cuenta de YouTube"), h("p", {}, S.yt ? "Hay una sesión iniciada. La app la usa solo cuando YouTube la exige." : S.yt_exige ? "YouTube está pidiendo una cuenta en esta conexión. Iniciá sesión para seguir cantando." : "No hace falta para cantar. Sirve si aparece el aviso «YouTube pide iniciar sesión», o para videos con límite de edad."),
+    h("div", { c: "line" }, h("button", { c: S.yt ? "" : "go", onclick: () => entrar() }, S.yt ? "Cambiar de cuenta" : "Iniciar sesión"), S.yt ? h("button", { onclick: () => send({ c: "ytx" }) }, "Cerrar sesión") : null),
+    h("p", {}, "Entrás en la página de Google y la app no ve tu contraseña. La sesión queda cifrada " + (MOV ? "en este celular" : "en esta PC") + " y solo se usa con YouTube."), h("p", {}, "Si podés, usá una cuenta secundaria: YouTube puede limitar las que se usan fuera de su app.")));
 }
 function welcome() {
   S.first = false; set({ first: false }); const el = h("div", { id: "cal" }); document.body.append(el);

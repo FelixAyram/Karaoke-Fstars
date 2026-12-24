@@ -13,7 +13,7 @@ if [ "$1" = completa ] && [ $OK = 0 ]; then
   adb logcat -c; time abrir; sleep 4
   adb forward tcp:9222 localabstract:webview_devtools_remote_$(adb shell pidof $PK | tr -d '\r')
   timeout 420 python android/pruebas/conducir.py 9222 salida 2>&1 | tee salida/conducir.txt
-  grep -q "^resultado:.*Afinaci" salida/conducir.txt && ! grep -q "NO HAY GRABACION" salida/conducir.txt; OK=$?
+  grep -q "^resultado:.*Afinaci" salida/conducir.txt && ! grep -q "NO HAY GRABACION" salida/conducir.txt && grep -q "^perfil: True" salida/conducir.txt && grep -q "^google: ABRE | al cancelar: No se inici" salida/conducir.txt; OK=$?
   python android/pruebas/seve.py salida/real_cantando.png salida/real_cantando_h.png || OK=1
   echo "--- volver del fondo"; adb shell input keyevent HOME; sleep 2; adb shell am start -n $PK/.Principal; sleep 3
   adb exec-out screencap -p > salida/vuelta.png; adb shell dumpsys meminfo $PK | grep -E "TOTAL|Native Heap" | head -3

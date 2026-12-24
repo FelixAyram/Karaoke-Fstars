@@ -1,10 +1,13 @@
 ## Novedades
 
-- **Ahora también en Android:** la misma app en un solo APK para cualquier celular o tablet con Android 7 o más nuevo. Canta una persona, con el micrófono del celular.
-- Con auriculares de cable te escuchás con autotune y efectos. Con el parlante, la app saca la música de tu micrófono.
-- Las grabaciones se comparten directo por WhatsApp o donde quieras.
+- **Iniciar sesión en YouTube:** si aparece "YouTube pide iniciar sesión", entrás desde la misma app y la canción arranca sola. La contraseña la escribís en la página de Google: la app no la ve. También está en **Ajustes > Cuenta de YouTube**.
+- **Más resultados al bajar:** la búsqueda sigue cargando canciones a medida que bajás.
+- **Perfiles arreglados:** nombre, ícono y color se guardan siempre. Hay más íconos, o cualquier emoji que quieras.
+- **Estadísticas por cantante:** promedio, récords, versos perfectos, rango de voz, lo que más canta y sus mejores canciones.
+- Tocando el ícono de abajo elegís quién canta.
+- Las canciones que cantes desde esta versión se pueden repetir aunque YouTube no responda.
 
-Si ya tenías la app en Windows, instalá esta encima: tus perfiles, puntajes y grabaciones se conservan.
+Si ya tenías la app, instalá esta encima: tus perfiles, puntajes y grabaciones se conservan.
 
 ## Descargas
 

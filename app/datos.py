@@ -3,6 +3,7 @@ import base64
 import ctypes
 import json
 import os
+import re
 import sqlite3
 import sys
 import threading
@@ -21,7 +22,7 @@ def base_settings():
                 mode="auriculares", exclusive=False, margin=384, rt=[0, 0], voice=[{}, {}],
                 mix=dict(song=.8, master=.9, vocal=.15, rev_size=.5, rev_damp=.35, del_time=.28, del_fb=.3),
                 offs=[0, 0], level="normal", duet="duelo", quality=720, dim=.3, bleed=True, folders=[],
-                favs=[], usdb_user="", usdb_pw="", cache_gb=4, record=True, first=True, spkvoz=False, skip=True, calib=[None, None])
+                favs=[], usdb_user="", usdb_pw="", yt="", cache_gb=4, record=True, first=True, spkvoz=False, skip=True, calib=[None, None])
 
 
 class Store:
@@ -59,6 +60,34 @@ class Store:
     def profile(self, pid):
         return next((p for p in self.s["profiles"] if p["id"] == pid), None)
 
+    def edit_profile(self, m):
+        """Crea o cambia un perfil. Solo nombre, ícono y color: la experiencia y el rango los lleva la app."""
+        ps = self.s["profiles"]
+        p = self.profile(m["id"])
+        if not p:
+            if not re.fullmatch(r"p\d{1,16}", m["id"]):
+                raise ValueError("Perfil no válido")
+            n = len(ps)
+            p = dict(id=m["id"], name=f"Cantante {n + 1}", color=next((c for c in COLORS if c not in [x["color"] for x in ps]), COLORS[n % len(COLORS)]), icon="🎤", xp=0)
+            ps.append(p)
+        if "name" in m:
+            p["name"] = " ".join(str(m["name"]).split())[:24] or "Sin nombre"
+        if str(m.get("icon") or "").strip():
+            p["icon"] = str(m["icon"]).strip()[:16]
+        if re.fullmatch(r"#[0-9a-fA-F]{6}", str(m.get("color"))):
+            p["color"] = m["color"]
+        self.save()
+
+    def del_profile(self, pid):
+        s = self.s
+        if len(s["profiles"]) < 2 or not self.profile(pid):
+            return
+        s["profiles"] = [p for p in s["profiles"] if p["id"] != pid]
+        s["players"] = [None if x == pid else x for x in s["players"]]
+        if not s["players"][0]:                   # el primer micrófono siempre canta con un perfil
+            s["players"][0] = next((p["id"] for p in s["profiles"] if p["id"] != s["players"][1]), None)
+        self.save()
+
     def _q(self, q, a=()):
         with self.lock:
             c = self.db.execute(q, a)
@@ -91,7 +120,13 @@ class Store:
     def stats(self, pid):
         r = self._q("select count(*) n, coalesce(max(score),0) best, coalesce(avg(score),0) avg, coalesce(avg(acc),0) acc, count(distinct song) songs from plays where profile=?", (pid,))[0]
         r["last"] = self._q("select title, artist, thumb, song, score, acc, t from plays where profile=? order by t desc limit 12", (pid,))
-        r["top"] = self._q("select title, artist, thumb, song, max(score) score from plays where profile=? group by song order by score desc limit 5", (pid,))
+        r["top"] = self._q("select title, artist, thumb, song, max(score) score from plays where profile=? group by song order by score desc limit 6", (pid,))
+        r["artist"] = next((x["artist"] for x in self._q("select artist, count(*) n from plays where profile=? and artist<>'' group by artist order by n desc, max(t) desc limit 1", (pid,))), None)
+        r["records"] = self._q("""select count(*) n from (select song, max(score) m from plays where profile=? group by song) a
+            where m > 0 and m >= (select max(score) from plays b where b.song=a.song)""", (pid,))[0]["n"]
+        ex = [json.loads(x["extra"] or "{}") for x in self._q("select extra from plays where profile=?", (pid,))]
+        r["perfect"], r["gold"] = (sum(x.get(k) or 0 for x in ex) for k in ("perfect", "gold"))
+        r["combo"] = max([x.get("combo") or 0 for x in ex], default=0)
         return r
 
     def offset(self, song, ms=None, lyr=None):

@@ -18,7 +18,7 @@ import numpy as np
 from aiohttp import WSMsgType, web
 
 from . import actualizar, analysis as an
-from . import cancion, engine, letras, textos, ultrastar
+from . import cancion, cuenta, engine, letras, textos, ultrastar
 from . import youtube as yt
 from . import EMPAQUETADO, HERE, MOVIL, VERSION, movil
 from .datos import COLORS, Store, seal, unseal
@@ -45,6 +45,11 @@ class App:
         self.song = None
         self.game = None
         self.infos = {}
+        self.busq = {}                   # búsquedas abiertas, para seguir cargando al bajar
+        self.entrar = None               # abre la ventana de Google (la pone karaoke.py)
+        self.entrando = False
+        cuenta.poner(unseal(self.st.s["yt"]), False)
+        cuenta.guardar = self.guardar_cuenta
         self.vistos = {}                 # id -> (artista, tema) de las búsquedas
         self.nueva = None                # versión nueva de la app, si hay
         self.pend = {}
@@ -229,9 +234,11 @@ class App:
             try:
                 inf = await self.get_info(sid)
             except Exception as e:
-                sid, inf = await self.otro_video(sid, req, e)
-                d = os.path.join(CACHE, sid)
-                os.makedirs(d, exist_ok=True)
+                inf = self.guardado(d)            # ya la cantaste: no hace falta YouTube
+                if not inf:
+                    sid, inf = await self.otro_video(sid, req, e)
+                    d = os.path.join(CACHE, sid)
+                    os.makedirs(d, exist_ok=True)
             artist, title = textos.split_artist(inf.get("title") or "", inf.get("channel") or "")
             if inf.get("track") and inf.get("artist"):
                 artist, title = inf["artist"].split(",")[0], inf["track"]
@@ -271,6 +278,8 @@ class App:
                 inf = await run(yt.info, sid, True)
                 self.infos[sid] = (time.time(), inf)
                 src = await run(yt.fetch, inf, d, "audio", 720, hook)
+            with open(os.path.join(d, "info.json"), "w", encoding="utf8") as h:
+                json.dump({k: inf.get(k) for k in ("id", "title", "channel", "artist", "track", "duration", "language")}, h, ensure_ascii=False)
         vtask = asyncio.ensure_future(self.get_video(sid, inf, d, loc))
         self.step("audio", "Decodificando…")
         a48, a16, ins = os.path.join(d, "a.f32"), os.path.join(d, "a16.f32"), os.path.join(d, "i.f32")
@@ -346,8 +355,19 @@ class App:
         self.prune(sid)
         del vtask
 
+    @staticmethod
+    def guardado(d):
+        """Datos de una canción cuyo audio ya está en la PC."""
+        try:
+            if any(not f.endswith((".part", ".ytdl")) for f in glob.glob(os.path.join(glob.escape(d), "audio.*"))):
+                return json.load(open(os.path.join(d, "info.json"), encoding="utf8"))
+        except (OSError, ValueError):
+            pass
+
     async def otro_video(self, sid, req, err):
         """El video elegido no se puede usar (edad, país, privado): busca otro del mismo tema."""
+        if cuenta.ROBOT.search(str(err)):         # no es el video, es la conexión: con otro pasaría lo mismo
+            raise err
         if not re.search(r"confirm your age|not available|unavailable|private video|removed|blocked", str(err), re.I):
             raise err
         a, t = req.get("artist"), req.get("title")
@@ -575,6 +595,8 @@ class App:
     def pub(self):
         s = dict(self.st.s)
         s["usdb_pw"] = bool(s["usdb_pw"])
+        s["yt"] = cuenta.activa()
+        s["yt_exige"] = cuenta.exige()
         s["usdb_state"] = self.ix.usdb_state
         s["defaults"] = engine.DEFAULTS
         s["movil"] = MOVIL
@@ -597,7 +619,7 @@ class App:
                     raise
                 except Exception as e:
                     traceback.print_exc()
-                    self.cast(dict(ev="fail", msg=friendly(e)))
+                    self.cast(dict(ev="fail", msg=friendly(e), cuenta=isinstance(e, cuenta.Pide) and (2 if e.vencida else 1)))
             self.job = asyncio.ensure_future(go())
         elif c == "cancel":
             if self.job:
@@ -605,7 +627,8 @@ class App:
             self.eng("stop")
             self.game = self.song = None
         elif c == "prefetch":
-            if re.fullmatch(r"[\w-]{11}", m["id"]) and len(self.pend) < 3:
+            # si YouTube exige cuenta, adelantar pedidos solo empeora las cosas
+            if re.fullmatch(r"[\w-]{11}", m["id"]) and len(self.pend) < 3 and not cuenta.exige():
                 asyncio.ensure_future(self.get_info(m["id"])).add_done_callback(lambda f: f.cancelled() or f.exception())
         elif c == "play":
             if s["record"] and self.pos < 1:
@@ -647,7 +670,7 @@ class App:
         elif c == "set":
             old = json.dumps([s["out"], s["mics"], s["margin"], s["exclusive"]])
             for k, v in m["s"].items():
-                if k in s and k not in ("usdb_pw",):
+                if k in s and k not in ("usdb_pw", "yt", "profiles"):
                     s[k] = v
             self.st.save()
             if json.dumps([s["out"], s["mics"], s["margin"], s["exclusive"]]) != old:
@@ -662,6 +685,15 @@ class App:
                 self.rebuild() if self.game else self.build()
             if "folders" in m["s"]:
                 await asyncio.to_thread(self.ix.scan_local)
+            self.cast(dict(ev="settings", s=self.pub()))
+        elif c in ("perfil", "perfilx"):
+            self.st.edit_profile(m) if c == "perfil" else self.st.del_profile(m["id"])
+            self.cast(dict(ev="settings", s=self.pub()))
+        elif c == "yt":
+            asyncio.ensure_future(self.iniciar_sesion())
+        elif c == "ytx":
+            cuenta.poner("")
+            self.infos.clear()
             self.cast(dict(ev="settings", s=self.pub()))
         elif c == "rescan":
             self.apply_audio(True)
@@ -686,6 +718,34 @@ class App:
             self.st.save()
             await self.usdb()
             self.cast(dict(ev="settings", s=self.pub()))
+
+    def guardar_cuenta(self, txt):
+        self.st.s["yt"] = seal(txt)
+        self.st.save()
+
+    async def iniciar_sesion(self):
+        """Abre la página de Google en una ventana aparte y espera a que la persona entre o la cierre."""
+        if self.entrando:
+            return
+        f = movil.entrar if MOVIL else self.entrar
+        if not f:
+            return self.cast(dict(ev="cuenta", ok=False, msg="Para iniciar sesión, abrí la app en su ventana, no en el navegador."))
+        self.entrando = True
+        try:
+            txt = await asyncio.to_thread(f, cuenta.URL)
+            if MOVIL and txt:                      # Android da «nombre=valor; …» sin el resto
+                txt = cuenta.netscape([(*x.strip().split("=", 1), ".youtube.com", "/", True, 0) for x in txt.split(";") if "=" in x])
+            ok = bool(txt) and cuenta.sirve(txt)
+            if ok:
+                cuenta.poner(txt)
+                self.infos.clear()
+            self.cast(dict(ev="settings", s=self.pub()))
+            self.cast(dict(ev="cuenta", ok=ok, msg="Sesión iniciada" if ok else "No se inició sesión."))
+        except Exception as e:
+            traceback.print_exc()
+            self.cast(dict(ev="cuenta", ok=False, msg="No pude abrir la página de Google. " + friendly(e)))
+        finally:
+            self.entrando = False
 
     async def usdb(self):
         s = self.st.s
@@ -725,15 +785,23 @@ class App:
         return ws
 
     async def r_search(self, r):
-        q = r.query.get("q", "").strip()
+        q, p = r.query.get("q", "").strip(), max(0, min(50, int(r.query.get("p", 0))))
         if not q:
-            return web.json_response([])
+            return web.json_response(dict(videos=[], charts=[], mas=False))
+        mas = False
         m = re.search(r"(?:v=|youtu\.be/|shorts/)([\w-]{11})", q)
         if m:
             i = await self.get_info(m[1])
             res = [dict(id=m[1], title=i["title"], channel=i.get("channel") or "", dur=i["duration"], views=i.get("view_count") or 0, thumb=f"https://i.ytimg.com/vi/{m[1]}/mqdefault.jpg")]
         else:
-            res = await self.loop.run_in_executor(self.pool, yt.search, q)
+            b = self.busq.pop(q, None)
+            if not b or not p and time.time() - b.t > 1800:
+                b = yt.Busqueda(q)
+            self.busq[q] = b
+            while len(self.busq) > 8:
+                self.busq.pop(next(iter(self.busq)))
+            res, mas = await self.loop.run_in_executor(self.pool, b.pagina, p)
+            res = [dict(v) for v in res]
         for i, v in enumerate(res):
             v["artist"], v["song"] = self.vistos[v["id"]] = textos.split_artist(v["title"], v["channel"])
             f = self.ix.find(v["artist"], v["song"], v["id"], 1, .8)
@@ -741,8 +809,8 @@ class App:
             v["o"] = i + (0 if not MALOS.search(v["title"]) or MALOS.search(q) else 8) - (2 if v["chart"] else 0)
         res.sort(key=lambda v: v["o"])
         charts = [dict(path=i["path"], artist=i["artist"], title=i["title"], id=i.get("id"), src=i["src"], cover=f"/cover/{i['id']}" if i.get("cover") and i.get("id") else None,
-                       video=i.get("video")) for i in self.ix.search(q, 8)]
-        return web.json_response(dict(videos=res, charts=charts))
+                       video=i.get("video")) for i in self.ix.search(q, 8)] if not p else []
+        return web.json_response(dict(videos=res, charts=charts, mas=mas))
 
     async def r_resolve(self, r):
         """Partitura elegida en la búsqueda -> mejor video para cantarla."""
@@ -892,8 +960,10 @@ def papelera(f):
 
 def friendly(e):
     t = re.sub(r"\x1b\[[\d;]*m", "", str(e))
-    for k, v in (("confirm your age", "Ese video pide confirmar la edad. Probá con otra versión del tema."),
-                 ("Sign in to confirm", "YouTube pide iniciar sesión para este video. Probá con otra versión del tema."),
+    if isinstance(e, cuenta.Pide) and e.vencida:
+        return cuenta.VENCIDA + " o no alcanza para este video."
+    for k, v in (("confirm your age", "Ese video pide una cuenta de YouTube con la edad confirmada."),
+                 ("Sign in to confirm", "YouTube pide iniciar sesión."),
                  ("not available in your country", "Ese video no está disponible en tu país. Probá con otro."),
                  ("Private video", "Ese video es privado."), ("Video unavailable", "Ese video ya no está disponible."),
                  ("getaddrinfo", "No hay conexión a internet."), ("HTTP Error 403", "YouTube rechazó la descarga. Probá de nuevo. Si sigue, cerrá y volvé a abrir la app: se actualiza sola.")):

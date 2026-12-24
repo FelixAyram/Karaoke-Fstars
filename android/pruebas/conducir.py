@@ -126,7 +126,7 @@ async def main():
                 await asyncio.sleep(.9)
                 await foto(t)
                 di(t, "sobra a lo ancho:", await js("Math.round(Math.max(...$$('#home section.on *').map(e=>e.getBoundingClientRect().right))-innerWidth)"))
-            for t in ("son", "jue", "fue"):
+            for t in ("son", "jue", "fue", "yt"):
                 await js(f"stab='{t}';settings();1")
                 await asyncio.sleep(.3)
                 await foto("aj_" + t)
@@ -141,13 +141,41 @@ async def main():
                 await asyncio.sleep(3)
                 await foto("preparando")
                 t = await hasta("view==='sing'||$('#prep').hidden", 150)
-                di("youtube:", t, await js("view+' | '+$('#toast').innerText+' | '+(song&&song.src)"))
+                di("youtube:", t, await js("view+' | '+$('#toast').innerText+' | '+($('#cal h2')||{}).textContent+' | '+(song&&song.src)"))
+                await foto("aviso")
+                await js("$('#cal')?.remove();1")
                 if await js("view==='sing'"):
                     await js("seek(song.lines[2].s-1);1")
                     await asyncio.sleep(5)
                     await foto("youtube")
                     di("video:", await js("$('#vid').readyState+' '+$('#vid').currentTime+' vs '+now()"))
                     await js("quit();1")
+                await js("$('#q').value='fito paez';search();1")
+                await hasta("$$('#results .card').length>5", 30)
+                k = await js("$$('#results .card').length")
+                await js("$('#home').scrollTop=1e9;1")
+                di("más al bajar:", await hasta(f"$$('#results .card').length>{k}", 20), k, await js("$$('#results .card').length"))
+            await js("while(atras());1")
+            await js("[...document.querySelectorAll('.cant button')].pop()?.click();document.querySelector('[data-t=perfiles]').click();1")
+            await hasta("!!$('#pnom')", 10)
+            for ic in "🦊🌵":
+                await js("[...$$('.icos button')].find(b=>b.textContent=='%s').click();1" % ic)
+                await asyncio.sleep(.6)
+            di("perfil:", await js("S.profiles[0].icon==='🌵'"))
+            if not URL:                                          # la página de Google abre en su ventana y se puede cancelar
+                await js("send({c:'yt'});1")
+                u = ""
+                for _ in range(30):
+                    await asyncio.sleep(1)
+                    async with s.get(f"http://127.0.0.1:{PU}/json") as r:
+                        u = next((t["url"] for t in json.loads(await r.text()) if "accounts.google.com" in t["url"]), "")
+                    if u:
+                        break
+                await asyncio.sleep(5)
+                os.system(f"adb exec-out screencap -p > {OUT}/real_google.png")
+                os.system("adb shell input keyevent BACK")
+                await asyncio.sleep(2)
+                di("google:", "ABRE" if u else "NO ABRE", "| al cancelar:", await js("$('#toast').innerText"))
 
 
 asyncio.run(main())
