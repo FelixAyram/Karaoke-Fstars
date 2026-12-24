@@ -139,7 +139,10 @@ public class Principal extends Activity {
                 copiar("web", new File(d, "web"));
                 Os.setenv("KARAOKE_DIR", d.getPath(), true);
                 Os.setenv("KARAOKE_QJS", getApplicationInfo().nativeLibraryDir + "/libqjs.so", true);
-                if ("1".equals(prop("debug.karaoke"))) Os.setenv("KARAOKE_DEMO", "1", true);
+                if ("1".equals(prop("debug.karaoke"))) {
+                    Os.setenv("KARAOKE_DEMO", "1", true);
+                    if (!prop("debug.karaoke.nueva").isEmpty()) Os.setenv("KARAOKE_NUEVA", prop("debug.karaoke.nueva"), true);
+                }
                 System.loadLibrary("motor");
                 if (!Python.isStarted()) Python.start(new AndroidPlatform(getApplicationContext()));
                 PyObject m = Python.getInstance().getModule("app.movil");
@@ -241,6 +244,8 @@ public class Principal extends Activity {
             d.show();
         });
     }
+
+    void decir(String t) { h.post(() -> web.evaluateJavascript("window.toast2&&toast2(" + org.json.JSONObject.quote(t) + ")", null)); }
 
     void pausar() { h.post(() -> web.evaluateJavascript("window.pausar&&pausar()", null)); }
 

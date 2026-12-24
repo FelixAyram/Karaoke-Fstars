@@ -1,8 +1,9 @@
-# Al subir una etiqueta v1.2.3: arma y prueba el .exe y el APK en máquinas limpias, y publica todo junto.
+# En la rama android arma y prueba todo. Al subir una etiqueta v1.2.3: arma y prueba el .exe y el APK en máquinas limpias, y publica todo junto.
 name: Publicar
 on:
   push:
     tags: ["v*"]
+    branches: [android]           # misma prueba, sin publicar
   workflow_dispatch:
 permissions:
   contents: write

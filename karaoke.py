@@ -134,11 +134,13 @@ def main():
                         traceback.print_exc()
             return ""
         app.entrar = entrar
+        app.salir = win.destroy
         webview.start(icon=os.path.join(HERE, "web", "icono.ico"))
     except KeyboardInterrupt:
         pass
     finally:
         app.close()
+        app.al_cerrar()
         os._exit(0)
 
 

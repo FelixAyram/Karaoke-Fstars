@@ -1,12 +1,16 @@
 package io.github.felixayram.karaoke;
 
+import android.app.PendingIntent;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageInstaller;
+import android.content.pm.PackageManager;
 import android.media.AudioAttributes;
 import android.media.AudioDeviceInfo;
 import android.media.AudioFocusRequest;
 import android.media.AudioManager;
+import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.Build;
 import android.security.keystore.KeyGenParameterSpec;
@@ -14,6 +18,10 @@ import android.security.keystore.KeyProperties;
 import android.util.Base64;
 import androidx.core.content.FileProvider;
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.KeyStore;
 import java.util.Arrays;
@@ -74,6 +82,38 @@ public final class Puente {
         BlockingQueue<String> r = new ArrayBlockingQueue<>(1);
         a.entrar(url, r);
         return r.take();
+    }
+
+    public static boolean datosMoviles() {
+        return ((ConnectivityManager) ctx.getSystemService(Context.CONNECTIVITY_SERVICE)).isActiveNetworkMetered();
+    }
+
+    /** Android 12+ deja que una app se actualice sin preguntar si ella misma instaló la versión anterior. */
+    public static boolean callada() throws PackageManager.NameNotFoundException {
+        PackageManager p = ctx.getPackageManager();
+        return Build.VERSION.SDK_INT >= 31 && p.canRequestPackageInstalls() && ctx.getPackageName().equals(p.getInstallSourceInfo(ctx.getPackageName()).getInstallingPackageName());
+    }
+
+    /** Android comprueba que la firma sea la misma que la de la versión instalada. */
+    public static void instalar(String ruta, boolean callado) throws IOException {
+        PackageInstaller pi = ctx.getPackageManager().getPackageInstaller();
+        PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+        p.setAppPackageName(ctx.getPackageName());
+        if (Build.VERSION.SDK_INT >= 31) p.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
+        int id = pi.createSession(p);
+        File f = new File(ruta);
+        try (PackageInstaller.Session s = pi.openSession(id)) {
+            try (InputStream i = new FileInputStream(f); OutputStream o = s.openWrite("karaoke", 0, f.length())) {
+                byte[] b = new byte[1 << 16];
+                for (int n; (n = i.read(b)) > 0; ) o.write(b, 0, n);
+                s.fsync(o);
+            }
+            Intent i = new Intent(ctx, Instalacion.class).putExtra("callado", callado);
+            s.commit(PendingIntent.getBroadcast(ctx, id, i, PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0)).getIntentSender());
+        } catch (IOException | RuntimeException e) {
+            pi.abandonSession(id);
+            throw e;
+        }
     }
 
     public static void compartir(String ruta) {

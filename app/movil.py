@@ -16,6 +16,9 @@ abrir = lambda url: ANDROID and _j().abrir(url)
 compartir = lambda f: ANDROID and _j().compartir(f)
 guardar = lambda t: str(_j().guardar(t)) if ANDROID else ""
 entrar = lambda url: str(_j().entrar(url) or "") if ANDROID else ""      # espera hasta que cierren la ventana
+datos_moviles = lambda: ANDROID and bool(_j().datosMoviles())       # conexión que se paga por MB
+callada = lambda: ANDROID and bool(_j().callada())                  # ¿Android deja actualizar sin preguntar?
+instalar = lambda f, callado: ANDROID and _j().instalar(f, callado)
 leer = lambda t: str(_j().leer(t)) if ANDROID else ""
 app = None
 
@@ -73,10 +76,13 @@ def iniciar(motor=""):
 def cambio():
     """Enchufaron o sacaron auriculares, o la app volvió a la pantalla: reabre el audio."""
     if app:
+        app.fondo = False
         app.eng("reabrir")
 
 
 def atras():
     """La app dejó de verse: pausa y suelta el micrófono."""
     if app:
+        app.fondo = True
         app.eng("dormir")
+        app.loop.call_soon_threadsafe(app.loop.call_later, 3, app.actualizar_callada)

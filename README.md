@@ -60,6 +60,7 @@ Mientras cantás: `Esc` pausa, `C` controles, `F` pantalla completa.
 ## Si algo falla
 
 - **"YouTube pide iniciar sesión":** YouTube a veces desconfía de una conexión y exige una cuenta. Tocá **Iniciar sesión** en ese aviso, o entrá en **Ajustes > Cuenta de YouTube**. La contraseña se escribe en la página de Google y la app no la ve; la sesión queda cifrada en tu equipo. Conviene usar una cuenta secundaria.
+- **Versiones nuevas:** la app las baja sola desde este repositorio y comprueba el archivo. En Windows se instalan al cerrarla; en Android el sistema puede pedirte que confirmes. Se apaga en **Ajustes > Juego > Versión**.
 - **YouTube dejó de andar:** cerrá y volvé a abrir la app. Cada día busca sola la última versión de yt-dlp y la usa en la apertura siguiente.
 - **En el celular se ve mal o en negro:** actualizá «Android System WebView» desde Play Store.
 - **No abre en Windows:** el detalle queda en `datos\registro.txt`, en la carpeta de la app.

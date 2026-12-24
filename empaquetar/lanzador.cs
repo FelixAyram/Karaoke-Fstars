@@ -34,12 +34,22 @@ static class Lanzador
                 if (h != IntPtr.Zero) { if (IsIconic(h)) ShowWindow(h, 9); SetForegroundWindow(h); }
                 return 0;
             }
+            Mutex inst;                                  // se está instalando una versión nueva: no estorbar
+            if (Array.IndexOf(args, "--actualizado") < 0 && Mutex.TryOpenExisting("KaraokeFstarsInstala", out inst)) { inst.Dispose(); return 0; }
             string aca = AppDomain.CurrentDomain.BaseDirectory;
             string py = Path.Combine(aca, "python\\pythonw.exe");
             if (!File.Exists(py))
                 py = File.Exists(Path.Combine(aca, ".venv\\listo")) ? Path.Combine(aca, ".venv\\Scripts\\pythonw.exe") : null;
             if (py == null || !File.Exists(Path.Combine(aca, "karaoke.py")))
             {
+                string act = Path.Combine(aca, "datos\\actualizacion");      // una actualización quedó a medias: se completa
+                string[] ins = Directory.Exists(act) ? Directory.GetFiles(act, "*.exe") : new string[0];
+                if (ins.Length > 0)
+                {
+                    bool port = !File.Exists(Path.Combine(aca, "unins000.exe"));
+                    Process.Start(new ProcessStartInfo(ins[ins.Length - 1], "/SILENT /SUPPRESSMSGBOXES /NORESTART /NOCANCEL /MERGETASKS=!escritorio /ABRIR=1 " + (port ? "/PORTABLE=1 " : "") + "\"/DIR=" + aca.TrimEnd('\\') + "\"") { UseShellExecute = false });
+                    return 0;
+                }
                 string bat = Path.Combine(aca, "Karaoke.bat");
                 if (File.Exists(bat)) { Process.Start(new ProcessStartInfo(bat) { WorkingDirectory = aca }); return 0; }
                 MessageBox.Show("Faltan archivos. Si lo abriste desde el ZIP, primero descomprimilo: clic derecho, \"Extraer todo\".", Titulo);

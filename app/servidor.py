@@ -51,7 +51,11 @@ class App:
         cuenta.poner(unseal(self.st.s["yt"]), False)
         cuenta.guardar = self.guardar_cuenta
         self.vistos = {}                 # id -> (artista, tema) de las búsquedas
-        self.nueva = None                # versión nueva de la app, si hay
+        self.nueva = None                # versión nueva de la app, si hay: dict(v, url, sha, n)
+        self.lista = None                # ya bajada, para instalar
+        self.bajando = None
+        self.salir = None                # cierra la ventana (la pone karaoke.py)
+        self.reabrir = self.fondo = False
         self.pend = {}
         self.pool = ThreadPoolExecutor(6)
         self.devices = None
@@ -600,6 +604,8 @@ class App:
         s["usdb_state"] = self.ix.usdb_state
         s["defaults"] = engine.DEFAULTS
         s["movil"] = MOVIL
+        s["version"] = VERSION
+        s["actualiza"] = MOVIL or EMPAQUETADO
         s["colors"] = COLORS
         s["nlocal"] = len(self.ix.local)
         s["nindex"] = len(self.ix.items)
@@ -707,10 +713,8 @@ class App:
             movil.compartir(os.path.join(REC, m["f"]))
         elif c == "recdir" and not MOVIL:
             os.startfile(REC)
-        elif c == "nueva" and self.nueva and MOVIL:
-            movil.abrir("https://github.com/FelixAyram/Karaoke-Fstars/releases/latest/download/Karaoke-Fstars.apk")
         elif c == "nueva" and self.nueva:
-            webbrowser.open("https://github.com/FelixAyram/Karaoke-Fstars/releases/latest")
+            asyncio.ensure_future(self.actualizar_ya())
         elif c == "usdb":
             s["usdb_user"] = m["user"]
             if m.get("pw"):
@@ -762,7 +766,7 @@ class App:
         await ws.prepare(r)
         q = asyncio.Queue()
         self.ws.add(q)
-        q.put_nowait(json.dumps(dict(ev="hello", s=self.pub(), devices=self.devices, recent=self.st.recent(), nueva=self.nueva)))
+        q.put_nowait(json.dumps(dict(ev="hello", s=self.pub(), devices=self.devices, recent=self.st.recent(), nueva=self.estado())))
 
         async def out():
             while True:
@@ -923,18 +927,71 @@ class App:
         self.loop.run_in_executor(self.pool, warm)
         return self.port
 
+    # ---- versión nueva de la app ----------------------------------------------
+    def estado(self):
+        return self.nueva and dict(ev="nueva", v=self.nueva["v"], lista=bool(self.lista), sola=self.st.s["auto"])
+
     async def version(self):
-        """¿Salió una versión nueva de la app? Solo avisa; la baja quien quiera."""
+        """¿Salió una versión nueva? Se baja sola y se instala al cerrar (en Android, cuando el sistema deje)."""
         if not EMPAQUETADO and not MOVIL:
             return
+        await asyncio.to_thread(actualizar.limpiar)
+        while True:
+            try:
+                r = await asyncio.to_thread(actualizar.version_nueva)
+                if r and r != self.nueva:
+                    self.nueva, self.lista = r, None
+                    self.cast(self.estado())
+                if r and r["url"] and not self.lista and self.st.s["auto"] and not (MOVIL and movil.datos_moviles()):
+                    await self.bajar_app()
+            except Exception as e:
+                print("sin revisar versión:", repr(e), flush=True)
+            await asyncio.sleep(6 * 3600)
+
+    async def bajar_app(self, avisar=False):
+        if not self.bajando or self.bajando.done():
+            self.pct = -1
+
+            def avance(p):
+                if avisar and p // 5 != self.pct // 5:
+                    self.loop.call_soon_threadsafe(self.cast, dict(ev="toast", msg=f"Bajando la versión {r['v']}: {p} %"))
+                self.pct = p
+            r = self.nueva
+            self.bajando = asyncio.ensure_future(asyncio.to_thread(actualizar.bajar, r, avance))
+        self.lista = await asyncio.shield(self.bajando)
+        print("actualización lista:", self.nueva["v"], flush=True)
+        self.cast(self.estado())
+
+    async def actualizar_ya(self):
+        """La persona tocó el botón: instala ahora mismo."""
         try:
-            async with self.http.get("https://api.github.com/repos/FelixAyram/Karaoke-Fstars/releases/latest", headers=letras.UA) as r:
-                t = (await r.json())["tag_name"]
-            if actualizar.num(t) > actualizar.num(VERSION):
-                self.nueva = t.lstrip("v")
-                self.cast(dict(ev="nueva", v=self.nueva))
+            if not self.nueva["url"] or not MOVIL and not self.salir:
+                u = actualizar.REPO + ("latest/download/Karaoke-Fstars.apk" if MOVIL else "latest")
+                return movil.abrir(u) if MOVIL else webbrowser.open(u)
+            if not self.lista:
+                self.cast(dict(ev="toast", msg=f"Bajando la versión {self.nueva['v']}…"))
+                await self.bajar_app(True)
+            if MOVIL:
+                await asyncio.to_thread(movil.instalar, self.lista, False)
+            else:
+                self.reabrir = True
+                self.salir()
         except Exception as e:
-            print("sin revisar versión:", repr(e), flush=True)
+            traceback.print_exc()
+            self.cast(dict(ev="toast", bad=True, msg=friendly(e)))
+
+    def actualizar_callada(self):
+        """Android, con la app fuera de la pantalla y sin nadie cantando."""
+        if self.fondo and self.lista and self.st.s["auto"] and not self.song and not self.entrando and movil.callada():
+            self.loop.run_in_executor(self.pool, movil.instalar, self.lista, True)
+
+    def al_cerrar(self):
+        """Último paso antes de salir, en Windows."""
+        if self.lista and (self.reabrir or self.st.s["auto"]) and EMPAQUETADO:
+            try:
+                print("instalando", self.nueva["v"], actualizar.instalar(self.nueva, self.lista, self.reabrir), flush=True)
+            except Exception:
+                traceback.print_exc()
 
     def close(self):
         self.eng("quit")

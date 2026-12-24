@@ -1,8 +1,6 @@
 # Arma el APK universal, compara su motor con el de Windows y lo prueba en emuladores.
 name: Android
 on:
-  push:
-    branches: [android]
   workflow_dispatch:
   workflow_call:
 permissions:

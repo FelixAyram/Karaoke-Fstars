@@ -4,6 +4,7 @@
 - **Más resultados al bajar:** la búsqueda sigue cargando canciones a medida que bajás.
 - **Perfiles arreglados:** nombre, ícono y color se guardan siempre. Hay más íconos, o cualquier emoji que quieras.
 - **Estadísticas por cantante:** promedio, récords, versos perfectos, rango de voz, lo que más canta y sus mejores canciones.
+- **Se actualiza sola:** a partir de esta versión, en Windows las nuevas se bajan solas y se instalan cuando cerrás la app. En Android se bajan con wifi y el sistema te puede pedir que confirmes. Se apaga en **Ajustes > Juego > Versión**.
 - Tocando el ícono de abajo elegís quién canta.
 - Las canciones que cantes desde esta versión se pueden repetir aunque YouTube no responda.
 

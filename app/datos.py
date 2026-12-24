@@ -22,7 +22,7 @@ def base_settings():
                 mode="auriculares", exclusive=False, margin=384, rt=[0, 0], voice=[{}, {}],
                 mix=dict(song=.8, master=.9, vocal=.15, rev_size=.5, rev_damp=.35, del_time=.28, del_fb=.3),
                 offs=[0, 0], level="normal", duet="duelo", quality=720, dim=.3, bleed=True, folders=[],
-                favs=[], usdb_user="", usdb_pw="", yt="", cache_gb=4, record=True, first=True, spkvoz=False, skip=True, calib=[None, None])
+                favs=[], usdb_user="", usdb_pw="", yt="", auto=True, cache_gb=4, record=True, first=True, spkvoz=False, skip=True, calib=[None, None])
 
 
 class Store:
