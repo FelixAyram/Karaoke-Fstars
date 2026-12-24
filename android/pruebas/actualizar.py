@@ -35,7 +35,11 @@ def sh(c):
 
 def instalada():
     d = sh(f"dumpsys package {PK}")
-    return re.search(r"lastUpdateTime=(.*)", d)[1].strip(), (re.search(r"installerPackageName=(\S+)", d) or [0, "nadie"])[1]
+    return (re.search(r"lastUpdateTime=(.*)", d) or [0, ""])[1].strip(), (re.search(r"installerPackageName=(\S+)", d) or [0, "nadie"])[1]
+
+
+def otra(x):
+    return instalada()[0] not in ("", x[0])
 
 
 def hasta(f, t, que):
@@ -72,7 +76,7 @@ async def tocar():
 
 def confirmar():
     x = sh("uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml")
-    m = re.search(r'text="(?:Update|Install|Actualizar|Instalar)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+    m = re.search(r'text="(?i:Update|Install|Actualizar|Instalar)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
     if m:
         a, b, c, d = map(int, m.groups())
         os.system(f"adb exec-out screencap -p > {OUT}/real_confirmar.png")
@@ -81,6 +85,7 @@ def confirmar():
 
 
 threading.Thread(target=ThreadingHTTPServer(("0.0.0.0", 8123), Srv).serve_forever, daemon=True).start()
+API = int(sh("getprop ro.build.version.sdk"))
 sh("svc data disable; setprop debug.karaoke.nueva http://10.0.2.2:8123/nueva.json")
 sh(f"appops set {PK} REQUEST_INSTALL_PACKAGES allow")
 a = instalada()
@@ -88,8 +93,12 @@ print("antes", a, flush=True)
 abrir()
 os.system(f"adb exec-out screencap -p > {OUT}/real_actualizar.png")
 asyncio.run(tocar())
-hasta(confirmar, 60, "Android pide confirmar")
-hasta(lambda: instalada()[0] != a[0], 90, "actualizada con permiso")
+# Desde Android 12 una app se puede actualizar a sí misma sin confirmar; antes, el sistema siempre pregunta
+pidio = hasta(lambda: "directo" if otra(a) else confirmar() and "confirmando", 60, "respuesta de Android")
+print("primera vez:", pidio, flush=True)
+if API < 31 and pidio == "directo":
+    sys.exit("Android viejo no pidió confirmar")
+hasta(lambda: otra(a), 90, "actualizada con el botón")
 b = instalada()
 print("ahora", b, flush=True)
 if b[1] != PK:
@@ -97,6 +106,12 @@ if b[1] != PK:
 time.sleep(35)                                   # Android no deja dos actualizaciones calladas seguidas
 abrir()
 sh("input keyevent HOME")
-hasta(lambda: instalada()[0] != b[0], 60, "actualizada sola, sin preguntar")
+if API >= 31:
+    hasta(lambda: otra(b), 60, "actualizada sola, sin preguntar")
+else:
+    time.sleep(20)
+    if otra(b) or confirmar():
+        sys.exit("intentó instalar sin que nadie lo pida")
+    print("espera a que toquen el botón", flush=True)
 sh("setprop debug.karaoke.nueva ''")
 print("ACTUALIZACION: TODO BIEN", flush=True)

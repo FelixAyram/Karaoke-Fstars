@@ -1,5 +1,5 @@
 #!/bin/bash
-# Instala el APK en el emulador, canta una canción con la voz sintética y saca fotos. $1 = completa | arranque
+# Instala el APK en el emulador, canta una canción con la voz sintética y saca fotos. $1 = completa | actualiza | arranque
 PK=io.github.felixayram.karaoke; D=/data/data/$PK/files/karaoke; mkdir -p salida
 adb root; sleep 3; adb wait-for-device
 adb install -r -g karaoke.apk || exit 1
@@ -17,8 +17,8 @@ if [ "$1" = completa ] && [ $OK = 0 ]; then
   python android/pruebas/seve.py salida/real_cantando.png salida/real_cantando_h.png || OK=1
   echo "--- volver del fondo"; adb shell input keyevent HOME; sleep 2; adb shell am start -n $PK/.Principal; sleep 3
   adb exec-out screencap -p > salida/vuelta.png; adb shell dumpsys meminfo $PK | grep -E "TOTAL|Native Heap" | head -3
-  [ $OK = 0 ] && { python android/pruebas/actualizar.py salida > salida/actualizar.txt 2>&1 || OK=1; cat salida/actualizar.txt; }
 fi
+[ "$1" != arranque ] && [ $OK = 0 ] && { python android/pruebas/actualizar.py salida > salida/actualizar.txt 2>&1 || OK=1; cat salida/actualizar.txt; }
 adb shell cat $D/datos/registro.txt > salida/registro.txt; echo "--- registro"; tail -60 salida/registro.txt
 adb logcat -d > salida/logcat.txt; grep -E "ANR in $PK|Process: $PK|>>> $PK" salida/logcat.txt && { echo "LA APP SE COLGO O SE CERRO"; OK=1; }
 grep -E "AndroidRuntime|DEBUG   :|Karaoke " salida/logcat.txt | tail -50
