@@ -1,0 +1,551 @@
+--------- beginning of main
+12-24 21:43:22.022   530  3033 I system_server: The ClassLoaderContext is a special shared library.
+12-24 21:43:22.033   530  3033 I chatty  : uid=1000(system) Binder:530_3 identical 18 lines
+12-24 21:43:22.034   530  3033 I system_server: The ClassLoaderContext is a special shared library.
+12-24 21:43:22.036   431   431 V installd: DexInv: --- BEGIN '/apex/com.android.os.statsd/javalib/service-statsd.jar' ---
+12-24 21:43:22.044  3034  3034 W dex2oat32: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 21:43:22.044  3034  3034 I dex2oat32: /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=verify --classpath-dir=/apex/com.android.os.statsd/javalib --class-loader-context=PCL[];PCL[/system/framework/com.android.location.provider.jar:/system/framework/services.jar:/system/framework/ethernet-service.jar:/apex/com.android.permission/javalib/service-permission.jar:/apex/com.android.wifi/javalib/service-wifi.jar:/apex/com.android.ipsec/javalib/android.net.ipsec.ike.jar] --generate-mini-debug-info --compact-dex-level=none --compilation-reason=boot
+12-24 21:43:22.045  3034  3034 I dex2oat32: setting boot class path to /apex/com.android.art/javalib/core-oj.jar:/apex/com.android.art/javalib/core-libart.jar:/apex/com.android.art/javalib/core-icu4j.jar:/apex/com.android.art/javalib/okhttp.jar:/apex/com.android.art/javalib/bouncycastle.jar:/apex/com.android.art/javalib/apache-xml.jar:/system/framework/framework.jar:/system/framework/ext.jar:/system/framework/telephony-common.jar:/system/framework/voip-common.jar:/system/framework/ims-common.jar:/system/framework/framework-atb-backward-compatibility.jar
+12-24 21:43:22.062   530  2241 D WifiNl80211Manager: Scan result ready event
+12-24 21:43:22.062   530  2241 D WifiNative: Scan result ready event
+12-24 21:43:22.074  3034  3034 I dex2oat32: dex2oat took 30.791ms (30.054ms cpu) (threads: 4) arena alloc=0B (0B) java alloc=65KB (67368B) native alloc=1270KB (1300912B) free=1513KB (1549376B)
+12-24 21:43:22.076   431   431 V installd: DexInv: --- END '/apex/com.android.os.statsd/javalib/service-statsd.jar' (success) ---
+12-24 21:43:22.077   530  3033 I system_server: The ClassLoaderContext is a special shared library.
+12-24 21:43:22.123   530  3033 I chatty  : uid=1000(system) Binder:530_3 identical 69 lines
+12-24 21:43:22.123   530  3033 I system_server: The ClassLoaderContext is a special shared library.
+12-24 21:43:22.124   530  3033 I BackgroundDexOptService: Pinning optimized code {android}
+12-24 21:43:22.124   530  3033 D IorapForwardingService: onPackagesUpdated: android
+--------- beginning of system
+12-24 21:43:23.662   530  2241 I ActivityManager: Force stopping io.github.felixayram.karaoke appid=10130 user=0: from pid 3043
+12-24 21:43:23.663   530  2241 I ActivityManager: Killing 2986:io.github.felixayram.karaoke/u0a130 (adj 915): stop io.github.felixayram.karaoke due to from pid 3043
+12-24 21:43:23.664  3043  3045 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:23.666  1119  1119 D CarrierSvcBindHelper: No carrier app for: 0
+12-24 21:43:23.667   302   302 I Zygote  : Process 2986 exited due to signal 9 (Killed)
+12-24 21:43:23.677   530   578 I libprocessgroup: Successfully killed process cgroup uid 10130 pid 2986 in 14ms
+12-24 21:43:23.683   530   570 D EventSequenceValidator: Transition from ACTIVITY_FINISHED to INTENT_STARTED
+12-24 21:43:23.683   530   923 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.felixayram.karaoke/.Principal} from uid 0
+12-24 21:43:23.684   410   410 I perfetto: ing_service_impl.cc:758 Configured tracing session 7, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-24 21:43:23.684   408   408 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=7)
+12-24 21:43:23.687   530   570 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10130; state: DISABLED
+12-24 21:43:23.687   530   577 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10130; state: ENABLED
+12-24 21:43:23.687   530   570 D EventSequenceValidator: Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+12-24 21:43:23.705   322   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f94d3000 0x3f9eb7000]
+12-24 21:43:23.706   302   302 D Zygote  : Forked child process 3057
+12-24 21:43:23.707   530   577 I ActivityManager: Start proc 3057:io.github.felixayram.karaoke/u0a130 for pre-top-activity {io.github.felixayram.karaoke/io.github.felixayram.karaoke.Principal}
+12-24 21:43:23.732  3057  3057 W ixayram.karaok: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 21:43:23.745  2070  2096 I adbd    : jdwp connection from 3057
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   408   408 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:23.752   530   926 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+--------- beginning of kernel
+12-24 21:43:23.976     0     0 W perfetto: enabled ftrace
+12-24 21:43:23.782  3057  3057 D NetworkSecurityConfig: Using Network Security Config from resource red debugBuild: false
+12-24 21:43:23.782  3057  3057 D NetworkSecurityConfig: Using Network Security Config from resource red debugBuild: false
+12-24 21:43:23.787  3057  3080 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-24 21:43:23.804  3057  3080 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-24 21:43:23.805  3057  3080 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-24 21:43:23.861  3057  3057 I WebViewFactory: Loading com.android.webview version 83.0.4103.120 (code 410412056)
+12-24 21:43:23.862  3057  3057 I ixayram.karaok: The ClassLoaderContext is a special shared library.
+12-24 21:43:23.863  3057  3057 D nativeloader: classloader namespace configured for unbundled product apk. library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+12-24 21:43:23.889  3057  3057 I cr_LibraryLoader: Loaded native library version number "83.0.4103.120"
+12-24 21:43:23.889  3057  3057 I cr_CachingUmaRecorder: Flushed 3 samples from 3 histograms.
+12-24 21:43:23.895  3057  3057 I TetheringManager: registerTetheringEventCallback:io.github.felixayram.karaoke
+12-24 21:43:23.905   530  2241 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10130; state: DISABLED
+12-24 21:43:23.912   530   577 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10130; state: ENABLED
+12-24 21:43:23.918   998   998 D Zygote  : Forked child process 3087
+12-24 21:43:23.918   530   577 I ActivityManager: Start proc 3087:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {io.github.felixayram.karaoke/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 21:43:23.922  3087  3087 W ocessService0:: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 21:43:23.927  2070  2096 I adbd    : jdwp connection from 3087
+12-24 21:43:23.931   530  2241 D CompatibilityChangeReporter: Compat change id reported: 136274596; UID 10130; state: ENABLED
+12-24 21:43:23.937  3087  3087 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-24 21:43:23.937  3087  3087 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-24 21:43:23.938  3087  3087 I cr_ChildProcessService: Creating new ChildProcessService pid=3087
+12-24 21:43:23.943   530  2241 D ConnectivityService: requestNetwork for uid/pid:10130/3057 NetworkRequest [ TRACK_DEFAULT id=24, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: io.github.felixayram.karaoke] ]
+12-24 21:43:23.944   530   698 D ConnectivityService: NetReassign [24 : null → 101]
+12-24 21:43:23.944   530   693 D UntrustedWifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=24, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: io.github.felixayram.karaoke] ] with score 60 and providerId 3
+12-24 21:43:23.944  1119  1119 D PhoneSwitcherNetworkRequstListener: got request NetworkRequest [ TRACK_DEFAULT id=24, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: io.github.felixayram.karaoke] ] with score 60 and providerId 3
+12-24 21:43:23.944   530   693 D WifiNetworkFactory: got request NetworkRequest [ TRACK_DEFAULT id=24, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED Uid: 10130 AdministratorUids: [] RequestorUid: 10130 RequestorPackageName: io.github.felixayram.karaoke] ] with score 60 and providerId 3
+12-24 21:43:23.944   530   698 D ConnectivityService: NetReassign [no changes]
+12-24 21:43:23.947  1119  1119 D Telephony: isEmergencyPreferredAccount: subId=1, activeData=1
+12-24 21:43:23.947  1119  1119 D Telephony: isEmergencyPreferredAccount: Device does not require preference.
+12-24 21:43:23.947   764   764 V KeyguardUpdateMonitor: onSubscriptionInfoChanged()
+12-24 21:43:23.948   764   764 V KeyguardUpdateMonitor: SubInfo:{id=1 iccId=89014103211118510720 simSlotIndex=0 carrierId=1 displayName=T-Mobile carrierName=T-Mobile nameSource=3 iconTint=-16746133 number=+15555215554 dataRoaming=0 iconBitmap=android.graphics.Bitmap@d883328 mcc=310 mnc=260 countryIso=us isEmbedded=false nativeAccessRules=null cardString=89014103211118510720 cardId=-1 isOpportunistic=false groupUUID=null isGroupDisabled=false profileClass=-1 ehplmns=null hplmns=null subscriptionType=0 groupOwner=null carrierConfigAccessRules=null areUiccApplicationsEnabled=true}
+12-24 21:43:23.956  3057  3057 I Karaoke : WebView 83.0.4103.120
+12-24 21:43:23.988  3057  3078 D HostConnection: HostConnection::get() New Host Connection established 0x76f5c68f3510, tid 3078
+12-24 21:43:23.991  3057  3078 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-24 21:43:23.993   180   180 I hwservicemanager: getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device manifest.
+12-24 21:43:23.994  3057  3078 D EGL_emulation: eglCreateContext: 0x76f5b6948f60: maj 3 min 0 rcv 3
+12-24 21:43:23.995  3057  3078 D EGL_emulation: eglMakeCurrent: 0x76f5b6948f60: ver 3 0 (tinfo 0x76f556958550) (first time)
+12-24 21:43:24.026   322   322 D goldfish-address-space: claimShared: Ask to claim region [0x3fb876000 0x3fbbea000]
+12-24 21:43:24.034   180   180 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+12-24 21:43:24.035  3057  3078 I Gralloc4: mapper 4.x is not supported
+12-24 21:43:24.036  3057  3078 D HostConnection: createUnique: call
+12-24 21:43:24.036  3057  3078 D HostConnection: HostConnection::get() New Host Connection established 0x76f5c68f2a90, tid 3078
+12-24 21:43:24.036  3057  3078 D goldfish-address-space: allocate: Ask for block of size 0x100
+12-24 21:43:24.036  3057  3078 D goldfish-address-space: allocate: ioctl allocate returned offset 0x3f7ffe000 size 0x2000
+12-24 21:43:24.020  3057  3057 W arranque: type=1400 audit(0.0:174): avc: granted { execute } for path="/data/data/io.github.felixayram.karaoke/files/chaquopy/bootstrap-native/x86_64/zlib.cpython-311.so" dev="dm-5" ino=131131 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:43:24.049  3057  3078 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-24 21:43:24.050   322   322 D goldfish-address-space: claimShared: Ask to claim region [0x3fbbea000 0x3fbf5e000]
+12-24 21:43:24.051   322   322 D goldfish-address-space: claimShared: Ask to claim region [0x3fb37d000 0x3fb6f1000]
+12-24 21:43:24.064  3057  3057 W arranque: type=1400 audit(0.0:175): avc: granted { execute } for path="/data/data/io.github.felixayram.karaoke/files/chaquopy/bootstrap-native/x86_64/java/chaquopy.so" dev="dm-5" ino=131125 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:43:24.068  3057  3057 W arranque: type=1400 audit(0.0:176): avc: granted { execute } for path="/data/data/io.github.felixayram.karaoke/files/chaquopy/bootstrap-native/x86_64/_ctypes.cpython-311.so" dev="dm-5" ino=131126 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:43:24.068  3057  3057 W arranque: type=1400 audit(0.0:177): avc: granted { execute } for path="/data/data/io.github.felixayram.karaoke/files/chaquopy/bootstrap-native/x86_64/_struct.cpython-311.so" dev="dm-5" ino=131130 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:43:24.084  3057  3057 W arranque: type=1400 audit(0.0:178): avc: granted { execute } for path="/data/data/io.github.felixayram.karaoke/files/chaquopy/bootstrap-native/x86_64/_bz2.cpython-311.so" dev="dm-5" ino=131134 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:43:24.373     0     0 W audit   : audit_lost=128 audit_rate_limit=5 audit_backlog_limit=64
+12-24 21:43:24.378     0     0 E audit   : rate limit exceeded
+12-24 21:43:24.084  3057  3057 W arranque: type=1400 audit(0.0:179): avc: granted { execute } for path="/data/data/io.github.felixayram.karaoke/files/chaquopy/bootstrap-native/x86_64/_lzma.cpython-311.so" dev="dm-5" ino=131127 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:43:24.108  3057  3057 W arranque: type=1400 audit(0.0:180): avc: granted { execute } for path="/data/data/io.github.felixayram.karaoke/files/chaquopy/bootstrap-native/x86_64/math.cpython-311.so" dev="dm-5" ino=131120 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:43:24.108  3057  3057 W arranque: type=1400 audit(0.0:181): avc: granted { execute } for path="/data/data/io.github.felixayram.karaoke/files/chaquopy/bootstrap-native/x86_64/_datetime.cpython-311.so" dev="dm-5" ino=131133 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:43:24.475   322   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f9f66000 0x3fa94a000]
+12-24 21:43:24.478   322   322 D goldfish-address-space: claimShared: Ask to claim region [0x3fc9e4000 0x3fd3c8000]
+12-24 21:43:24.479   322   322 D goldfish-address-space: claimShared: Ask to claim region [0x3fef48000 0x3ff92c000]
+12-24 21:43:24.523  3057  3078 I OpenGLRenderer: Davey! duration=724ms; Flags=1, IntendedVsync=82346910981, Vsync=82513577641, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=82519389086, AnimationStart=82519389577, PerformTraversalsStart=82519469436, DrawStart=83027549899, SyncQueued=83027766353, SyncStart=83028788678, IssueDrawCommandsStart=83028820878, SwapBuffers=83035531104, FrameCompleted=83072272312, DequeueBufferDuration=1920178, QueueBufferDuration=1028857, GpuCompleted=0, 
+12-24 21:43:24.528   530   575 D ArtManagerInternalImpl: /data/misc/iorapd/io.github.felixayram.karaoke/10300/io.github.felixayram.karaoke.Principal/compiled_traces/compiled_trace.pb doesn't exist
+12-24 21:43:24.529   530   575 I ActivityTaskManager: Displayed io.github.felixayram.karaoke/.Principal: +843ms
+12-24 21:43:24.530   530   570 D EventSequenceValidator: Transition from ACTIVITY_LAUNCHED to ACTIVITY_FINISHED
+12-24 21:43:24.530  3049  3051 I cmd     : oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:24.535  3057  3057 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+12-24 21:43:24.900     0     0 D logd    : logdr: UID=0 GID=0 PID=3134 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-24 21:43:24.976  3057  3127 I Karaoke : LISTO
+12-24 21:43:24.977  3057  3138 I OboeAudio: openStreamInternal() INPUT -------- OboeVersion1.9.3 --------
+12-24 21:43:25.005  3057  3112 W cr_media: Requires BLUETOOTH permission
+12-24 21:43:25.006  3057  3145 D HostConnection: HostConnection::get() New Host Connection established 0x76f5c68f9c90, tid 3145
+12-24 21:43:25.007  3057  3138 I OboeAudio: openStreamInternal() INPUT -------- OboeVersion1.9.3 --------
+12-24 21:43:25.007  3057  3138 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-24 21:43:25.007  3057  3138 I AudioStreamBuilder: rate   =      0, channels  = 1, format   = 5, sharing = SH, dir = INPUT
+12-24 21:43:25.007  3057  3138 I AudioStreamBuilder: device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 0
+12-24 21:43:25.007  3057  3138 I AudioStreamBuilder: usage  =      1, contentType = 2, inputPreset = 6, allowedCapturePolicy = 0
+12-24 21:43:25.007  3057  3138 I AudioStreamBuilder: privacy sensitive = false
+12-24 21:43:25.007  3057  3138 D ixayram.karaok: PlayerBase::PlayerBase()
+12-24 21:43:25.009   530  2724 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.009   530  2724 I chatty  : uid=1000(system) Binder:530_12 identical 2 lines
+12-24 21:43:25.009   530  2724 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.011  3057  3145 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-24 21:43:25.015  3057  3145 D EGL_emulation: eglCreateContext: 0x76f5b699fee0: maj 3 min 0 rcv 3
+12-24 21:43:25.015  3057  3145 D EGL_emulation: eglMakeCurrent: 0x76f5b699fee0: ver 3 0 (tinfo 0x76f5569fa340) (first time)
+12-24 21:43:25.018   381  3150 I AudioFlinger: AudioFlinger's thread 0x792cb41e1040 tid=3150 ready to run
+12-24 21:43:25.019   381   710 W AudioFlinger: createRecordTrack_l(): mismatch between requested flags (00000005) and input flags (00000001)
+12-24 21:43:25.019   530   686 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.019   530   686 I chatty  : uid=1000(system) Binder:530_5 identical 1 line
+12-24 21:43:25.019   530   686 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.033  3087  3122 I cr_LibraryLoader: Loaded native library version number "83.0.4103.120"
+12-24 21:43:25.033  3087  3122 I cr_CachingUmaRecorder: Flushed 1 samples from 1 histograms.
+12-24 21:43:25.064  3057  3145 I VideoCapabilities: Unsupported profile 4 for video/mp4v-es
+12-24 21:43:25.065  3057  3145 W cr_MediaCodecUtil: HW encoder for video/avc is not available on this device.
+12-24 21:43:25.066  3057  3145 D EGL_emulation: eglCreateContext: 0x76f5b69a1900: maj 3 min 0 rcv 3
+12-24 21:43:25.076  3057  3057 W Thread-5: type=1400 audit(0.0:228): avc: granted { execute } for path="/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/requirements/Cryptodome/Cipher/_raw_cbc.so" dev="dm-5" ino=131759 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:43:25.080  3057  3057 W Thread-5: type=1400 audit(0.0:229): avc: granted { execute } for path="/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/requirements/Cryptodome/Cipher/_raw_cfb.so" dev="dm-5" ino=131760 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:43:25.084  3057  3057 W Thread-5: type=1400 audit(0.0:230): avc: granted { execute } for path="/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/requirements/Cryptodome/Cipher/_raw_ofb.so" dev="dm-5" ino=131767 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:43:25.088  3057  3057 W Thread-5: type=1400 audit(0.0:231): avc: granted { execute } for path="/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/requirements/Cryptodome/Cipher/_raw_ctr.so" dev="dm-5" ino=131761 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:43:25.378     0     0 W audit   : audit_lost=184 audit_rate_limit=5 audit_backlog_limit=64
+12-24 21:43:25.096  3057  3057 W Thread-5: type=1400 audit(0.0:232): avc: granted { execute } for path="/data/data/io.github.felixayram.karaoke/files/chaquopy/AssetFinder/requirements/Cryptodome/Util/_strxor.so" dev="dm-5" ino=131872 scontext=u:r:untrusted_app:s0:c130,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c130,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:43:25.386     0     0 E audit   : rate limit exceeded
+12-24 21:43:25.180  3087  3159 E chromium: [ERROR:tile_manager.cc(793)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 21:43:25.190  3087  3159 I chatty  : uid=99002(u0_i9002) Compositor identical 2 lines
+12-24 21:43:25.190  3087  3159 E chromium: [ERROR:tile_manager.cc(793)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 21:43:25.221   530   926 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.221   530   926 I chatty  : uid=1000(system) Binder:530_8 identical 1 line
+12-24 21:43:25.221   530   926 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.222   530   686 I SoundTriggerMiddlewareLogging: setCaptureState[this=com.android.server.soundtrigger_middleware.SoundTriggerMiddlewareImpl@2c1d43c, caller=1041/381](false)
+12-24 21:43:25.226   381  3165 I AudioFlinger: AudioFlinger's thread 0x792cb41e1040 tid=3165 ready to run
+12-24 21:43:25.227   530  2241 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.227   530  2241 I chatty  : uid=1000(system) Binder:530_10 identical 1 line
+12-24 21:43:25.227   530  2241 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.230  3057  3138 D AudioStreamRecord: open() used a different device format but no FAST path, reopen
+12-24 21:43:25.432   530   923 I SoundTriggerMiddlewareLogging: setCaptureState[this=com.android.server.soundtrigger_middleware.SoundTriggerMiddlewareImpl@2c1d43c, caller=1041/381](false)
+12-24 21:43:25.433   530   686 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.433   530   686 I chatty  : uid=1000(system) Binder:530_5 identical 1 line
+12-24 21:43:25.434   530   686 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.438   381   381 W AudioFlinger: createRecordTrack_l(): mismatch between requested flags (00000005) and input flags (00000001)
+12-24 21:43:25.445   381  3170 I AudioFlinger: AudioFlinger's thread 0x792cb41e1040 tid=3170 ready to run
+12-24 21:43:25.446   530   926 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.446   530   926 I chatty  : uid=1000(system) Binder:530_8 identical 1 line
+12-24 21:43:25.446   530   926 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.447   530   686 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.447   530   686 I chatty  : uid=1000(system) Binder:530_5 identical 1 line
+12-24 21:43:25.447   530   686 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.449   530   686 I SoundTriggerMiddlewareLogging: setCaptureState[this=com.android.server.soundtrigger_middleware.SoundTriggerMiddlewareImpl@2c1d43c, caller=1041/381](false)
+12-24 21:43:25.454   381  3172 I AudioFlinger: AudioFlinger's thread 0x792cb41e1040 tid=3172 ready to run
+12-24 21:43:25.455  3057  3138 W AudioStreamRecord: open() sampleRate changed from 0 to 44100
+12-24 21:43:25.455  3057  3138 W AudioStreamRecord: open() flags changed from 0x00000005 to 0x00000000
+12-24 21:43:25.455  3057  3138 W AudioStreamRecord: open() perfMode changed from 12 to 10
+12-24 21:43:25.455  3057  3138 D AAudioStream: setState(s#1) from 0 to 2
+12-24 21:43:25.455  3057  3138 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+12-24 21:43:25.455  3057  3138 I OboeAudio: openStreamInternal() create a FilterAudioStream for data conversion.
+12-24 21:43:25.455  3057  3138 I OboeAudio: configure() flowgraph converts channels: 1 to 1, format: Float to Float, rate: 44100 to 48000, cbsize: 0 to 0, qual = Medium
+12-24 21:43:25.455  3057  3138 D AAudio  : AAudioStream_requestStart(s#1) called --------------
+12-24 21:43:25.455  3057  3138 D AAudioStream: setState(s#1) from 2 to 3
+12-24 21:43:25.457   530   686 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.458   530   686 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.464   530   926 I SoundTriggerMiddlewareLogging: setCaptureState[this=com.android.server.soundtrigger_middleware.SoundTriggerMiddlewareImpl@2c1d43c, caller=1041/381](true)
+12-24 21:43:25.465   308   357 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/stream_in.cpp:setMicrophoneDirection:439 failure: Result::NOT_SUPPORTED
+12-24 21:43:25.465   308   357 E android.hardware.audio.service.ranchu: device/generic/goldfish/audio/stream_in.cpp:setMicrophoneFieldDimension:444 failure: Result::NOT_SUPPORTED
+12-24 21:43:25.466  3057  3138 D ixayram.karaok: PlayerBase::start() from IPlayer
+12-24 21:43:25.466  3057  3138 D AAudio  : AAudioStream_requestStart(s#1) returned 0 ---------
+12-24 21:43:25.467  3057  3076 D AudioStreamLegacy: onAudioDeviceUpdate() devId 8 => 8
+12-24 21:43:25.467  3057  3138 I OboeAudio: openStreamInternal() OUTPUT -------- OboeVersion1.9.3 --------
+12-24 21:43:25.467  3057  3138 I OboeAudio: openStreamInternal() OUTPUT -------- OboeVersion1.9.3 --------
+12-24 21:43:25.467  3057  3138 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-24 21:43:25.467  3057  3138 I AudioStreamBuilder: rate   =      0, channels  = 2, format   = 5, sharing = SH, dir = OUTPUT
+12-24 21:43:25.467  3057  3138 I AudioStreamBuilder: device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 0
+12-24 21:43:25.467  3057  3138 I AudioStreamBuilder: usage  =      1, contentType = 2, inputPreset = 6, allowedCapturePolicy = 0
+12-24 21:43:25.467  3057  3138 I AudioStreamBuilder: privacy sensitive = false
+12-24 21:43:25.467  3057  3138 D ixayram.karaok: PlayerBase::PlayerBase()
+12-24 21:43:25.468  3057  3138 D AudioStreamTrack: open(), request notificationFrames = -8, frameCount = 0
+12-24 21:43:25.468   381  2723 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
+12-24 21:43:25.469   381  2723 D AudioFlinger: Client defaulted notificationFrames to 882 for frameCount 1956
+12-24 21:43:25.471   381  2723 D AF::TrackHandle: OpPlayAudio: track:64 usage:1 not muted
+12-24 21:43:25.471  3057  3138 D AudioTrack: createTrack_l(0): AUDIO_OUTPUT_FLAG_FAST denied by server; frameCount 0 -> 1956
+12-24 21:43:25.471  3057  3138 W AudioStreamTrack: open() sampleRate changed from 0 to 44100
+12-24 21:43:25.471  3057  3138 D AAudioStream: setState(s#2) from 0 to 2
+12-24 21:43:25.472  3057  3138 W AudioStreamTrack: open() flags changed from 0x00000104 to 0x00000000
+12-24 21:43:25.472  3057  3138 W AudioStreamTrack: open() perfMode changed from 12 to 10
+12-24 21:43:25.472  3057  3076 D AudioStreamLegacy: onAudioDeviceUpdate() devId 8 => 8
+12-24 21:43:25.472  3057  3138 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#2 ----------------
+12-24 21:43:25.472  3057  3138 I OboeAudio: openStreamInternal() create a FilterAudioStream for data conversion.
+12-24 21:43:25.472  3057  3138 I OboeAudio: configure() flowgraph converts channels: 2 to 2, format: Float to Float, rate: 48000 to 44100, cbsize: 0 to 0, qual = Medium
+12-24 21:43:25.472  3057  3138 D AAudio  : AAudioStream_requestStart(s#2) called --------------
+12-24 21:43:25.472  3057  3138 D AAudioStream: setState(s#2) from 2 to 3
+12-24 21:43:25.472   381  2723 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-24 21:43:25.472   381  2723 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-24 21:43:25.473   530   686 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:25.473  3057  3138 D ixayram.karaok: PlayerBase::start() from IPlayer
+12-24 21:43:25.473  3057  3138 D AAudio  : AAudioStream_requestStart(s#2) returned 0 ---------
+12-24 21:43:25.474  3057  3076 D AudioStreamLegacy: onAudioDeviceUpdate() devId 2 => 2
+12-24 21:43:25.475  3057  3173 D AAudioStream: setState(s#2) from 3 to 4
+12-24 21:43:25.484   308   357 E FMQ     : grantorIdx must be less than 3
+12-24 21:43:25.484   308   357 E FMQ     : grantorIdx must be less than 3
+12-24 21:43:25.485   381  3172 E FMQ     : grantorIdx must be less than 3
+12-24 21:43:25.485   381  3172 E FMQ     : grantorIdx must be less than 3
+12-24 21:43:25.503   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.504  3057  3168 D AAudioStream: setState(s#1) from 3 to 4
+12-24 21:43:25.519   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.671   308  3175 I chatty  : uid=1041(audioserver) audio.service.r identical 9 lines
+12-24 21:43:25.689   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.693   381   473 D AudioFlinger: mixer(0x792cb44a2040) throttle end: throttle time(172)
+12-24 21:43:25.702   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.732   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.741   308  2673 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-24 21:43:25.747   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.761   308  2673 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-24 21:43:25.762   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.778   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.784   308  2673 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-24 21:43:25.793   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.808   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.821   308  2673 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-24 21:43:26.053     0     0 D logd    : logdr: UID=0 GID=0 PID=3177 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
+12-24 21:43:25.839   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.844   308  2673 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-24 21:43:25.854   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.867   308  2673 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-24 21:43:25.870   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.882  3057  3057 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+12-24 21:43:25.884   308  2673 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-24 21:43:25.887   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.902   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.904   308  2673 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-24 21:43:25.915   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.916   308  2673 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-24 21:43:25.933   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.937  3087  3103 I ocessService0:: Background concurrent copying GC freed 1321(160KB) AllocSpace objects, 1(20KB) LOS objects, 49% free, 1737KB/3475KB, paused 6.132ms total 15.251ms
+12-24 21:43:25.961   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.978   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:25.991   308  2673 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-24 21:43:25.992   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:26.005  3057  3078 I OpenGLRenderer: Davey! duration=741ms; Flags=0, IntendedVsync=83780317677, Vsync=84430317651, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=84431468026, AnimationStart=84431468497, PerformTraversalsStart=84432134138, DrawStart=84432163913, SyncQueued=84432366200, SyncStart=84464507233, IssueDrawCommandsStart=84464531368, SwapBuffers=84548560849, FrameCompleted=84554156314, DequeueBufferDuration=3304817, QueueBufferDuration=252090, GpuCompleted=0, 
+12-24 21:43:26.006   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:26.014   308  2673 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-24 21:43:26.021   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:26.032   308  2673 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-24 21:43:26.033   381   473 D AudioFlinger: mixer(0x792cb44a2040) throttle end: throttle time(195)
+12-24 21:43:26.037   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:26.875   308  3175 I chatty  : uid=1041(audioserver) audio.service.r identical 47 lines
+12-24 21:43:26.893   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:26.894   308  2673 W android.hardware.audio.service.ranchu: TinyalsaSink::write:125 pcm_write was late reading frames, dropping 22131 us of audio
+12-24 21:43:26.909   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:27.800   530  1492 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-24 21:43:27.987   308  3175 I chatty  : uid=1041(audioserver) audio.service.r identical 60 lines
+12-24 21:43:28.002   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:28.018   530   686 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:28.018   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:28.673   308  3175 I chatty  : uid=1041(audioserver) audio.service.r identical 37 lines
+12-24 21:43:28.688   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:28.688   408   408 I perfetto: probes_producer.cc:329  Producer stop (id=7)
+12-24 21:43:28.689   410   410 I perfetto: ng_service_impl.cc:1948 Tracing session 7 ended, total sessions:0
+12-24 21:43:28.690   432  3053 I iorapd  : Perfetto TraceBuffer saved to file: /data/misc/iorapd/io.github.felixayram.karaoke/10300/io.github.felixayram.karaoke.Principal/raw_traces/1798148608689651518.perfetto_trace.pb
+12-24 21:43:28.690   408   408 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-24 21:43:28.914     0     0 W perfetto: disabled ftrace
+12-24 21:43:28.703   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:28.917   308  3175 I chatty  : uid=1041(audioserver) audio.service.r identical 12 lines
+12-24 21:43:28.947   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:28.957  3184  3184 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:43:28.958  3184  3184 I AndroidRuntime: Using default boot image
+12-24 21:43:28.958  3184  3184 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:43:28.960  3184  3184 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 21:43:28.962   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:28.978   308  3175 I chatty  : uid=1041(audioserver) audio.service.r identical 1 line
+12-24 21:43:28.993   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:28.994  3184  3184 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 21:43:28.994  3184  3184 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-24 21:43:28.996  3184  3184 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 21:43:28.996  3184  3184 I app_process: The ClassLoaderContext is a special shared library.
+12-24 21:43:29.003  3184  3184 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-24 21:43:29.005  3184  3184 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-24 21:43:29.007  3184  3184 D AndroidRuntime: Shutting down VM
+12-24 21:43:29.008   530   567 D AutofillManagerService: Close system dialogs
+12-24 21:43:29.008   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.008   530   568 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher (has extras)} from uid 0
+12-24 21:43:29.008   530   570 D EventSequenceValidator: Transition from ACTIVITY_FINISHED to INTENT_STARTED
+12-24 21:43:29.009   764   764 V ShadeControllerImpl: NotificationShadeWindow: com.android.systemui.statusbar.phone.NotificationShadeWindowView{4d0440b I.E...... ......ID 0,0-1080,2400} canPanelBeCollapsed(): false
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.011   530   568 W InputReader: Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+12-24 21:43:29.012   410   410 I perfetto: ing_service_impl.cc:758 Configured tracing session 8, #sources:1, duration:5000 ms, #buffers:1, total buffer size:4096 KB, total sessions:1, uid:1071 session name: ""
+12-24 21:43:29.012   408   408 I perfetto: probes_producer.cc:230  Ftrace setup (target_buf=8)
+12-24 21:43:29.015   530   570 D EventSequenceValidator: Transition from INTENT_STARTED to ACTIVITY_LAUNCHED
+12-24 21:43:29.023   974   974 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10400100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher (has extras) }
+12-24 21:43:29.023   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.041   408   408 I perfetto: ftrace_procfs.cc:176    enabled ftrace
+12-24 21:43:29.043   530   567 D AutofillManagerService: Close system dialogs
+12-24 21:43:29.048   764   764 V ShadeControllerImpl: NotificationShadeWindow: com.android.systemui.statusbar.phone.NotificationShadeWindowView{4d0440b I.E...... ......ID 0,0-1080,2400} canPanelBeCollapsed(): false
+12-24 21:43:29.262     0     0 W perfetto: enabled ftrace
+12-24 21:43:29.055   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.067   322   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f8000000 0x3f89e4000]
+12-24 21:43:29.069   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.100   308  3175 I chatty  : uid=1041(audioserver) audio.service.r identical 2 lines
+12-24 21:43:29.115   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.119   322   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f8aef000 0x3f94d3000]
+12-24 21:43:29.130   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.145   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.151   322   322 D goldfish-address-space: claimShared: Ask to claim region [0x3f94d3000 0x3f9eb7000]
+12-24 21:43:29.176   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.191   308  3175 I chatty  : uid=1041(audioserver) audio.service.r identical 1 line
+12-24 21:43:29.206   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.221  1649  2090 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-24 21:43:29.221  1649  1649 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-24 21:43:29.221   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.222  1649  1649 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-24 21:43:29.223  1649  1649 I Dialer  : VvmTaskReceiver - task received
+12-24 21:43:29.223  1649  1649 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-24 21:43:29.223  1649  1649 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-24 21:43:29.223  1649  1649 I Dialer  : RetryPolicy - retry #1 for com.android.voicemail.impl.ActivationTask@dd979ef queued, executing in 5000
+12-24 21:43:29.223  1649  1649 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@dd979ef added
+12-24 21:43:29.223  1649  1649 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+12-24 21:43:29.223  1649  1649 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+12-24 21:43:29.239   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.282   308  3175 I chatty  : uid=1041(audioserver) audio.service.r identical 2 lines
+12-24 21:43:29.300   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.302   381   473 D AudioFlinger: mixer(0x792cb44a2040) throttle end: throttle time(53)
+12-24 21:43:29.306   322   322 D goldfish-address-space: claimShared: Ask to claim region [0x3fddac000 0x3fe790000]
+12-24 21:43:29.337   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.392   308  3175 I chatty  : uid=1041(audioserver) audio.service.r identical 4 lines
+12-24 21:43:29.407   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.417   530   570 W system_server: Long monitor contention with owner android.anim (571) at void com.android.server.wm.TaskChangeNotificationController.forAllLocalListeners(com.android.server.wm.TaskChangeNotificationController$TaskStackConsumer, android.os.Message)(TaskChangeNotificationController.java:351) waiters=0 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 120ms
+12-24 21:43:29.420   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.422   530   575 D ArtManagerInternalImpl: /data/misc/iorapd/com.android.launcher3/30/com.android.launcher3.uioverrides.QuickstepLauncher/compiled_traces/compiled_trace.pb doesn't exist
+12-24 21:43:29.426  3057  3206 D ProfileInstaller: Skipping profile installation for io.github.felixayram.karaoke
+12-24 21:43:29.435   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.436   530   570 D EventSequenceValidator: Transition from ACTIVITY_LAUNCHED to ACTIVITY_FINISHED
+12-24 21:43:29.445   344   344 E Layer   : [Surface(name=Task=11)/@0x6b9f3d - animation-leash#0] No local sync point found
+12-24 21:43:29.445   344   344 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 21:43:29.445   344   344 E Layer   : [Surface(name=Task=11)/@0x6b9f3d - animation-leash#0] No local sync point found
+12-24 21:43:29.445   344   344 E Layer   : [Surface(name=Task=1)/@0x7be0ce - animation-leash#0] No local sync point found
+12-24 21:43:29.445   344   344 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-24 21:43:29.445   344   344 E Layer   : [Surface(name=Task=1)/@0x7be0ce - animation-leash#0] No local sync point found
+12-24 21:43:29.456   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.472   530  2964 D HostConnection: HostConnection::get() New Host Connection established 0x76f5c68f5490, tid 2964
+12-24 21:43:29.477   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.511   308  3175 I chatty  : uid=1041(audioserver) audio.service.r identical 1 line
+12-24 21:43:29.517   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.521   530  2964 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-24 21:43:29.545   381   473 D AudioFlinger: mixer(0x792cb44a2040) throttle end: throttle time(5)
+12-24 21:43:29.545   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.550   308  3175 I chatty  : uid=1041(audioserver) audio.service.r identical 1 line
+12-24 21:43:29.557   308  3175 W android.hardware.audio.service.ranchu: TinyalsaSource::read:126 pcm_read was late delivering frames, inserting 15238 us of silence
+12-24 21:43:29.571   381   473 D AudioFlinger: mixer(0x792cb44a2040) throttle end: throttle time(10)
+12-24 21:43:29.575  3057  3138 D AAudio  : AAudioStream_requestStop(s#1) called
+12-24 21:43:29.575  3057  3138 D AAudioStream: setState(s#1) from 4 to 9
+12-24 21:43:29.650   764   780 I ndroid.systemu: NativeAlloc concurrent copying GC freed 13685(681KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 6721KB/13MB, paused 21us total 179.229ms
+12-24 21:43:29.670   530  1809 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:29.671   530  2964 D EGL_emulation: eglCreateContext: 0x76f5b6976f00: maj 3 min 0 rcv 3
+12-24 21:43:29.672   530  2964 D EGL_emulation: eglMakeCurrent: 0x76f5b6976f00: ver 3 0 (tinfo 0x76f556a0df30) (first time)
+12-24 21:43:29.674   530  2241 I SoundTriggerMiddlewareLogging: setCaptureState[this=com.android.server.soundtrigger_middleware.SoundTriggerMiddlewareImpl@2c1d43c, caller=1041/381](false)
+12-24 21:43:29.674  3057  3138 D ixayram.karaok: PlayerBase::stop() from IPlayer
+12-24 21:43:29.674  3057  3138 D AAudioStream: setState(s#1) from 9 to 10
+12-24 21:43:29.674  3057  3138 D AAudio  : AAudioStream_requestStop(s#1) called
+12-24 21:43:29.674  3057  3138 D ixayram.karaok: PlayerBase::stop() from IPlayer
+12-24 21:43:29.675   530  1809 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:29.682   344   344 E Layer   : [Surface(name=Task=11)/@0x6b9f3d - animation-leash#0] No local sync point found
+12-24 21:43:29.682   344   344 E Layer   : [Surface(name=Task=1)/@0x7be0ce - animation-leash#0] No local sync point found
+12-24 21:43:29.728  3057  3138 D AAudio  : AAudioStream_close(s#1) called ---------------
+12-24 21:43:29.929  3057  3138 D AAudioStream: setState(s#1) from 10 to 11
+12-24 21:43:29.929  3057  3138 D AAudioStream: setState(s#1) from 11 to 12
+12-24 21:43:29.929  3057  3138 D ixayram.karaok: PlayerBase::~PlayerBase()
+12-24 21:43:29.929  3057  3138 D AAudio  : AAudioStream_close(s#1) returned 0 ---------
+12-24 21:43:29.929  3057  3138 D AAudio  : AAudioStream_requestStop(s#2) called
+12-24 21:43:29.929  3057  3138 D AAudioStream: setState(s#2) from 4 to 9
+12-24 21:43:29.929  3057  3138 D AudioTrack: stop(45): called with 213444 frames delivered
+12-24 21:43:29.931   530  2241 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:29.931   530  2241 I chatty  : uid=1000(system) Binder:530_10 identical 1 line
+12-24 21:43:29.931   530  2241 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:29.931  3057  3138 D ixayram.karaok: PlayerBase::stop() from IPlayer
+12-24 21:43:29.931  3057  3138 D AAudioStream: setState(s#2) from 9 to 10
+12-24 21:43:29.931  3057  3138 D AAudio  : AAudioStream_requestStop(s#2) called
+12-24 21:43:29.931  3057  3138 D ixayram.karaok: PlayerBase::stop() from IPlayer
+12-24 21:43:29.932   530  1214 I SoundTriggerMiddlewareLogging: setCaptureState[this=com.android.server.soundtrigger_middleware.SoundTriggerMiddlewareImpl@2c1d43c, caller=1041/381](false)
+12-24 21:43:29.972   344   344 E Layer   : [Surface(name=Task=11)/@0x6b9f3d - animation-leash#0] No local sync point found
+12-24 21:43:29.973   344   344 E Layer   : [Surface(name=Task=1)/@0x7be0ce - animation-leash#0] No local sync point found
+12-24 21:43:29.977   530  1809 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:29.977   381   464 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-24 21:43:29.977   381   464 W APM::AudioPolicyEngine: getDevicesForStrategy() unknown strategy: -1
+12-24 21:43:29.991  3057  3138 D AAudio  : AAudioStream_close(s#2) called ---------------
+12-24 21:43:29.991  3057  3138 D AAudioStream: setState(s#2) from 10 to 11
+12-24 21:43:29.991  3057  3138 D AAudioStream: setState(s#2) from 11 to 12
+12-24 21:43:29.992  3057  3138 D AAudio  : AAudioStream_close(s#2) returned 0 ---------
+12-24 21:43:30.065   344   344 E Layer   : [Surface(name=Task=11)/@0x6b9f3d - animation-leash#0] No local sync point found
+12-24 21:43:30.065   344   344 E Layer   : [Surface(name=Task=1)/@0x7be0ce - animation-leash#0] No local sync point found
+12-24 21:43:30.325   530   540 I system_server: NativeAlloc concurrent copying GC freed 151400(7790KB) AllocSpace objects, 34(1820KB) LOS objects, 49% free, 9506KB/18MB, paused 32us total 135.878ms
+12-24 21:43:31.887   179   179 I servicemanager: Notifying apexservice they have clients: 0
+12-24 21:43:32.113     0     0 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification android.apex.IApexService has clients: 0
+12-24 21:43:32.117     0     0 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-24 21:43:31.894   179   179 I BpBinder: onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-24 21:43:32.120     0     0 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+12-24 21:43:32.122     0     0 I init    : Service 'apexd' (pid 235) exited with status 0 oneshot service took 78.876999 seconds in background
+12-24 21:43:32.125     0     0 I init    : Sending signal 9 to service 'apexd' (pid 235) process group...
+12-24 21:43:32.128     0     0 I libprocessgroup: Successfully killed process cgroup uid 0 pid 235 in 0ms
+12-24 21:43:32.933   530  1214 I system_server: oneway function results will be dropped but finished with status OK and parcel size 4
+12-24 21:43:34.013   408   408 I perfetto: probes_producer.cc:329  Producer stop (id=8)
+12-24 21:43:34.014   410   410 I perfetto: ng_service_impl.cc:1948 Tracing session 8 ended, total sessions:0
+12-24 21:43:34.015   408   408 I perfetto: ftrace_procfs.cc:183    disabled ftrace
+12-24 21:43:34.238     0     0 W perfetto: disabled ftrace
+12-24 21:43:34.225  1649  2090 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@dd979ef
+12-24 21:43:34.226  1649  2090 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, ***, UserHandle{0} already migrated
+12-24 21:43:34.233   530  1214 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10063; state: DISABLED
+12-24 21:43:34.233   530   577 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10063; state: ENABLED
+12-24 21:43:34.237   302   302 D Zygote  : Forked child process 3211
+12-24 21:43:34.239   530   577 I ActivityManager: Start proc 3211:android.process.acore/u0a63 for content provider {com.android.providers.contacts/com.android.providers.contacts.VoicemailContentProvider}
+12-24 21:43:34.240  3211  3211 W d.process.acor: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 21:43:34.243  2070  2096 I adbd    : jdwp connection from 3211
+12-24 21:43:34.250  3211  3211 I d.process.acor: The ClassLoaderContext is a special shared library.
+12-24 21:43:34.265  3211  3211 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-24 21:43:34.265  3211  3211 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-24 21:43:34.266  3211  3211 I d.process.acor: The ClassLoaderContext is a special shared library.
+12-24 21:43:34.268  3211  3211 I d.process.acor: The ClassLoaderContext is a special shared library.
+12-24 21:43:34.269  3211  3211 I ContactsPerf: VoicemailContentProvider.onCreate start
+12-24 21:43:34.271  3211  3211 I ContactsPerf: VoicemailContentProvider.onCreate finish
+12-24 21:43:34.275   530   926 D CountryDetector: The first listener is added
+12-24 21:43:34.276  3211  3211 I ContactsDatabaseHelper: updateUseStrictPhoneNumberComparison: US
+12-24 21:43:34.277  3211  3211 D ActivityThread: Loading provider contacts;com.android.contacts: com.android.providers.contacts.ContactsProvider2
+12-24 21:43:34.307  3211  3231 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-24 21:43:34.308  1649  2090 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+12-24 21:43:34.308  1649  2090 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+12-24 21:43:34.308  3211  3237 D ContactsDatabaseHelper: WAL enabled for contacts2.db: true
+12-24 21:43:34.312  3211  3231 I VoicemailNotifier: receivers for android.intent.action.PROVIDER_CHANGED :[]
+12-24 21:43:34.321  1119  1451 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-24 21:43:34.322  1119  1451 D SmsNumberUtils: destAddr is not formatted.
+12-24 21:43:34.323  1119  1451 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-24 21:43:34.325  3211  3238 I ContactLocale: AddressBook Labels [[en_US]]: […, A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, Α, Β, Γ, Δ, Ε, Ζ, Η, Θ, Ι, Κ, Λ, Μ, Ν, Ξ, Ο, Π, Ρ, Σ, Τ, Υ, Φ, Χ, Ψ, Ω, …, А, Б, В, Г, Д, Ђ, Е, Є, Ж, З, И, І, Й, Ј, К, Л, Љ, М, Н, Њ, О, П, Р, С, Т, Ћ, У, Ф, Х, Ц, Ч, Џ, Ш, Щ, Ю, Я, …, א, ב, ג, ד, ה, ו, ז, ח, ט, י, כ, ל, מ, נ, ס, ע, פ, צ, ק, ר, ש, ת, …, ا, ب, ت, ث, ج, ح, خ, د, ذ, ر, ز, س, ش, ص, ض, ط, ظ, ع, غ, ف, ق, ك, ل, م, ن, ه, و, ي, …, ก, ข, ฃ, ค, ฅ, ฆ, ง, จ, ฉ, ช, ซ, ฌ, ญ, ฎ, ฏ, ฐ, ฑ, ฒ, ณ, ด, ต, ถ, ท, ธ, น, บ, ป, ผ, ฝ, พ, ฟ, ภ, ม, ย, ร, ฤ, ล, ฦ, ว, ศ, ษ, ส, ห, ฬ, อ, ฮ, …, ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅅ, ㅇ, ㅈ, ㅊ, ㅋ, ㅌ, ㅍ, ㅎ, …, あ, か, さ, た, な, は, ま, や, ら, わ, #, …]
+12-24 21:43:34.333  3211  3238 D ContactsDatabaseHelper: WAL enabled for profile.db: false
+12-24 21:43:34.344  3211  3237 I ContactDirectoryManager: deleted 0 stale rows which don't have any relevant directory
+12-24 21:43:34.344  3211  3238 I ContactDirectoryManager: deleted 0 stale rows which don't have any relevant directory
+12-24 21:43:34.345  3211  3237 I ContactDirectoryManager: Discovered 0 contact directories in 1ms
+12-24 21:43:34.345  3211  3238 I ContactDirectoryManager: Discovered 0 contact directories in 2ms
+12-24 21:43:34.345   741   741 D BluetoothPbapService:  onChange on contact uri 
+12-24 21:43:34.345   741   741 D BluetoothPbapService:  onChange on contact uri 
+12-24 21:43:34.385   741  3239 D BluetoothPbapUtils: primaryVersionCounter = 0, secondaryVersionCounter=0
+12-24 21:43:49.452   179   179 I servicemanager: Since 'apexservice' could not be found, trying to start it as a lazy AIDL service
+12-24 21:43:49.678     0     0 I init    : starting service 'apexd'...
+12-24 21:43:49.680     0     0 I init    : Control message: Processed ctl.interface_start for 'aidl/apexservice' from pid: 179 (/system/bin/servicemanager)
+12-24 21:43:49.686     0     0 I apexd   : Scanning /system/apex for preinstalled data
+12-24 21:43:49.689     0     0 I apexd   : Scanning /system_ext/apex for preinstalled data
+12-24 21:43:49.691     0     0 I apexd   : ... does not exist. Skipping
+12-24 21:43:49.692     0     0 I apexd   : Scanning /product/apex for preinstalled data
+12-24 21:43:49.694     0     0 I apexd   : ... does not exist. Skipping
+12-24 21:43:49.695     0     0 I apexd   : Scanning /vendor/apex for preinstalled data
+12-24 21:43:49.697     0     0 I apexd   : ... does not exist. Skipping
+12-24 21:43:49.698     0     0 I apexd   : Populating APEX database from mounts...
+12-24 21:43:49.700     0     0 I apexd   : Found "/apex/com.android.neuralnetworks@300000000" backed by file /system/apex/com.android.neuralnetworks.apex
+12-24 21:43:49.704     0     0 I apexd   : Found "/apex/com.android.runtime@1" backed by file /system/apex/com.android.runtime.apex
+12-24 21:43:49.707     0     0 I apexd   : Found "/apex/com.android.resolv@300000000" backed by file /system/apex/com.android.resolv.apex
+12-24 21:43:49.710     0     0 I apexd   : Found "/apex/com.android.extservices@300000000" backed by file /system/apex/com.android.extservices.apex
+12-24 21:43:49.713     0     0 I apexd   : Found "/apex/com.android.tethering@300000000" backed by file /system/apex/com.android.tethering.apex
+12-24 21:43:49.716     0     0 I apexd   : Found "/apex/com.android.cellbroadcast@300000000" backed by file /system/apex/com.android.cellbroadcast.apex
+12-24 21:43:49.720     0     0 I apexd   : Found "/apex/com.android.vndk.v30@1" backed by file /system/apex/com.android.vndk.current.apex
+12-24 21:43:49.723     0     0 I apexd   : Found "/apex/com.android.art@1" backed by file /system/apex/com.android.art.debug.apex
+12-24 21:43:49.725     0     0 I apexd   : Found "/apex/com.android.conscrypt@300000000" backed by file /system/apex/com.android.conscrypt.apex
+12-24 21:43:49.729     0     0 I apexd   : Found "/apex/com.android.apex.cts.shim@1" backed by file /system/apex/com.android.apex.cts.shim.apex
+12-24 21:43:49.732     0     0 I apexd   : Found "/apex/com.android.i18n@1" backed by file /system/apex/com.android.i18n.apex
+12-24 21:43:49.734     0     0 I apexd   : Found "/apex/com.android.permission@300000000" backed by file /system/apex/com.android.permission.apex
+12-24 21:43:49.738     0     0 I apexd   : Found "/apex/com.android.media@300000000" backed by file /system/apex/com.android.media.apex
+12-24 21:43:49.741     0     0 I apexd   : Found "/apex/com.android.adbd@300000000" backed by file /system/apex/com.android.adbd.apex
+12-24 21:43:49.744     0     0 I apexd   : Found "/apex/com.android.mediaprovider@300000000" backed by file /system/apex/com.android.mediaprovider.apex
+12-24 21:43:49.747     0     0 I apexd   : Found "/apex/com.android.ipsec@300000000" backed by file /system/apex/com.android.ipsec.apex
+12-24 21:43:49.750     0     0 I apexd   : Found "/apex/com.android.tzdata@300000000" backed by file /system/apex/com.android.tzdata.apex
+12-24 21:43:49.753     0     0 I apexd   : Found "/apex/com.android.media.swcodec@300000000" backed by file /system/apex/com.android.media.swcodec.apex
+12-24 21:43:49.756     0     0 I apexd   : Found "/apex/com.android.os.statsd@300000000" backed by file /system/apex/com.android.os.statsd.apex
+12-24 21:43:49.760     0     0 I apexd   : Found "/apex/com.android.wifi@300000000" backed by file /system/apex/com.android.wifi.apex
+12-24 21:43:49.763     0     0 I apexd   : Found "/apex/com.android.sdkext@300000000" backed by file /system/apex/com.android.sdkext.apex
+12-24 21:43:49.544   179   179 I BpBinder: onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-24 21:43:49.766     0     0 I apexd   : 21 packages restored.
+12-24 21:43:49.767     0     0 I AidlLazyServiceRegistrar: Registering service apexservice
+12-24 21:43:49.769     0     0 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-24 21:43:49.548   179   179 I servicemanager: Tried to unregister apexservice, but there is about to be a client.
+12-24 21:43:49.774     0     0 I AidlLazyServiceRegistrar: Failed to unregister service apexservice
+12-24 21:43:49.587  3250  3250 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-24 21:43:49.589  3250  3250 I AndroidRuntime: Using default boot image
+12-24 21:43:49.589  3250  3250 I AndroidRuntime: Leaving lock profiling enabled
+12-24 21:43:49.590  3250  3250 I app_process: Core platform API reporting enabled, enforcing=false
+12-24 21:43:49.623  3250  3250 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-24 21:43:49.623  3250  3250 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-24 21:43:49.626  3250  3250 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-24 21:43:49.626  3250  3250 I app_process: The ClassLoaderContext is a special shared library.
+12-24 21:43:49.627  3250  3250 I app_process: The ClassLoaderContext is a special shared library.
+12-24 21:43:49.633  3250  3250 W app_process: JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+12-24 21:43:49.635  3250  3250 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-24 21:43:49.640  3250  3265 V UiAutomation: Init UiAutomation@ed0db4[id=2, flags=0]
+12-24 21:43:49.651   322   322 D goldfish-address-space: claimShared: Ask to claim region [0x3fbf74000 0x3fbf76000]
+12-24 21:43:49.830   974  1967 E FrameEvents: updateAcquireFence: Did not find frame.
+12-24 21:43:49.830   322   322 D goldfish-address-space: claimShared: Ask to claim region [0x3fbf76000 0x3fbf78000]
+12-24 21:43:50.649  3250  3250 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@e4eb; boundsInParent: Rect(0, 0 - 1080, 95); boundsInScreen: Rect(0, 2400 - 1080, 2400); packageName: com.android.launcher3; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.android.launcher3:id/all_apps_header; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-24 21:43:50.649  3250  3250 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@111f7; boundsInParent: Rect(0, 0 - 197, 163); boundsInScreen: Rect(833, 2400 - 1030, 2400); packageName: com.android.launcher3; className: android.widget.TextView; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; viewIdResName: com.android.launcher3:id/fast_scroller_popup; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]
+12-24 21:43:50.650  3250  3250 W AccessibilityNodeInfoDumper: Fetch time: 3ms
+12-24 21:43:50.650   530  1214 W WindowManager: removeWindowToken: Attempted to remove non-existing token: android.os.Binder@f3ca22b
+12-24 21:43:50.650  3250  3265 V UiAutomation: Init UiAutomation@ed0db4[id=-1, flags=0]
+12-24 21:43:50.652  3250  3250 D AndroidRuntime: Shutting down VM
+12-24 21:43:51.361     0     0 D logd    : logdr: UID=0 GID=0 PID=3275 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns
