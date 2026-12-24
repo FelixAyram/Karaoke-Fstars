@@ -1,0 +1,445 @@
+--------- beginning of system
+12-24 21:45:47.275   531  2368 D CompatibilityChangeReporter: Compat change id reported: 265464455; UID 10141; state: DISABLED
+12-24 21:45:47.275   531  2368 D CompatibilityChangeReporter: Compat change id reported: 265452344; UID 10141; state: DISABLED
+12-24 21:45:47.275   531  2368 D CompatibilityChangeReporter: Compat change id reported: 266124927; UID 10141; state: DISABLED
+12-24 21:45:47.275   531  2368 D CompatibilityChangeReporter: Compat change id reported: 265451093; UID 10141; state: DISABLED
+12-24 21:45:47.275   531  2368 D CompatibilityChangeReporter: Compat change id reported: 265456536; UID 10141; state: DISABLED
+12-24 21:45:47.275   531  2368 D CompatibilityChangeReporter: Compat change id reported: 255940284; UID 10141; state: DISABLED
+12-24 21:45:47.275   531  2368 D CompatibilityChangeReporter: Compat change id reported: 236283604; UID 10141; state: DISABLED
+12-24 21:45:47.276   531  2368 D CompatibilityChangeReporter: Compat change id reported: 263959004; UID 10141; state: DISABLED
+12-24 21:45:47.276   531  2368 D CompatibilityChangeReporter: Compat change id reported: 264304459; UID 10141; state: DISABLED
+12-24 21:45:47.276   531  2368 D CompatibilityChangeReporter: Compat change id reported: 264301586; UID 10141; state: DISABLED
+12-24 21:45:47.276   531  2368 D CompatibilityChangeReporter: Compat change id reported: 254631730; UID 10141; state: DISABLED
+12-24 21:45:47.276   531  2368 D CompatibilityChangeReporter: Compat change id reported: 273509367; UID 10141; state: DISABLED
+12-24 21:45:47.276   531  2368 D CompatibilityChangeReporter: Compat change id reported: 263259275; UID 10141; state: DISABLED
+12-24 21:45:47.276   531  2368 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10141; state: DISABLED
+12-24 21:45:47.276   531  2368 D CompatibilityChangeReporter: Compat change id reported: 174042936; UID 10141; state: DISABLED
+12-24 21:45:47.276   531  2368 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10141; state: DISABLED
+12-24 21:45:47.276   531  2368 D CompatibilityChangeReporter: Compat change id reported: 194480991; UID 10141; state: ENABLED
+12-24 21:45:47.279   531  2368 D CompatibilityChangeReporter: Compat change id reported: 184838306; UID 10141; state: DISABLED
+12-24 21:45:47.279   531  2368 D CompatibilityChangeReporter: Compat change id reported: 185004937; UID 10141; state: DISABLED
+12-24 21:45:47.279   531  2368 D CompatibilityChangeReporter: Compat change id reported: 197654537; UID 10141; state: ENABLED
+12-24 21:45:47.280   531  2368 V SplashScreenExceptionList: SplashScreen checking exception for package io.github.felixayram.karaoke (target sdk:35) -> false
+12-24 21:45:47.280   531  2368 D CompatibilityChangeReporter: Compat change id reported: 205907456; UID 10141; state: ENABLED
+12-24 21:45:47.280   531  2368 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=io.github.felixayram.karaoke/.Principal} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-24 21:45:47.281   867   907 V WindowManagerShell: Transition requested: android.os.BinderProxy@eebfb5b TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.felixayram.karaoke/.Principal } baseActivity=ComponentInfo{io.github.felixayram.karaoke/io.github.felixayram.karaoke.Principal} topActivity=ComponentInfo{io.github.felixayram.karaoke/io.github.felixayram.karaoke.Principal} origActivity=null realActivity=ComponentInfo{io.github.felixayram.karaoke/io.github.felixayram.karaoke.Principal} numActivities=1 lastActiveTime=225500 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@471eff8} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{d70ecd1 io.github.felixayram.karaoke.Principal} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 21:45:47.281   531   553 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10141; state: DISABLED
+12-24 21:45:47.282   531   561 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10141; state: ENABLED
+--------- beginning of main
+12-24 21:45:47.285   867   925 D SplashScreenView: Build android.window.SplashScreenView{162a634 V.E...... ......ID 0,0-0,0}
+12-24 21:45:47.285   867   925 D SplashScreenView: Icon: view: android.widget.ImageView{5dccc5d V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@23589d2 size: 504
+12-24 21:45:47.285   867   925 D SplashScreenView: Branding: view: android.view.View{b35daa3 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-24 21:45:47.287   349   349 D Zygote  : Forked child process 3512
+12-24 21:45:47.287   531   561 I ActivityManager: Start proc 3512:io.github.felixayram.karaoke/u0a141 for next-top-activity {io.github.felixayram.karaoke/io.github.felixayram.karaoke.Principal}
+12-24 21:45:47.295   410   410 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-24 21:45:47.299   531  2189 D CoreBackPreview: Window{a7ddeb7 u0 Splash Screen io.github.felixayram.karaoke}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ec0342, mPriority=0, mIsAnimationCallback=false}
+12-24 21:45:47.346  3512  3512 I ixayram.karaoke: Using CollectorTypeCC GC.
+12-24 21:45:47.346  3512  3512 W ixayram.karaoke: Unexpected CPU variant for x86: x86_64.
+12-24 21:45:47.346  3512  3512 W ixayram.karaoke: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 21:45:47.351  3512  3512 E ixayram.karaoke: Not starting debugger since process cannot load the jdwp agent.
+12-24 21:45:47.357  1140  1855 D EGL_emulation: app_time_stats: avg=19020.51ms min=135.79ms max=37905.22ms count=2
+12-24 21:45:47.383   531   550 V WindowManager: Sent Transition #17 createdAt=12-24 21:45:47.277 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=io.github.felixayram.karaoke/.Principal } baseActivity=ComponentInfo{io.github.felixayram.karaoke/io.github.felixayram.karaoke.Principal} topActivity=ComponentInfo{io.github.felixayram.karaoke/io.github.felixayram.karaoke.Principal} origActivity=null realActivity=ComponentInfo{io.github.felixayram.karaoke/io.github.felixayram.karaoke.Principal} numActivities=1 lastActiveTime=225500 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{780ed89 Task{6b71fdb #11 type=standard A=10141:io.github.felixayram.karaoke}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{b3b118e io.github.felixayram.karaoke.Principal} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 21:45:47.383   531   550 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-24 21:45:47.383   531   550 V WindowManager:     info={id=17 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{780ed89 Task{6b71fdb #11 type=standard A=10141:io.github.felixayram.karaoke}}} m=OPEN f=NONE leash=Surface(name=Task=11)/@0x487af53 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{c03c26e Task{b29f72c #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x3e68fb7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-24 21:45:47.384   867   907 V WindowManagerShell: onTransitionReady android.os.BinderProxy@eebfb5b: {id=17 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@91454b8} m=OPEN f=NONE leash=Surface(name=Task=11)/@0x3e22a15 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@dc85291} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x15c812a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-24 21:45:47.385   867   907 V WindowManagerShell: Playing animation for (#17)android.os.BinderProxy@eebfb5b@0
+12-24 21:45:47.385   867   907 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@3c5a8a0
+12-24 21:45:47.385   867   907 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@49bc59
+12-24 21:45:47.385   867   907 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@c9e801e
+12-24 21:45:47.385   867   907 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@fb9e0ff
+12-24 21:45:47.385   867   907 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-24 21:45:47.385   867   907 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@8ecaecc
+12-24 21:45:47.385   867   907 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@7d0c515
+12-24 21:45:47.385   867   907 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@32e802a
+12-24 21:45:47.385   867   907 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=17 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@91454b8} m=OPEN f=NONE leash=Surface(name=Task=11)/@0x3e22a15 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@dc85291} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x15c812a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-24 21:45:47.385   867   907 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@ba8c42c, appThread = android.app.IApplicationThread$Stub$Proxy@8a91ef5, debugName = QuickstepLaunchHome }}
+12-24 21:45:47.385   867   907 V WindowManagerShell:  Delegate animation for #17 to null
+12-24 21:45:47.385   867   907 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultTransitionHandler@1859d91
+12-24 21:45:47.385   867   907 V WindowManagerShell: start default transition animation, info = {id=17 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@91454b8} m=OPEN f=NONE leash=Surface(name=Task=11)/@0x3e22a15 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@dc85291} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x15c812a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-24 21:45:47.385   867   907 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@e732df7 animAttr=0x13 type=OPEN isEntrance=false
+12-24 21:45:47.385   867   907 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@5a2b293 animAttr=0x12 type=OPEN isEntrance=true
+12-24 21:45:47.386   867   907 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@1859d91
+12-24 21:45:47.395  3512  3512 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10141; state: ENABLED
+12-24 21:45:47.395  3512  3512 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10141; state: ENABLED
+12-24 21:45:47.408  3512  3512 D nativeloader: Configuring clns-6 for other apk /data/app/~~RACXnm7ukZK-JWaIfwMS3A==/io.github.felixayram.karaoke-zq96fVvQ8KG0MVaiJBMnww==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~RACXnm7ukZK-JWaIfwMS3A==/io.github.felixayram.karaoke-zq96fVvQ8KG0MVaiJBMnww==/lib/x86_64:/data/app/~~RACXnm7ukZK-JWaIfwMS3A==/io.github.felixayram.karaoke-zq96fVvQ8KG0MVaiJBMnww==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.felixayram.karaoke
+12-24 21:45:47.414  3512  3512 V GraphicsEnvironment: Currently set values for:
+12-24 21:45:47.414  3512  3512 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-24 21:45:47.414  3512  3512 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-24 21:45:47.414  3512  3512 V GraphicsEnvironment: ANGLE GameManagerService for io.github.felixayram.karaoke: false
+12-24 21:45:47.414  3512  3512 V GraphicsEnvironment: io.github.felixayram.karaoke is not listed in per-application setting
+12-24 21:45:47.414  3512  3512 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-24 21:45:47.414   867   907 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#17)android.os.BinderProxy@eebfb5b@0
+12-24 21:45:47.415   531   550 V WindowManager: Finish Transition #17: created at 12-24 21:45:47.277 collect-started=0.017ms request-sent=3.668ms started=4.091ms ready=104.664ms sent=105.911ms finished=138.024ms
+12-24 21:45:47.415   867   907 V WindowManagerShell: Track 0 became idle
+12-24 21:45:47.415   867   907 V WindowManagerShell: All active transition animations finished
+12-24 21:45:47.431   531  2371 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10141. pid: 3512
+12-24 21:45:47.446  3512  3532 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-24 21:45:47.447  3512  3532 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-24 21:45:47.448  3512  3532 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-24 21:45:47.474  3512  3512 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10141; state: ENABLED
+12-24 21:45:47.477  3512  3512 I WebViewFactory: Loading com.android.webview version 113.0.5672.136 (code 567263606)
+12-24 21:45:47.482  3512  3512 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvndksupport.so:libvulkan.so
+12-24 21:45:47.482  3512  3512 D nativeloader: Configuring product-clns-7 for unbundled product apk /product/app/webview/webview.apk. target_sdk_version=34, uses_libraries=, library_path=/product/app/webview/lib/x86_64:/product/app/webview/webview.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/product/lib64:/system/product/lib64
+12-24 21:45:47.482  3512  3512 D nativeloader: InitVndkspLibrariesProduct: android.hardware.common-V2-ndk.so:android.hardware.common.fmq-V1-ndk.so:android.hardware.graphics.allocator-V2-ndk.so:android.hardware.graphics.common-V4-ndk.so:android.hardware.graphics.common@1.0.so:android.hardware.graphics.common@1.1.so:android.hardware.graphics.common@1.2.so:android.hardware.graphics.composer3-V1-ndk.so:android.hardware.graphics.mapper@2.0.so:android.hardware.graphics.mapper@2.1.so:android.hardware.graphics.mapper@3.0.so:android.hardware.graphics.mapper@4.0.so:android.hardware.renderscript@1.0.so:android.hidl.memory.token@1.0.so:android.hidl.memory@1.0-impl.so:android.hidl.memory@1.0.so:android.hidl.safe_union@1.0.so:libRSCpuRef.so:libRSDriver.so:libRS_internal.so:libbase.so:libbcinfo.so:libblas.so:libc++.so:libcompiler_rt.so:libcutils.so:libdmabufheap.so:libgralloctypes.so:libhardware.so:libhidlbase.so:libhidlmemory.so:libion.so:libjsoncpp.so:liblzma.so:libprocessgroup.so:libunwindstack.so:libutils.so:libutilscallstack.so:libz.so
+12-24 21:45:47.491  3512  3512 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=1 isBundle=false multiprocess=true packageId=2
+12-24 21:45:47.499  3512  3538 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.felixayram.karaoke/app_webview/variations_seed_new"
+12-24 21:45:47.499  3512  3538 I cr_VariationsUtils: Failed reading seed file "/data/user/0/io.github.felixayram.karaoke/app_webview/variations_seed"
+12-24 21:45:47.502  3512  3512 I cr_LibraryLoader: Successfully loaded native library
+12-24 21:45:47.505  3512  3512 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-24 21:45:47.514   531  2371 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10141; state: ENABLED
+12-24 21:45:47.516   531  2371 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 99003; state: DISABLED
+12-24 21:45:47.517   531   561 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10141; state: ENABLED
+12-24 21:45:47.520  3512  3512 D CompatibilityChangeReporter: Compat change id reported: 183155436; UID 10141; state: ENABLED
+12-24 21:45:47.526  1025  1025 D Zygote  : Forked child process 3546
+12-24 21:45:47.529  3546  3546 I ocessService0:0: Using CollectorTypeCC GC.
+12-24 21:45:47.530  3546  3546 W ocessService0:0: Unexpected CPU variant for x86: x86_64.
+12-24 21:45:47.530  3546  3546 W ocessService0:0: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 21:45:47.534  3546  3546 E ocessService0:0: Not starting debugger since process cannot load the jdwp agent.
+12-24 21:45:47.538   531  2371 I ActivityManager: Start proc 3546:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {io.github.felixayram.karaoke/org.chromium.content.app.SandboxedProcessService0:0}
+12-24 21:45:47.540   531  2371 D CompatibilityChangeReporter: Compat change id reported: 261072174; UID 10141; state: ENABLED
+12-24 21:45:47.541  3546  3546 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 99003; state: ENABLED
+12-24 21:45:47.541  3546  3546 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 99003; state: ENABLED
+12-24 21:45:47.547  3546  3546 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=1 isBundle=false processName=com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-24 21:45:47.547   531  2189 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 99003. pid: 3546
+12-24 21:45:47.548  3546  3546 W SystemServiceRegistry: No service published for: virtualdevice
+12-24 21:45:47.548  3546  3546 I cr_ChildProcessService: Creating new ChildProcessService pid=3546
+12-24 21:45:47.552   531  2370 D ActivityManager: sync unfroze 2595 com.android.webview:webview_service for 6
+--------- beginning of kernel
+12-24 21:45:47.751     0     0 E SELinux : avc:  denied  { find } for pid=3546 uid=99003 name=content_capture scontext=u:r:isolated_app:s0:c512,c768 tcontext=u:object_r:content_capture_service:s0 tclass=service_manager permissive=0
+12-24 21:45:47.556  3512  3512 D CompatibilityChangeReporter: Compat change id reported: 214741472; UID 10141; state: ENABLED
+12-24 21:45:47.557  3512  3512 D CompatibilityChangeReporter: Compat change id reported: 171228096; UID 10141; state: ENABLED
+12-24 21:45:47.580   531  2371 D ConnectivityService: requestNetwork for uid/pid:10141/3512 activeRequest: null callbackRequest: 62 [NetworkRequest [ REQUEST id=63, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: io.github.felixayram.karaoke UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-24 21:45:47.580   531   788 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=63, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: io.github.felixayram.karaoke UnderlyingNetworks: Null] ]
+12-24 21:45:47.580   531   795 D ConnectivityService: NetReassign [63 : null → 101] [c 0] [a 0] [i 0]
+12-24 21:45:47.580   531   788 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=63, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: io.github.felixayram.karaoke UnderlyingNetworks: Null] ]
+12-24 21:45:47.581   531   788 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=63, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: io.github.felixayram.karaoke UnderlyingNetworks: Null] ]
+12-24 21:45:47.581   531   788 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=63, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: io.github.felixayram.karaoke UnderlyingNetworks: Null] ]
+12-24 21:45:47.581   531   795 D ConnectivityService: NetReassign [no changes] [c 0] [a 1] [i 0]
+12-24 21:45:47.584  3512  3512 D AutofillManager: Fill dialog is enabled:false, hints=[]
+12-24 21:45:47.619  3512  3512 I Karaoke : WebView 113.0.5672.136
+12-24 21:45:47.621  3512  3512 D CompatibilityChangeReporter: Compat change id reported: 237531167; UID 10141; state: DISABLED
+12-24 21:45:47.622  3512  3512 W OpenGLRenderer: Unknown dataspace 0
+12-24 21:45:47.623   531  2370 W WindowManager: Failed looking up window session=Session{b660668 3512:u0a10141} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6034 com.android.server.wm.Session.updateRequestedVisibleTypes:690 android.view.IWindowSession$Stub.onTransact:1034 
+12-24 21:45:47.628  3512  3512 D CompatibilityChangeReporter: Compat change id reported: 193247900; UID 10141; state: ENABLED
+12-24 21:45:47.628   531  2370 D CoreBackPreview: Window{3a30f67 u0 io.github.felixayram.karaoke/io.github.felixayram.karaoke.Principal}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4a13a80, mPriority=0, mIsAnimationCallback=false}
+12-24 21:45:47.660  3512  3530 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-24 21:45:47.696   153   153 I hwservicemanager: getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-24 21:45:47.696  3512  3530 I Gralloc4: mapper 4.x is not supported
+12-24 21:45:47.891     0     0 I servicemanager: Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-24 21:45:47.690  3512  3512 W arranque: type=1400 audit(0.0:243): avc:  granted  { execute } for  path="/data/data/io.github.felixayram.karaoke/files/chaquopy/bootstrap-native/x86_64/zlib.cpython-311.so" dev="dm-38" ino=319702 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c141,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:45:47.722  3512  3512 W arranque: type=1400 audit(0.0:244): avc:  granted  { execute } for  path="/data/data/io.github.felixayram.karaoke/files/chaquopy/bootstrap-native/x86_64/java/chaquopy.so" dev="dm-38" ino=319688 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c141,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:45:47.730  3512  3512 W arranque: type=1400 audit(0.0:245): avc:  granted  { execute } for  path="/data/data/io.github.felixayram.karaoke/files/chaquopy/bootstrap-native/x86_64/_ctypes.cpython-311.so" dev="dm-38" ino=319689 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c141,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:45:47.952     0     0 W audit   : audit_lost=212 audit_rate_limit=5 audit_backlog_limit=64
+12-24 21:45:47.956     0     0 E audit   : rate limit exceeded
+12-24 21:45:47.734  3512  3512 W arranque: type=1400 audit(0.0:246): avc:  granted  { execute } for  path="/data/data/io.github.felixayram.karaoke/files/chaquopy/bootstrap-native/x86_64/_struct.cpython-311.so" dev="dm-38" ino=319701 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c141,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:45:47.746  3512  3512 W arranque: type=1400 audit(0.0:247): avc:  granted  { execute } for  path="/data/data/io.github.felixayram.karaoke/files/chaquopy/bootstrap-native/x86_64/_bz2.cpython-311.so" dev="dm-38" ino=319706 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c141,c256,c512,c768 tclass=file app=io.github.felixayram.karaoke
+12-24 21:45:47.886   531   550 I ActivityTaskManager: Displayed io.github.felixayram.karaoke/.Principal for user 0: +603ms
+12-24 21:45:47.901   531  2368 D CompatibilityChangeReporter: Compat change id reported: 214016041; UID 10141; state: ENABLED
+12-24 21:45:47.903   531  2368 I ImeTracker: io.github.felixayram.karaoke:b319792e: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 21:45:47.903   531  2368 I ImeTracker: io.github.felixayram.karaoke:b319792e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 21:45:47.909   867   922 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@b9df1a0
+12-24 21:45:47.909   531  2370 D CoreBackPreview: Window{a7ddeb7 u0 Splash Screen io.github.felixayram.karaoke EXITING}: Setting back callback null
+12-24 21:45:47.909   531  2368 W InputManager-JNI: Input channel object 'a7ddeb7 Splash Screen io.github.felixayram.karaoke (client)' was disposed without first being removed with the input manager!
+12-24 21:45:47.913  1140  1179 I ImeTracker: com.android.launcher3:8fc62ddf: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-24 21:45:47.913  1140  1179 I ImeTracker: com.android.launcher3:8fc62ddf: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-24 21:45:48.113     0     0 I logd    : logdr: UID=0 GID=0 PID=3593 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-24 21:45:48.216  3512  3578 I Karaoke : LISTO
+12-24 21:45:48.220  3512  3558 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-24 21:45:48.221  3512  3558 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-24 21:45:48.232  3512  3598 I OboeAudio: openStreamInternal() INPUT -------- OboeVersion1.9.3 --------
+12-24 21:45:48.235  3512  3598 I OboeAudio: openStreamInternal() INPUT -------- OboeVersion1.9.3 --------
+12-24 21:45:48.235  3512  3598 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-24 21:45:48.235  3512  3598 I AudioStreamBuilder: rate   =      0, channels  = 1, channelMask = 0x80000001, format   = 5, sharing = SH, dir = INPUT
+12-24 21:45:48.235  3512  3598 I AudioStreamBuilder: device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 0
+12-24 21:45:48.235  3512  3598 I AudioStreamBuilder: usage  =      1, contentType = 2, inputPreset = 6, allowedCapturePolicy = 0
+12-24 21:45:48.235  3512  3598 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-24 21:45:48.245  3546  3569 I cr_LibraryLoader: Successfully loaded native library
+12-24 21:45:48.247  3546  3569 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms.
+12-24 21:45:48.249  3512  3598 D ixayram.karaoke: PlayerBase::PlayerBase()
+12-24 21:45:48.257  3546  3569 W SystemServiceRegistry: No service published for: uimode
+12-24 21:45:48.268   401  3616 I AudioFlinger: AudioFlinger's thread 0x730be0ea8bb0 tid=3616 ready to run
+12-24 21:45:48.291   401  3620 I AudioFlinger: AudioFlinger's thread 0x730be0ea8bb0 tid=3620 ready to run
+12-24 21:45:48.292  3512  3598 W AudioStreamRecord: open() flags changed from 0x00000005 to 0x00000000
+12-24 21:45:48.292  3512  3598 W AudioStreamRecord: open() perfMode changed from 12 to 10
+12-24 21:45:48.292  3512  3598 D AAudioStream: setState(s#1) from 0 to 2
+12-24 21:45:48.293  3512  3598 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#1 ----------------
+12-24 21:45:48.293  3512  3598 D AAudio  : AAudioStream_requestStart(s#1) called --------------
+12-24 21:45:48.293  3512  3598 D AAudioStream: setState(s#1) from 2 to 3
+12-24 21:45:48.296   401  3620 D audioserver: FGS Logger Transaction failed
+12-24 21:45:48.296   401  3620 D audioserver: -129
+12-24 21:45:48.296   401  3620 D audioserver: FGS Logger Transaction failed
+12-24 21:45:48.296   401  3620 D audioserver: -129
+12-24 21:45:48.296   354   354 E android.hardware.audio@7.1-impl.ranchu: updateSinkMetadata:364 failure: Result::NOT_SUPPORTED
+12-24 21:45:48.296   401  3462 D audioserver: FGS Logger Transaction failed
+12-24 21:45:48.296   401  3462 D audioserver: -129
+12-24 21:45:48.301  3512  3594 D AudioStreamLegacy: onAudioDeviceUpdate(deviceId = 8)
+12-24 21:45:48.301  3512  3594 D AudioStreamLegacy: onAudioDeviceUpdate(deviceId = 8)
+12-24 21:45:48.302  3512  3598 D AAudio  : AAudioStream_requestStart(s#1) returned 0 ---------
+12-24 21:45:48.302  3512  3598 I OboeAudio: openStreamInternal() OUTPUT -------- OboeVersion1.9.3 --------
+12-24 21:45:48.302  3512  3598 I OboeAudio: openStreamInternal() OUTPUT -------- OboeVersion1.9.3 --------
+12-24 21:45:48.302  3512  3598 I AAudio  : AAudioStreamBuilder_openStream() called ----------------------------------------
+12-24 21:45:48.302  3512  3598 I AudioStreamBuilder: rate   =      0, channels  = 2, channelMask = 0x80000003, format   = 5, sharing = SH, dir = OUTPUT
+12-24 21:45:48.302  3512  3598 I AudioStreamBuilder: device =      0, sessionId = -1, perfMode = 12, callback: ON with frames = 0
+12-24 21:45:48.302  3512  3598 I AudioStreamBuilder: usage  =      1, contentType = 2, inputPreset = 6, allowedCapturePolicy = 0
+12-24 21:45:48.302  3512  3598 I AudioStreamBuilder: privacy sensitive = false, opPackageName = (null), attributionTag = (null)
+12-24 21:45:48.303  3512  3598 D ixayram.karaoke: PlayerBase::PlayerBase()
+12-24 21:45:48.303  3512  3598 D AudioStreamTrack: open(), request notificationFrames = -8, frameCount = 0
+12-24 21:45:48.304   401  3462 W AudioFlinger: createTrack_l(): mismatch between requested flags (00000104) and output flags (00000002)
+12-24 21:45:48.305   401  3462 D AudioFlinger: Client defaulted notificationFrames to 960 for frameCount 4360
+12-24 21:45:48.305   401  3462 D AF::TrackHandle: OpPlayAudio: track:64 usage:1 not muted
+12-24 21:45:48.307  3512  3598 D AudioStreamTrack: open() flags changed from 0x00000104 to 0x00000000
+12-24 21:45:48.307  3512  3598 D AudioStreamTrack: open() perfMode changed from 12 to 10
+12-24 21:45:48.307  3512  3598 D AAudioStream: setState(s#2) from 0 to 2
+12-24 21:45:48.307  3512  3598 I AAudio  : AAudioStreamBuilder_openStream() returns 0 = AAUDIO_OK for s#2 ----------------
+12-24 21:45:48.307  3512  3598 D AAudio  : AAudioStream_requestStart(s#2) called --------------
+12-24 21:45:48.307  3512  3598 D AAudioStream: setState(s#2) from 2 to 3
+12-24 21:45:48.308   401  1023 D audioserver: FGS Logger Transaction failed
+12-24 21:45:48.308   401  1023 D audioserver: -129
+12-24 21:45:48.308  3512  3598 D AAudio  : AAudioStream_requestStart(s#2) returned 0 ---------
+12-24 21:45:48.308  3512  3594 D AudioStreamLegacy: onAudioDeviceUpdate(deviceId = 2)
+12-24 21:45:48.308  3512  3624 D AAudioStream: setState(s#2) from 3 to 4
+12-24 21:45:48.321   354  3622 D android.hardware.audio@7.1-impl.ranchu: TinyalsaSource::read:143 pcm_readi was late delivering frames, inserting 16000 us of silence
+12-24 21:45:48.321  3512  3608 D AAudioStream: setState(s#1) from 3 to 4
+12-24 21:45:48.353   348  3627 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10141 0}
+12-24 21:45:48.353   348  3628 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-24 21:45:48.354   348  3628 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x708afdd988d0
+12-24 21:45:48.354   348  3628 I resolv  : doQuery: rcode=0, ancount=8, return value=273
+12-24 21:45:48.354   348  3629 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-24 21:45:48.354   348  3629 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x708bddd98f30
+12-24 21:45:48.354   348  3629 I resolv  : doQuery: rcode=0, ancount=8, return value=177
+12-24 21:45:48.355  3546  3618 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 21:45:48.355  3546  3618 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 21:45:48.370  3546  3618 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 21:45:48.370  3546  3618 E chromium: [ERROR:tile_manager.cc(835)] WARNING: tile memory limits exceeded, some content may not draw
+12-24 21:45:48.393  3512  3574 W chromium: [WARNING:display_webview.cc(32)] WebView overlays are enabled!
+12-24 21:45:48.399   401   497 D AudioFlinger: mixer(0x730be0f90930) throttle end: throttle time(13)
+12-24 21:45:48.503   354  3622 D android.hardware.audio@7.1-impl.ranchu: TinyalsaSource::read:143 pcm_readi was late delivering frames, inserting 16000 us of silence
+12-24 21:45:48.506   354  3622 D android.hardware.audio@7.1-impl.ranchu: TinyalsaSource::read:143 pcm_readi was late delivering frames, inserting 16000 us of silence
+12-24 21:45:48.579   354  3622 D android.hardware.audio@7.1-impl.ranchu: TinyalsaSource::read:143 pcm_readi was late delivering frames, inserting 16000 us of silence
+12-24 21:45:48.581   867   946 D EGL_emulation: app_time_stats: avg=18633.16ms min=18633.16ms max=18633.16ms count=1
+12-24 21:45:48.706  3632  3632 W libqjs.so: type=1400 audit(0.0:316): avc:  denied  { search } for  name="tests" dev="dm-38" ino=65540 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.felixayram.karaoke
+12-24 21:45:48.722  3632  3632 W libqjs.so: type=1400 audit(0.0:317): avc:  denied  { search } for  name="tests" dev="dm-38" ino=65540 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.felixayram.karaoke
+12-24 21:45:48.746  3632  3632 W libqjs.so: type=1400 audit(0.0:318): avc:  denied  { search } for  name="tests" dev="dm-38" ino=65540 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.felixayram.karaoke
+12-24 21:45:48.762  3632  3632 W libqjs.so: type=1400 audit(0.0:319): avc:  denied  { search } for  name="tests" dev="dm-38" ino=65540 scontext=u:r:untrusted_app:s0:c141,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=io.github.felixayram.karaoke
+12-24 21:45:48.830   401   497 D AudioFlinger: mixer(0x730be0f90930) throttle end: throttle time(29)
+12-24 21:45:49.185     0     0 I logd    : logdr: UID=0 GID=0 PID=3633 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-24 21:45:49.616  3512  3530 D EGL_emulation: app_time_stats: avg=872.72ms min=684.09ms max=1061.35ms count=2
+12-24 21:45:49.617  3512  3512 I Choreographer: Skipped 63 frames!  The application may be doing too much work on its main thread.
+12-24 21:45:49.639   531   613 D ActivityManager: freezing 1789 com.android.keychain
+12-24 21:45:49.639  3512  3594 I OpenGLRenderer: Davey! duration=1074ms; Flags=0, FrameTimelineVsyncId=19288, IntendedVsync=226615011134, Vsync=226615011134, InputEventId=0, HandleInputStart=226615252069, AnimationStart=226615252810, PerformTraversalsStart=226615476002, DrawStart=226615508671, FrameDeadline=226815011126, FrameInterval=226615245929, FrameStartTime=16666666, SyncQueued=226615690061, SyncStart=226775589133, IssueDrawCommandsStart=226776566468, SwapBuffers=227784828072, FrameCompleted=227849018326, DequeueBufferDuration=3595, QueueBufferDuration=310302, GpuCompleted=227849018326, SwapBuffersCompleted=227837026868, DisplayPresentTime=0, CommandSubmissionCompleted=227784828072, 
+12-24 21:45:49.639   531   613 D ActivityManager: freezing 1101 com.android.settings
+12-24 21:45:49.639   531   613 D ActivityManager: freezing 2151 com.android.dynsystem:dynsystem
+12-24 21:45:49.639   531   613 D ActivityManager: freezing 2083 com.android.localtransport
+12-24 21:45:49.639   531   613 D ActivityManager: freezing 2113 com.android.dynsystem
+12-24 21:45:49.940   867   867 D StatusBarIconController: ignoring old pipeline callbacks, because the new mobile icons are enabled
+12-24 21:45:50.340   867   867 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-24 21:45:51.061   531   550 D AutofillManagerService: Close system dialogs
+12-24 21:45:51.065   867   907 V WindowManagerShell: Transition requested: android.os.BinderProxy@97367b4 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher } baseActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} origActivity=null realActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} numActivities=1 lastActiveTime=229284 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@8f42fdd} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{87be752 com.android.launcher3.uioverrides.QuickstepLauncher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 21:45:51.065  1140  1140 D TaplTarget: Launcher.onNewIntent: Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10400100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher (has extras) }
+12-24 21:45:51.066   531   551 I ActivityTaskManager: START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-24 21:45:51.066   867   867 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-24 21:45:51.068   867   907 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}
+12-24 21:45:51.068   531   550 D AutofillManagerService: Close system dialogs
+12-24 21:45:51.068   867   867 I vol.VolumeDialogImpl: mDialog.dismiss() reason: volume_controller from: com.android.systemui.volume.VolumeDialogImpl$7.onDismissRequested:3
+12-24 21:45:51.068   867   867 D vol.VolumeDialogImpl: dismissH: skipping dismiss because isAnimatingDismiss is true and showingStateInconsistent is false
+12-24 21:45:51.078   410   410 I BpBinder: onLastStrongRef automatically unlinking death recipients: 
+12-24 21:45:51.158   867   907 V WindowManagerShell: onTransitionReady android.os.BinderProxy@97367b4: {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@eb7f94c} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xdb94b20 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@f127d95} m=TO_BACK f=NONE leash=Surface(name=Task=11)/@0x788ecd9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{25458ac token=android.os.Binder@d5c7480})/@0x64d269e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-24 21:45:51.161   531   550 V WindowManager: Sent Transition #18 createdAt=12-24 21:45:51.063 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=7 displayId=0 isRunning=true baseIntent=Intent { act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.android.launcher3/.uioverrides.QuickstepLauncher } baseActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} origActivity=null realActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher} numActivities=1 lastActiveTime=229284 supportsMultiWindow=true resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{43ab8f3 Task{69e9620 #7 type=home I=com.android.launcher3/.uioverrides.QuickstepLauncher}}} topActivityType=2 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{fecebda com.android.launcher3.uioverrides.QuickstepLauncher} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-24 21:45:51.161   531   550 V WindowManager:     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-24 21:45:51.161   531   550 V WindowManager:     info={id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{c03c26e Task{b29f72c #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0x3e68fb7 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{780ed89 Task{6b71fdb #11 type=standard A=10141:io.github.felixayram.karaoke}}} m=TO_BACK f=NONE leash=Surface(name=Task=11)/@0x487af53 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{25458ac token=android.os.Binder@d5c7480})/@0xdbcf714 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-24 21:45:51.161   867   907 V WindowManagerShell: Playing animation for (#18)android.os.BinderProxy@97367b4@0
+12-24 21:45:51.161   867   907 V WindowManagerShell:  try handler com.android.wm.shell.transition.DefaultMixedHandler@3c5a8a0
+12-24 21:45:51.161   867   907 V WindowManagerShell:  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@49bc59
+12-24 21:45:51.161   867   907 V WindowManagerShell:  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@c9e801e
+12-24 21:45:51.161   867   907 V WindowManagerShell:  try handler com.android.wm.shell.recents.RecentsTransitionHandler@fb9e0ff
+12-24 21:45:51.162   867   907 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+12-24 21:45:51.162   867   907 V WindowManagerShell:  try handler com.android.wm.shell.pip.PipTransition@8ecaecc
+12-24 21:45:51.162   867   907 V WindowManagerShell:  try handler com.android.wm.shell.splitscreen.StageCoordinator@7d0c515
+12-24 21:45:51.162   867   907 V WindowManagerShell:  try handler com.android.wm.shell.transition.RemoteTransitionHandler@32e802a
+12-24 21:45:51.162   867   907 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=18 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@eb7f94c} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xdb94b20 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@f127d95} m=TO_BACK f=NONE leash=Surface(name=Task=11)/@0x788ecd9 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{25458ac token=android.os.Binder@d5c7480})/@0x64d269e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-24 21:45:51.162   867   907 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@ba8c42c, appThread = android.app.IApplicationThread$Stub$Proxy@8a91ef5, debugName = QuickstepLaunchHome }}
+12-24 21:45:51.162   867   907 D RemoteTransitionHandler: Found filterPair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.android.launcher3/com.android.launcher3.uioverrides.QuickstepLauncher}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@ba8c42c, appThread = android.app.IApplicationThread$Stub$Proxy@8a91ef5, debugName = QuickstepLaunchHome }}
+12-24 21:45:51.162   867   907 V WindowManagerShell:  Delegate animation for #18 to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@ba8c42c, appThread = android.app.IApplicationThread$Stub$Proxy@8a91ef5, debugName = QuickstepLaunchHome }
+12-24 21:45:51.169   867   907 V WindowManagerShell:  animated by com.android.wm.shell.transition.RemoteTransitionHandler@32e802a
+12-24 21:45:51.185   867   907 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#18)android.os.BinderProxy@97367b4@0
+12-24 21:45:51.187   531   550 V WindowManager: Finish Transition #18: created at 12-24 21:45:51.063 collect-started=0.026ms request-sent=2.072ms started=4.041ms ready=4.013ms sent=89.114ms finished=122.653ms
+12-24 21:45:51.191   867   907 V WindowManagerShell: Track 0 became idle
+12-24 21:45:51.191   867   907 V WindowManagerShell: All active transition animations finished
+12-24 21:45:51.212   531  2356 I ImeTracker: com.android.launcher3:3e12f953: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-24 21:45:51.212   531  2356 I ImeTracker: com.android.launcher3:3e12f953: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-24 21:45:51.237   354  3622 D android.hardware.audio@7.1-impl.ranchu: TinyalsaSource::read:143 pcm_readi was late delivering frames, inserting 16000 us of silence
+12-24 21:45:51.293   531  1971 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-24 21:45:51.301   401   497 D AudioFlinger: mixer(0x730be0f90930) throttle end: throttle time(11)
+12-24 21:45:51.347  3512  3598 D AAudio  : AAudioStream_requestStop(s#1) called
+12-24 21:45:51.347  3512  3598 D AAudioStream: setState(s#1) from 4 to 9
+12-24 21:45:51.360   401  3620 D audioserver: FGS Logger Transaction failed
+12-24 21:45:51.360   401  3620 D audioserver: -129
+12-24 21:45:51.360   354   414 E android.hardware.audio@7.1-impl.ranchu: updateSinkMetadata:364 failure: Result::NOT_SUPPORTED
+12-24 21:45:51.362  3512  3598 D AAudioStream: setState(s#1) from 9 to 10
+12-24 21:45:51.362  3512  3598 D AAudio  : AAudioStream_requestStop(s#1) called
+12-24 21:45:51.379  3512  3598 D AAudio  : AAudioStream_close(s#1) called ---------------
+12-24 21:45:51.379  3512  3598 D AAudioStream: setState(s#1) from 10 to 11
+12-24 21:45:51.380  3512  3598 D AAudioStream: setState(s#1) from 11 to 12
+12-24 21:45:51.380  3512  3598 D AAudioStream: ~AudioStream(s#1) mPlayerBase strongCount = 1
+12-24 21:45:51.380  3512  3598 D ixayram.karaoke: PlayerBase::~PlayerBase()
+12-24 21:45:51.380  3512  3598 D AAudio  : AAudioStream_close(s#1) returned 0 ---------
+12-24 21:45:51.380  3512  3598 D AAudio  : AAudioStream_requestStop(s#2) called
+12-24 21:45:51.380  3512  3598 D AAudioStream: setState(s#2) from 4 to 9
+12-24 21:45:51.380  3512  3598 D AudioTrack: stop(44): called with 152640 frames delivered
+12-24 21:45:51.380  3512  3598 D AAudioStream: setState(s#2) from 9 to 10
+12-24 21:45:51.380  3512  3598 D AAudio  : AAudioStream_requestStop(s#2) called
+12-24 21:45:51.389   401  3274 D audioserver: FGS Logger Transaction failed
+12-24 21:45:51.389   401  3274 D audioserver: -129
+12-24 21:45:51.401  3512  3598 D AAudio  : AAudioStream_close(s#2) called ---------------
+12-24 21:45:51.401  3512  3598 D AAudioStream: setState(s#2) from 10 to 11
+12-24 21:45:51.402  3512  3598 D AAudioStream: setState(s#2) from 11 to 12
+12-24 21:45:51.402  3512  3598 D AAudioStream: ~AudioStream(s#2) mPlayerBase strongCount = 2
+12-24 21:45:51.402  3512  3598 D AAudio  : AAudioStream_close(s#2) returned 0 ---------
+12-24 21:45:51.527   401   497 D audioserver: FGS Logger Transaction failed
+12-24 21:45:51.527   401   497 D audioserver: -129
+12-24 21:45:51.539   401   497 D audioserver: FGS Logger Transaction failed
+12-24 21:45:51.539   401   497 D audioserver: -129
+12-24 21:45:51.930   867   946 D EGL_emulation: app_time_stats: avg=363.83ms min=2.75ms max=2955.03ms count=9
+12-24 21:45:52.075   867   946 D EGL_emulation: app_time_stats: avg=42631.83ms min=42631.83ms max=42631.83ms count=1
+12-24 21:45:52.942  3512  3652 D ProfileInstaller: Installing profile for io.github.felixayram.karaoke
+12-24 21:45:53.342   867   867 D StatusBarIconController: ignoring old pipeline callback because the new wifi icon is enabled
+12-24 21:45:53.416   867   946 D EGL_emulation: app_time_stats: avg=1340.86ms min=1340.86ms max=1340.86ms count=1
+12-24 21:45:54.389  3512  3600 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10141; state: ENABLED
+12-24 21:45:54.395   354  2738 D android.hardware.audio@7.1-impl.ranchu: threadLoop: entering standby, frames: 7848832
+12-24 21:45:54.614   531   583 E PackageManager: No required verifiers
+12-24 21:45:54.616   531   630 W RuleEvaluation: Integrity rule files are not available.
+12-24 21:45:54.616   531   583 I PackageManager: Integrity check passed for file:///data/app/vmdl1528266302.tmp
+12-24 21:45:54.623   531   560 I ActivityManager: Force stopping io.github.felixayram.karaoke appid=10141 user=-1: installPackageLI
+12-24 21:45:54.623   531   560 E libprocessgroup: No such cgroup attribute: /sys/fs/cgroup/uid_4294877437/cgroup.freeze
+12-24 21:45:54.623   531   560 W libprocessgroup: Failed to apply Frozen process profile: No such file or directory
+12-24 21:45:54.624   531   560 I ActivityManager: Killing 3512:io.github.felixayram.karaoke/u0a141 (adj 700): stop io.github.felixayram.karaoke due to installPackageLI
+12-24 21:45:54.624   531   583 I PackageManager: Update package io.github.felixayram.karaoke code path from /data/app/~~RACXnm7ukZK-JWaIfwMS3A==/io.github.felixayram.karaoke-zq96fVvQ8KG0MVaiJBMnww== to /data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==; Retain data and using new
+12-24 21:45:54.624   531   560 D OomAdjuster: Not killing cached processes
+12-24 21:45:54.625   531   560 I ActivityManager: Killing 3546:com.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a141i3 (adj 0): isolated not needed
+12-24 21:45:54.625   531   560 W ActivityTaskManager: Force removing ActivityRecord{c3840ea u0 io.github.felixayram.karaoke/.Principal t11 f}}: app died, no saved state
+12-24 21:45:54.625   531   560 W InputManager-JNI: Input channel object 'Letterbox_left_ActivityRecord{c3840ea u0 io.github.felixayram.karaoke/.Principal t11} (client)' was disposed without first being removed with the input manager!
+12-24 21:45:54.625   531   583 I PermissionManager: Permission ownership changed. Updating all permissions.
+12-24 21:45:54.625   531   560 W InputManager-JNI: Input channel object 'Letterbox_top_ActivityRecord{c3840ea u0 io.github.felixayram.karaoke/.Principal t11} (client)' was disposed without first being removed with the input manager!
+12-24 21:45:54.626   531   560 W InputManager-JNI: Input channel object 'Letterbox_right_ActivityRecord{c3840ea u0 io.github.felixayram.karaoke/.Principal t11} (client)' was disposed without first being removed with the input manager!
+12-24 21:45:54.626   531   560 W InputManager-JNI: Input channel object 'Letterbox_bottom_ActivityRecord{c3840ea u0 io.github.felixayram.karaoke/.Principal t11} (client)' was disposed without first being removed with the input manager!
+12-24 21:45:54.626   531   560 W InputManager-JNI: Input channel object '3a30f67 io.github.felixayram.karaoke/io.github.felixayram.karaoke.Principal (client)' was disposed without first being removed with the input manager!
+12-24 21:45:54.627   531   560 E libprocessgroup: No such cgroup attribute: /sys/fs/cgroup/uid_4294877437/cgroup.freeze
+12-24 21:45:54.627   531   560 W libprocessgroup: Failed to apply Unfrozen process profile: No such file or directory
+12-24 21:45:54.627   531   583 W PermissionManager: Package com.android.adservices.api is an APK in APEX, but has permission allowlist on the system image. Please bundle the allowlist in the com.android.adservices APEX instead.
+12-24 21:45:54.636   531   562 I libprocessgroup: Successfully killed process cgroup uid 99003 pid 3546 in 11ms
+12-24 21:45:54.836     0     0 I binder  : undelivered transaction 180794, process died.
+12-24 21:45:54.837     0     0 I binder  : undelivered transaction 180795, process died.
+12-24 21:45:54.838     0     0 I binder  : undelivered transaction 180796, process died.
+12-24 21:45:54.641   531   583 W PermissionManager: Package com.android.providers.media.module is an APK in APEX, but has permission allowlist on the system image. Please bundle the allowlist in the com.android.mediaprovider APEX instead.
+12-24 21:45:54.641   531   583 W PermissionManager: Package com.android.providers.media.module is an APK in APEX, but has permission allowlist on the system image. Please bundle the allowlist in the com.android.mediaprovider APEX instead.
+12-24 21:45:54.641   531   583 W PermissionManager: Package com.android.providers.media.module is an APK in APEX, but has permission allowlist on the system image. Please bundle the allowlist in the com.android.mediaprovider APEX instead.
+12-24 21:45:54.641   531   583 W PermissionManager: Package com.android.providers.media.module is an APK in APEX, but has permission allowlist on the system image. Please bundle the allowlist in the com.android.mediaprovider APEX instead.
+12-24 21:45:54.641   531   583 W PermissionManager: Package com.android.providers.media.module is an APK in APEX, but has permission allowlist on the system image. Please bundle the allowlist in the com.android.mediaprovider APEX instead.
+12-24 21:45:54.641   531   583 W PermissionManager: Package com.android.providers.media.module is an APK in APEX, but has permission allowlist on the system image. Please bundle the allowlist in the com.android.mediaprovider APEX instead.
+12-24 21:45:54.641   531   583 W PermissionManager: Package com.android.providers.media.module is an APK in APEX, but has permission allowlist on the system image. Please bundle the allowlist in the com.android.mediaprovider APEX instead.
+12-24 21:45:54.641   531   583 W PermissionManager: Package com.android.providers.media.module is an APK in APEX, but has permission allowlist on the system image. Please bundle the allowlist in the com.android.mediaprovider APEX instead.
+12-24 21:45:54.641   531   583 W PermissionManager: Package com.android.providers.media.module is an APK in APEX, but has permission allowlist on the system image. Please bundle the allowlist in the com.android.mediaprovider APEX instead.
+12-24 21:45:54.641   531   583 W PermissionManager: Package com.android.providers.media.module is an APK in APEX, but has permission allowlist on the system image. Please bundle the allowlist in the com.android.mediaprovider APEX instead.
+12-24 21:45:54.641   531   583 W PermissionManager: Package com.android.providers.media.module is an APK in APEX, but has permission allowlist on the system image. Please bundle the allowlist in the com.android.mediaprovider APEX instead.
+12-24 21:45:54.641   531   583 W PermissionManager: Package com.android.providers.media.module is an APK in APEX, but has permission allowlist on the system image. Please bundle the allowlist in the com.android.mediaprovider APEX instead.
+12-24 21:45:54.641   531   583 W PermissionManager: Package com.android.providers.media.module is an APK in APEX, but has permission allowlist on the system image. Please bundle the allowlist in the com.android.mediaprovider APEX instead.
+12-24 21:45:54.642  1025  1025 I Zygote  : Process 3546 exited due to signal 9 (Killed)
+12-24 21:45:54.670   531   795 D ConnectivityService: releasing NetworkRequest [ REQUEST id=63, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10141 RequestorUid: 10141 RequestorPkg: io.github.felixayram.karaoke UnderlyingNetworks: Null] ] (release request)
+12-24 21:45:54.671   349   349 I Zygote  : Process 3512 exited due to signal 9 (Killed)
+12-24 21:45:54.703   531   583 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-24 21:45:54.703   531   583 D PackageManager: Clear ephemeral installer activity
+12-24 21:45:54.704   531   551 D DisplayManagerService: Drop pending events for gone uid 10141
+12-24 21:45:54.704   531   559 W UsageStatsService: Unexpected activity event reported! (io.github.felixayram.karaoke/io.github.felixayram.karaoke.Principal event : 23 instanceId : 101677688)
+12-24 21:45:54.704   531  1687 V ActivityManager: Got obituary of 3512:io.github.felixayram.karaoke
+12-24 21:45:54.705   531   551 D DisplayManagerService: Drop pending events for gone uid 99003
+12-24 21:45:54.902     0     0 I logd    : start watching /data/system/packages.list ...
+12-24 21:45:54.903     0     0 I logd    : ReadPackageList, total packages: 149
+12-24 21:45:54.709   531   553 W ActivityManager: setHasOverlayUi called on unknown pid: 3512
+12-24 21:45:54.712  3263  3264 I artd    : Merge skipped because there are no existing profiles
+12-24 21:45:54.712  3263  3264 W ziparchive: Unable to open '/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/base.dm': No such file or directory
+12-24 21:45:54.712  3263  3264 W ziparchive: Unable to open '/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/base.dm': No such file or directory
+12-24 21:45:54.714  3263  3264 I artd    : Running dex2oat: /apex/com.android.art/bin/art_exec --drop-capabilities --set-task-profile=Dex2OatBootComplete --set-priority=background --keep-fds=7:8:9:10 -- /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/base.apk --oat-fd=8 --oat-location=/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context=PCL[] --classpath-dir=/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:1.3.0,app-version-code:10300,art-version:342090000
+12-24 21:45:54.714  3263  3264 I artd    : Opened FDs: 7:/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/base.apk 8:/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/oat/x86_64/base.odex.8WPKRQ.tmp 9:/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/oat/x86_64/base.vdex.dCkgMD.tmp 10:/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/oat/x86_64/base.odex.swap.0OjwrR.tmp 
+12-24 21:45:54.763  3660  3660 W dex2oat64: Unexpected CPU variant for x86: x86_64.
+12-24 21:45:54.763  3660  3660 W dex2oat64: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 21:45:54.764  3660  3660 W dex2oat64: Mismatch between dex2oat instruction set features to use (ISA: X86_64 Feature string: -ssse3,-sse4.1,-sse4.2,-avx,-avx2,-popcnt) and those from CPP defines (ISA: X86_64 Feature string: ssse3,sse4.1,sse4.2,-avx,-avx2,popcnt) for the command line:
+12-24 21:45:54.764  3660  3660 W dex2oat64: /apex/com.android.art/bin/dex2oat64 --zip-fd=7 --zip-location=/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/base.apk --oat-fd=8 --oat-location=/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/oat/x86_64/base.odex --output-vdex-fd=9 --swap-fd=10 --class-loader-context=PCL[] --classpath-dir=/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A== --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m --comments=app-version-name:1.3.0,app-version-code:10300,art-version:342090000
+12-24 21:45:54.764  3660  3660 I dex2oat64: /apex/com.android.art/bin/dex2oat64 --output-vdex-fd=9 --class-loader-context=PCL[] --classpath-dir=/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A== --compiler-filter=verify --compilation-reason=install --compact-dex-level=none --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --comments=app-version-name:1.3.0,app-version-code:10300,art-version:342090000
+12-24 21:45:54.789  3660  3660 I dex2oat64: Using CollectorTypeCC GC.
+12-24 21:45:54.863  3660  3660 I dex2oat64: dex2oat took 100.968ms (171.585ms cpu) (threads: 4) arena alloc=0B (0B) java alloc=1706KB (1747632B) native alloc=1724KB (1765440B) free=985KB (1009648B)
+12-24 21:45:54.867  3263  3264 I artd    : dex2oat returned code 0
+12-24 21:45:54.867   531   583 I ArtService: Dexopt result: [packageName = io.github.felixayram.karaoke] DexContainerFileDexoptResult{dexContainerFile=/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/base.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify, status=PERFORMED, dex2oatWallTimeMillis=157, dex2oatCpuTimeMillis=180, sizeBytes=4323264, sizeBeforeBytes=0}
+12-24 21:45:54.872   531   583 I ActivityManager: Force stopping io.github.felixayram.karaoke appid=10141 user=0: pkg removed
+12-24 21:45:54.873   531   583 I ActivityManager: Force stopping io.github.felixayram.karaoke appid=10141 user=0: pkg removed
+12-24 21:45:54.874   531   583 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10141; state: DISABLED
+12-24 21:45:54.874   531   583 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10141; state: DISABLED
+12-24 21:45:54.876   531   801 E AppOps  : attributionTag VCN not declared in manifest of android
+12-24 21:45:54.877   531   801 E AppOps  : attributionTag VCN not declared in manifest of android
+12-24 21:45:54.880   531   835 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10141, mPackageName='io.github.felixayram.karaoke, mAppProcessToken='null'}
+12-24 21:45:54.880  1058  1058 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-24 21:45:54.880   531   560 D ActivityManager: sync unfroze 868 com.android.permissioncontroller for 3
+12-24 21:45:54.881  1058  1058 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_REMOVED
+12-24 21:45:54.881  1058  1058 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-24 21:45:54.881  1058  1058 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_ADDED
+12-24 21:45:54.882   868   868 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: io.github.felixayram.karaoke, current user: UserHandle{0}, packageChangeEvent: UPDATE, intent user: UserHandle{0}
+12-24 21:45:54.882   531   801 E AppOps  : attributionTag VCN not declared in manifest of android
+12-24 21:45:54.882   531   835 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10141, mPackageName='io.github.felixayram.karaoke, mAppProcessToken='null'}
+12-24 21:45:54.883   531   559 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 21:45:54.883   531   531 D ActivityManager: sync unfroze 1789 com.android.keychain for 10
+12-24 21:45:54.883   531   642 W PackageConfigPersister: App-specific configuration not found for packageName: io.github.felixayram.karaoke and userId: 0
+12-24 21:45:54.883   531   531 D ActivityManager: sync unfroze 1101 com.android.settings for 10
+12-24 21:45:54.883   531   531 D ActivityManager: sync unfroze 2151 com.android.dynsystem:dynsystem for 10
+12-24 21:45:54.884   531   531 D ActivityManager: sync unfroze 2083 com.android.localtransport for 10
+12-24 21:45:54.884   531   531 D ActivityManager: sync unfroze 2113 com.android.dynsystem for 10
+12-24 21:45:54.885   531   531 I Telecom : CarModeTracker: Package io.github.felixayram.karaoke is not tracked.: SSH.oR@AIw🔒
+12-24 21:45:54.885   531   531 I Telecom : InCallController: updateCarModeForConnections: car mode apps: : SSH.oR@AIw🔒
+12-24 21:45:54.886   531   531 I Telecom : InCallController: update carmode current:UserHandle{0} parent:null: SSH.oR@AIw🔒
+12-24 21:45:54.888   531   625 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-24 21:45:54.889   531   559 W WindowMagnificationMgr: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-24 21:45:54.889   531   583 D PackageInstallerSession: Marking session 1528266302 as applied
+12-24 21:45:54.889   531   531 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10141; state: ENABLED
+12-24 21:45:54.889   531   531 D CompatibilityChangeReporter: Compat change id reported: 171306433; UID 10141; state: ENABLED
+12-24 21:45:54.889   531   531 W AlarmManager: Package io.github.felixayram.karaoke, uid 10141 lost permission to set exact alarms!
+12-24 21:45:54.893   531   560 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10141; state: DISABLED
+12-24 21:45:54.894   531   561 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10141; state: ENABLED
+12-24 21:45:54.907   531   625 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS
+12-24 21:45:54.910   867   936 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-24 21:45:54.913   531   559 W VoiceInteractionManager: no available voice recognition services found for user 0
+12-24 21:45:54.921   868  3044 I PermissionControllerServiceImpl: Updating user sensitive for uid 10141
+12-24 21:45:54.923   867   936 D StylusManager: Stylus InputDevice changed: 10 virtio_input_multi_touch_7
+12-24 21:45:54.923   867   936 D StylusManager: Stylus InputDevice changed: 14 virtio_input_multi_touch_11
+12-24 21:45:54.923   867   936 D StylusManager: Stylus InputDevice changed: 9 virtio_input_multi_touch_6
+12-24 21:45:54.924   867   936 D StylusManager: Stylus InputDevice changed: 6 virtio_input_multi_touch_3
+12-24 21:45:54.924   867   936 D StylusManager: Stylus InputDevice changed: 12 virtio_input_multi_touch_9
+12-24 21:45:54.924   867   936 D StylusManager: Stylus InputDevice changed: 11 virtio_input_multi_touch_8
+12-24 21:45:54.924   867   936 D StylusManager: Stylus InputDevice changed: 8 virtio_input_multi_touch_5
+12-24 21:45:54.924   867   936 D StylusManager: Stylus InputDevice changed: 5 virtio_input_multi_touch_2
+12-24 21:45:54.925   867   936 D StylusManager: Stylus InputDevice changed: 7 virtio_input_multi_touch_4
+12-24 21:45:54.925   867   936 D StylusManager: Stylus InputDevice changed: 4 virtio_input_multi_touch_1
+12-24 21:45:54.925   867   936 D StylusManager: Stylus InputDevice changed: 13 virtio_input_multi_touch_10
+12-24 21:45:54.930   349   349 D Zygote  : Forked child process 3674
+12-24 21:45:54.930  1091  1091 D CarrierSvcBindHelper: onPackageUpdateFinished: io.github.felixayram.karaoke
+12-24 21:45:54.930   531   561 I ActivityManager: Start proc 3674:io.github.felixayram.karaoke/u0a141 for broadcast {io.github.felixayram.karaoke/io.github.felixayram.karaoke.Instalacion}
+12-24 21:45:54.931  1091  1091 D CarrierSvcBindHelper: No carrier app for: 0
+12-24 21:45:54.931  1091  1091 D CarrierSvcBindHelper: onPackageModified: io.github.felixayram.karaoke
+12-24 21:45:54.931  1091  1091 D CarrierSvcBindHelper: No carrier app for: 0
+12-24 21:45:54.934  3674  3674 I ixayram.karaoke: Using CollectorTypeCC GC.
+12-24 21:45:54.935  3674  3674 W ixayram.karaoke: Unexpected CPU variant for x86: x86_64.
+12-24 21:45:54.935  3674  3674 W ixayram.karaoke: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-24 21:45:54.937  3674  3674 E ixayram.karaoke: Not starting debugger since process cannot load the jdwp agent.
+12-24 21:45:54.938  1091  1384 D ImsResolver: maybeAddedImsService, packageName: io.github.felixayram.karaoke
+12-24 21:45:54.945  3674  3674 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10141; state: ENABLED
+12-24 21:45:54.945  3674  3674 D CompatibilityChangeReporter: Compat change id reported: 242716250; UID 10141; state: ENABLED
+12-24 21:45:54.946   531   605 D CompatibilityChangeReporter: Compat change id reported: 265195908; UID 10141; state: ENABLED
+12-24 21:45:54.947   531  2356 D CompatibilityChangeReporter: Compat change id reported: 170503758; UID 10141; state: ENABLED
+12-24 21:45:54.952  3674  3674 I ixayram.karaoke: Failed to add image file: Failed to find OatDexFile for DexFile /data/app/~~RACXnm7ukZK-JWaIfwMS3A==/io.github.felixayram.karaoke-zq96fVvQ8KG0MVaiJBMnww==/base.apk (canonical path /data/app/~~RACXnm7ukZK-JWaIfwMS3A==/io.github.felixayram.karaoke-zq96fVvQ8KG0MVaiJBMnww==/base.apk) in OatFile /data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/oat/x86_64/base.odex
+12-24 21:45:54.952  3674  3674 D nativeloader: Configuring clns-6 for other apk /data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/lib/x86_64:/data/app/~~fIj4Z6dqEIfR9BDa4yY5Bg==/io.github.felixayram.karaoke-QD8dpKG6r8pxc6brkM9z-A==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/io.github.felixayram.karaoke
+12-24 21:45:54.956  3674  3674 V GraphicsEnvironment: Currently set values for:
+12-24 21:45:54.956  3674  3674 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-24 21:45:54.956  3674  3674 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-24 21:45:54.956  3674  3674 V GraphicsEnvironment: ANGLE GameManagerService for io.github.felixayram.karaoke: false
+12-24 21:45:54.956  3674  3674 V GraphicsEnvironment: io.github.felixayram.karaoke is not listed in per-application setting
+12-24 21:45:54.956  3674  3674 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-24 21:45:54.983   531  2377 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10141. pid: 3674
+12-24 21:45:54.984  3674  3674 I Karaoke : instalación: 0 INSTALL_SUCCEEDED: Session installed
+12-24 21:45:55.006   531   540 I system_server: Background concurrent copying GC freed 282628(13MB) AllocSpace objects, 37(740KB) LOS objects, 50% free, 17MB/34MB, paused 66us,40us total 115.589ms
