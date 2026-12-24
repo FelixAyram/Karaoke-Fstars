@@ -1,4 +1,5 @@
 "use strict";
+if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = function (...n) { this.textContent = ""; this.append(...n) };   // visor web de Android 11 sin actualizar
 const MOV = document.body.classList.contains("movil"), vista = v => document.body.className = (MOV ? "movil " : "") + v;
 const K = document.body.dataset.k, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const h = (t, a = {}, ...c) => { const e = document.createElement(t); for (const k in a) { const v = a[k]; if (v == null || v === false) continue; if (k.startsWith("on")) e[k] = v; else if (k === "c") e.className = v; else if (k === "style") e.style.cssText = v; else if (k in e && k !== "list") e[k] = v; else e.setAttribute(k, v) } e.append(...c.flat(9).filter(x => x != null && x !== false)); return e };
@@ -225,7 +226,7 @@ const now = () => on ? P + (performance.now() - PT) / 1000 : P;
 const sv = [{ t: 0 }, { t: 0 }];
 /* r = [micrófono, tiempo, nota, acierto] -> agrega r[4]: escalón dibujado, r[5]: acierto sin parpadeo */
 function soft(r) {
-  const s = sv[r[0]], dt = r[1] - s.t; if (dt > .2 || dt < 0) { s.q = []; s.h = s.lv = s.c = 0 } s.q ||= []; s.t = r[1]; if (!(r[2] > 0)) { r[4] = r[5] = 0; if ((s.g = (s.g || 0) + 1) > 14) { s.lv = 0; s.q = [] } return } s.g = 0;
+  const s = sv[r[0]], dt = r[1] - s.t; if (dt > .2 || dt < 0) { s.q = []; s.h = s.lv = s.c = 0 } s.q = s.q || []; s.t = r[1]; if (!(r[2] > 0)) { r[4] = r[5] = 0; if ((s.g = (s.g || 0) + 1) > 14) { s.lv = 0; s.q = [] } return } s.g = 0;
   const L = lanes.find(l => l.i === r[0]); if (L) { if (L.k == null || !L.notes[L.k] || L.notes[L.k].s > r[1]) L.k = 0; while (L.k < L.notes.length - 1 && L.notes[L.k].e <= r[1]) L.k++ }
   const n = L && L.notes[L.k], on = n && n.p != null && n.s <= r[1] && n.e >= r[1]; s.h = (s.h || 0) + ((r[3] ? 1 : 0) - (s.h || 0)) * .25;
   s.q.push(r[2]); if (s.q.length > 21) s.q.shift(); const med = [...s.q].sort((a, b) => a - b)[s.q.length >> 1];      // mediana de 0,2 s

@@ -70,7 +70,7 @@ async def tocar():
         async with s.get("http://127.0.0.1:9223/json") as r:
             pg = [t for t in json.loads(await r.text()) if t["type"] == "page"][0]
         async with s.ws_connect(pg["webSocketDebuggerUrl"], max_msg_size=0) as w:
-            await w.send_json(dict(id=1, method="Runtime.evaluate", params=dict(expression="var b=$('#cal .go'),x=$('#cal h2')&&$('#cal h2').textContent;b&&b.click();x", returnByValue=True)))
+            await w.send_json(dict(id=1, method="Runtime.evaluate", params=dict(expression="var b=$('#cal .go'),x=$('#cal h2')&&$('#cal h2').textContent;/nueva/.test(x)?b.click():$('#nueva').click();x", returnByValue=True)))
             print("aviso:", json.loads((await w.receive()).data)["result"]["result"].get("value"), flush=True)
 
 
